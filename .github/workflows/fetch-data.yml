@@ -1,0 +1,83 @@
+name: Fetch NEPSE Data
+
+on:
+  schedule:
+    # Run every 15 minutes during trading hours (11:00-15:00 NPT = 5:15-9:15 UTC)
+    # NPT is UTC+5:45, so 11:00 NPT = 5:15 UTC, 15:00 NPT = 9:15 UTC
+    - cron: '15 5-9 * * 0-4'   # Every 15 min 5:15-9:15 UTC (Sun-Thu)
+    # Also run once after market close for final data
+    - cron: '30 9 * * 0-4'     # 9:30 UTC (15:15 NPT) - post market
+  
+  workflow_dispatch:  # Manual trigger
+  
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/**'
+      - 'requirements.txt'
+
+permissions:
+  contents: write  # Needed to commit data files
+
+env:
+  PYTHON_VERSION: '3.11'
+  # NEPSE credentials (set in GitHub Secrets)
+  NEPSE_USERNAME: ${{ secrets.NEPSE_USERNAME }}
+  NEPSE_PASSWORD: ${{ secrets.NEPSE_PASSWORD }}
+
+jobs:
+  fetch-data:
+    name: Fetch & Store NEPSE Data
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # Need full history for commits
+          token: ${{ secrets.GITHUB_TOKEN }}
+      
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+          cache: 'pip'
+      
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+      
+      - name: Check if market is open
+        id: market-check
+        run: python scripts/check_market.py
+      
+      - name: Fetch live market data
+        if: always()  # Run even if market check fails
+        run: python scripts/fetch_data.py
+      
+      - name: Fetch historical data (post-market only)
+        if: github.event_name == 'schedule' && contains(github.event.schedule, '30 9')
+        run: python scripts/fetch_historical.py
+      
+      - name: Create API index
+        run: python scripts/create_index.py
+      
+      - name: Commit and push data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          
+          # Add all data files
+          git add data/
+          
+          # Check if there are changes
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+          else
+            git commit -m "chore: update NEPSE data $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+            echo "Data committed and pushed"
+          fi
