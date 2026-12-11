@@ -2,6 +2,29 @@
 
 Unofficial Nepal Stock Exchange (NEPSE) data API with automated daily collection via GitHub Actions.
 
+---
+
+## ⚖️ LEGAL DISCLAIMER — READ BEFORE USE
+
+**This project is for educational and research purposes only.**
+
+- **Not affiliated** with Nepal Stock Exchange (NEPSE), Securities Board of Nepal (SEBON), or any government entity
+- **No unauthorized access** — Uses only publicly accessible API endpoints that return data without authentication barriers
+- **Respectful scraping** — Rate-limited (15 min intervals), runs only during market hours (11:00-15:00 NPT), exponential backoff
+- **No warranty** — Data may be delayed, incomplete, or inaccurate. **Do not use for trading decisions.**
+- **Compliance** — If NEPSE/SEBON requests removal, this repo will be taken down immediately
+- **Your responsibility** — Check Nepal's prevailing laws (Electronic Transactions Act 2063, Securities Act 2063, etc.) before deploying
+
+**By using this code, you agree to:**
+1. Not use for commercial purposes without NEPSE's written permission
+2. Not overload their servers (built-in 15-min delays enforce this)
+3. Accept full liability for any legal consequences
+4. Remove/deploy at your own risk
+
+---
+
+## Features
+
 ## Features
 
 - **Live Market Data**: Real-time quotes, market summary, NEPSE index

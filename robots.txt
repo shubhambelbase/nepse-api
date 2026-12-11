@@ -1,0 +1,13 @@
+# Robots.txt for NEPSE API GitHub Pages
+# This site serves static CSV/JSON data only
+# No crawling needed - data is available via direct URLs
+
+User-agent: *
+Allow: /
+
+# Data files are at:
+# https://raw.githubusercontent.com/shubhambelbase/nepse-api/main/data/
+# https://shubhambelbase.github.io/nepse-api/data/
+
+# Please respect NEPSE's terms of service and rate limits
+# This project runs at 15-minute intervals during market hours only
