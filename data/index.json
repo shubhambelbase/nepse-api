@@ -1,7 +1,7 @@
 {
   "name": "NEPSE API",
   "description": "Nepal Stock Exchange data API",
-  "updated": "2026-12-14T22:26:52.953044Z",
+  "updated": "2026-12-15T06:52:41.089346Z",
   "endpoints": {
     "live_quotes": "data/live/YYYY-MM-DD_live_quotes.csv",
     "market_summary": "data/live/YYYY-MM-DD_market_summary.csv",
