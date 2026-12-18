@@ -1,0 +1,19 @@
+mode,trade_id,action,trade_date,symbol,sector,kitta,price,gross_amount,broker_fee,sebon_fee,dp_fee,cgt_tax,total_charges,net_cash_flow,settlement_date,settlement_days,settlement_status,ai_score,reason,realized_pnl,realized_pnl_pct
+Live,L-002,BUY,2026-12-18,MSLB,Microfinance,20,1060.8,21216.0,76.38,3.18,25.0,0.0,104.56,-21320.56,T+2 trading days,2,Demat Lock (0/2d),44.3,AI 44.3% (Broker 49.1% / Master 35.3%),,
+Live,L-001,BUY,2026-12-18,DLBS,Microfinance,20,930.0,18600.0,66.96,2.79,25.0,0.0,94.75,-18694.75,T+2 trading days,2,Demat Lock (0/2d),44.5,AI 44.5% (Broker 43.9% / Master 45.7%),,
+2026 Replay,2-016,BUY,2026-12-15,JFL,Finance,100,243.1,24310.0,87.52,3.65,25.0,0.0,116.17,-24426.17,2026-12-17,2,Settled in Demat,44.9,AI 44.9% (Broker 42.3% / Master 49.6%),,
+2026 Replay,2-015,SELL,2026-12-15,HLBSL,Microfinance,30,766.0,22980.0,82.73,3.45,25.0,0.0,111.18,22868.82,2026-12-17,2,Settled Cash,44.9,Stop-loss triggered (-4.3% net after fees),-1035.39,-4.33
+2026 Replay,2-014,BUY,2026-12-11,KBSH,Hydro Power,30,755.1,22653.0,81.55,3.4,25.0,0.0,109.95,-22762.95,2026-12-15,2,Settled in Demat,40.5,AI 40.5% (Broker 43.7% / Master 34.6%),,
+2026 Replay,2-013,SELL,2026-12-11,AVYAN,Microfinance,20,941.0,18820.0,67.75,2.82,25.0,6.5,102.07,18717.93,2026-12-15,2,Settled Cash,29.7,5-day target/rotation exit (+0.7%),123.56,0.66
+2026 Replay,2-012,BUY,2026-12-09,HLBSL,Microfinance,30,793.0,23790.0,85.64,3.57,25.0,0.0,114.21,-23904.21,2026-12-11,2,Settled in Demat,45.1,AI 45.1% (Broker 41.5% / Master 51.7%),,
+2026 Replay,2-011,SELL,2026-12-09,SNORL,Hydro Power,30,686.0,20580.0,74.09,3.09,25.0,16.88,119.06,20460.94,2026-12-11,2,Settled Cash,34.8,5-day target/rotation exit (+1.6%),320.79,1.59
+2026 Replay,2-010,BUY,2026-12-04,AVYAN,Microfinance,20,925.0,18500.0,66.6,2.77,25.0,0.0,94.37,-18594.37,2026-12-08,2,Settled in Demat,44.1,AI 44.1% (Broker 51.6% / Master 30.2%),,
+2026 Replay,2-009,SELL,2026-12-04,SWASTIK,Microfinance,10,1320.0,13200.0,47.52,1.98,25.0,0.0,74.5,13125.5,2026-12-08,2,Settled Cash,29.2,5-day target/rotation exit (-3.3%),-450.12,-3.32
+2026 Replay,2-008,BUY,2026-12-02,SNORL,Hydro Power,30,668.0,20040.0,72.14,3.01,25.0,0.0,100.15,-20140.15,2026-12-04,2,Settled in Demat,39.9,AI 39.9% (Broker 41.2% / Master 37.6%),,
+2026 Replay,2-007,SELL,2026-12-01,JSLBB,Microfinance,20,820.0,16400.0,59.04,2.46,25.0,0.0,86.5,16313.5,2026-12-03,2,Settled Cash,36.0,Stop-loss triggered (-4.5% net after fees),-775.25,-4.54
+2026 Replay,2-006,BUY,2026-11-27,SWASTIK,Microfinance,10,1350.0,13500.0,48.6,2.02,25.0,0.0,75.62,-13575.62,2026-12-01,2,Settled in Demat,43.0,AI 43.0% (Broker 43.5% / Master 42.2%),,
+2026 Replay,2-005,SELL,2026-11-27,CKHL,Hydro Power,60,398.0,23880.0,85.97,3.58,25.0,0.0,114.55,23765.45,2026-12-01,2,Settled Cash,25.6,5-day target/rotation exit (-1.3%),-307.39,-1.28
+2026 Replay,2-004,BUY,2026-11-26,JSLBB,Microfinance,20,850.0,17000.0,61.2,2.55,25.0,0.0,88.75,-17088.75,2026-11-30,2,Settled in Demat,43.7,AI 43.7% (Broker 46.5% / Master 38.4%),,
+2026 Replay,2-003,SELL,2026-11-26,SNORL,Hydro Power,30,719.9,21597.0,77.75,3.24,25.0,0.0,105.99,21491.01,2026-11-30,2,Settled Cash,38.4,Stop-loss triggered (-4.9% net after fees),-1118.36,-4.95
+2026 Replay,2-002,BUY,2026-11-20,SNORL,Hydro Power,30,750.0,22500.0,81.0,3.37,25.0,0.0,109.37,-22609.37,2026-11-24,2,Settled in Demat,39.4,AI Score 39.4% · Regular 10-kitta lot,,
+2026 Replay,2-001,BUY,2026-11-20,CKHL,Hydro Power,60,399.3,23958.0,86.25,3.59,25.0,0.0,114.84,-24072.84,2026-11-24,2,Settled in Demat,39.5,AI Score 39.5% · Regular 10-kitta lot,,

@@ -1,7 +1,7 @@
 # AGENT_CONTEXT.md — NEPSE API
 
-Last updated: 2026-12-18 (codebase bugfix & reliability pass)
-Status: Working locally and on GitHub Actions; all 5 AI models (Models 1–4 + Master Ensemble) trained on 2011–2026 data (`models/nepse_models.joblib`, ~1 MB), daily `ai_signals.md`/`ai_signals.csv` generation wired into CI with serialized workflow concurrency, and per-model 5-day win-rate tracking live on `web/accuracy.html`.
+Last updated: 2026-12-18 (added Rs. 1,00,000 real-life paper trading simulator)
+Status: Working locally and on GitHub Actions; all 5 AI models (Models 1–4 + Master Ensemble) trained on 2011–2026 data (`models/nepse_models.joblib`, ~1 MB), daily signals + accuracy tracking + real-life NEPSE T+2 paper trading (`web/paper-trade.html`) live in CI and GitHub Pages.
 
 ## Project Overview
 Unofficial Nepal Stock Exchange (NEPSE) market data collector and ML signal generator. Uses async Python (`httpx` + `pydantic` + `pandas`) to fetch public market feeds from `https://nepalstock.com/api`, saves organized CSVs and Markdown reports under `data/` (including date-free `data/latest/`), trains 4 `scikit-learn` models locally, and runs daily predictions in GitHub Actions.
@@ -17,10 +17,10 @@ Unofficial Nepal Stock Exchange (NEPSE) market data collector and ML signal gene
 - `src/main.py` — Shared `fetch_all_data`, `fetch_historical_data`, `create_api_index` + CLI entry point.
 - `src/ml/features.py` — Historical loader (`.tmp/nepse-open-data` + `.tmp/cache/`) and leak-free price, volume, index, and broker-flow feature engineering.
 - `src/ml/train.py` — Time-split training (`< 2026-01-01` train, `>= 2026-01-01` test) for Models 1–4 + Unified Master Model; saves `models/nepse_models.joblib` and 75-day rolling tails (`models/*_tail.csv.gz`).
-- `src/ml/predict.py` & `src/ml/evaluate.py` — Daily scoring (`data/latest/ai_signals.{csv,md}`) and per-model 5-day outcome grading (`data/latest/accuracy_log.csv`, `accuracy_summary.json` with `by_model` stats).
+- `src/ml/predict.py`, `src/ml/evaluate.py` & `src/ml/paper_trade.py` — Daily scoring (`data/latest/ai_signals.{csv,md}`), per-model 5-day outcome grading (`accuracy_log.csv`, `accuracy_summary.json`), and Rs. 1,00,000 real-life NEPSE T+2 paper trading (`paper_trades.csv`, `paper_positions.csv`, `paper_summary.json`).
 - `scripts/` — CI wrappers (`check_market.py`, `fetch_data.py`, `fetch_historical.py`, `create_index.py`, `train_models.py`, `predict_daily.py`).
 - `.github/workflows/fetch-data.yml` & `pages.yml` — Scheduled collection (full compressed daily floorsheet `.csv.gz` when market closes), AI signal generation, and automatic `workflow_run`-chained Pages deployment.
-- `web/index.html` & `web/accuracy.html` — Live NEPSE AI Dashboard and separate Prediction Accuracy Tracker deployed to GitHub Pages.
+- `web/index.html`, `web/accuracy.html` & `web/paper-trade.html` — Live NEPSE AI Dashboard, Prediction Accuracy Tracker, and Rs. 1,00,000 Paper Trading Wallet deployed to GitHub Pages.
 
 ## Install / Run / Test
 ```bash

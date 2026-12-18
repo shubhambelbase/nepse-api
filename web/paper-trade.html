@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEPSE AI Paper Trader — Rs. 1,00,000 Real-Life Simulation</title>
+  <meta name="description" content="Automated Rs. 1,00,000 NEPSE paper trading ledger using AI signals with real-life broker fees, SEBON fee, DP charge, 5% capital gains tax, 10-kitta lots, and T+2 share and cash settlement." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fbfaf7;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e2dfd7;
+      --accent: #0f766e;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --wait: #92400e;
+      --wait-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 1.25rem 0 1.25rem;
+    }
+
+    .kpi-item {
+      padding: 0.9rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .kpi-item:last-child { border-right: none; }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.12rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.77rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .workspace-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--ink); border-color: #c5c0b4; }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .input, .select {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.42rem 0.65rem;
+    }
+
+    .settlement-banner {
+      margin-bottom: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.86rem;
+    }
+
+    .settlement-banner-title {
+      margin: 0 0 0.35rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .settlement-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .settlement-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.24rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-family: 'IBM Plex Mono', monospace;
+      background: var(--wait-bg);
+      color: var(--wait);
+      border: 1px solid #fde68a;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .panel + .panel {
+      margin-top: 1.25rem;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 540px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 0.62rem 0.8rem;
+      font-size: 0.77rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    td {
+      padding: 0.6rem 0.8rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: #faf9f5; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sym {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+    }
+
+    .pos { color: var(--pos); font-weight: 600; }
+    .neg { color: var(--neg); font-weight: 600; }
+    .muted { color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.14rem 0.52rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .badge-buy {
+      background: #ecfeff;
+      color: #0e7490;
+      border-color: #a5f3fc;
+    }
+
+    .badge-sell {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: #a7f3d0;
+    }
+
+    .badge-wait {
+      background: var(--wait-bg);
+      color: var(--wait);
+      border-color: #fde68a;
+    }
+
+    .badge-done {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: #a7f3d0;
+    }
+
+    .wrap-cell {
+      white-space: normal;
+      min-width: 185px;
+      max-width: 300px;
+    }
+
+    .rule-note {
+      margin-top: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 2.25rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-item { border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-item { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1>NEPSE AI Paper Trading Wallet</h1>
+        <p class="subtitle">Rs. 1,00,000 automated simulation with real Nepal broker fees, SEBON/DP charges, 5% CGT, 10-kitta lots, and T+2 settlement.</p>
+      </div>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="index.html">Main Dashboard</a>
+        <a href="accuracy.html">Accuracy Tracker</a>
+        <a href="latest/paper_trades.csv">Download paper_trades.csv</a>
+        <a href="https://github.com/shubhambelbase/nepse-api">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="kpi-strip" aria-label="Paper portfolio summary">
+      <div class="kpi-item">
+        <div class="kpi-label">Portfolio Value (Start Rs. 1,00,000)</div>
+        <div class="kpi-value" id="kpi-equity">--</div>
+        <div class="kpi-sub" id="kpi-pnl">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Spendable Cash Now</div>
+        <div class="kpi-value" id="kpi-cash">--</div>
+        <div class="kpi-sub" id="kpi-pending-cash">Pending T+2 cash: Rs. 0</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Stock Holdings Value</div>
+        <div class="kpi-value" id="kpi-holdings">--</div>
+        <div class="kpi-sub" id="kpi-positions-cnt">0 open positions</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Closed Trades &amp; Hold Time</div>
+        <div class="kpi-value" id="kpi-winrate">--</div>
+        <div class="kpi-sub" id="kpi-timing">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Total Real Fees &amp; CGT Tax</div>
+        <div class="kpi-value" id="kpi-fees">--</div>
+        <div class="kpi-sub" id="kpi-cgt">5% CGT on profitable sells: Rs. 0</div>
+      </div>
+    </section>
+
+    <div class="workspace-head">
+      <div class="tabs" role="tablist" aria-label="Paper account view">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="Live">Live Wallet (2026-12-18 Onward)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="2026 Replay">Recent 2026 Full Cycle Replay</button>
+      </div>
+
+      <div class="filters">
+        <input id="search-input" class="input" type="search" placeholder="Search symbol..." aria-label="Search symbol" />
+        <select id="action-select" class="select" aria-label="Filter by order type">
+          <option value="">All Orders (Buy &amp; Sell)</option>
+          <option value="BUY">BUY Orders Only</option>
+          <option value="SELL">SELL Orders Only</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="settlement-banner" aria-label="Pending cash settlements">
+      <h2 class="settlement-banner-title">T+2 Settlement Pipeline (Demat &amp; Broker Payouts)</h2>
+      <div class="settlement-pills" id="settlement-pills">
+        <span class="muted">Loading settlement status...</span>
+      </div>
+    </section>
+
+    <section class="panel" aria-label="Open stock holdings">
+      <div class="panel-header">
+        <h2 class="panel-title">Current Stock Holdings</h2>
+        <span class="panel-note" id="holdings-note">Bought shares lock for 2 trading days (T+2) before selling is allowed</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th>Buy Date</th>
+              <th>Demat Credit</th>
+              <th class="num">Kitta</th>
+              <th class="num">Buy Cost/Sh</th>
+              <th class="num">Current Price</th>
+              <th class="num">Market Value</th>
+              <th class="num">Unrealized P/L</th>
+              <th class="num">Held</th>
+              <th>Demat Status</th>
+            </tr>
+          </thead>
+          <tbody id="positions-tbody">
+            <tr><td colspan="11" class="empty-state">Loading open holdings...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title" id="trades-title">Order, Fee &amp; Cash Settlement Log</h2>
+        <span class="panel-note" id="trades-note">Every order deducts NEPSE broker commission, SEBON fee, DP fee, and 5% CGT on profit</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Order</th>
+              <th>Symbol</th>
+              <th class="num">Kitta</th>
+              <th class="num">Price</th>
+              <th class="num">Gross Rs.</th>
+              <th class="num">Broker</th>
+              <th class="num">SEBON</th>
+              <th class="num">DP</th>
+              <th class="num">CGT Tax</th>
+              <th class="num">Net Cash</th>
+              <th>Settle Date</th>
+              <th>Settlement Status</th>
+              <th class="num">Net P/L</th>
+              <th>Reason</th>
+            </tr>
+          </thead>
+          <tbody id="trades-tbody">
+            <tr><td colspan="15" class="empty-state">Loading paper trade history...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rule-note">
+      <strong>Real-Life NEPSE Trading Rules Simulated:</strong>
+      Starts with <strong>Rs. 1,00,000</strong>. Buys regular equities in multiples of <strong>10 kitta</strong> (no fractional shares, max ~Rs. 25,000 per stock). Deducts NEPSE broker commission (<strong>0.36%</strong> up to Rs. 50,000; <strong>0.33%</strong> up to Rs. 5,00,000; min Rs. 10), <strong>0.015% SEBON fee</strong>, flat <strong>Rs. 25 DP charge</strong> per buy/sell, and <strong>5% short-term Capital Gains Tax</strong> on profitable sells only. Shares cannot be sold until <strong>T+2 Demat credit</strong>, and cash from a sale waits <strong>T+2 NEPSE trading days</strong> before becoming spendable again.
+    </section>
+
+    <footer>
+      <span>Educational paper-trading simulation updated automatically each market run.</span>
+      <span id="updated-at">Updated: --</span>
+    </footer>
+  </main>
+
+  <script>
+    const state = {
+      mode: 'Live',
+      action: '',
+      search: '',
+      trades: [],
+      positions: [],
+      summary: null
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+    }
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const parseLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else { inQuotes = !inQuotes; }
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      };
+      const headers = parseLine(lines[0]);
+      return lines.slice(1).map((line) => {
+        const vals = parseLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ''; });
+        return obj;
+      });
+    }
+
+    function toNum(v) {
+      if (v === '' || v === null || v === undefined) return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function fmtRs(v) {
+      if (v === null || v === undefined || !Number.isFinite(v)) return '--';
+      const absStr = Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return `${v < 0 ? '-' : ''}Rs. ${absStr}`;
+    }
+
+    function renderAll() {
+      const modeKey = state.mode === 'Live' ? 'live' : 'replay_2026';
+      const wallet = (state.summary && state.summary[modeKey]) || {};
+
+      // KPI Strip
+      const eq = toNum(wallet.total_equity);
+      const pnl = toNum(wallet.net_pnl);
+      const retPct = toNum(wallet.net_return_pct);
+      document.getElementById('kpi-equity').textContent = eq !== null ? fmtRs(eq) : '--';
+      const pnlEl = document.getElementById('kpi-pnl');
+      if (pnl !== null && retPct !== null) {
+        pnlEl.textContent = `${pnl >= 0 ? '+' : ''}${fmtRs(pnl)} (${retPct >= 0 ? '+' : ''}${retPct.toFixed(2)}%)`;
+        pnlEl.className = `kpi-sub ${pnl > 0 ? 'pos' : pnl < 0 ? 'neg' : ''}`;
+      } else {
+        pnlEl.textContent = '--';
+        pnlEl.className = 'kpi-sub';
+      }
+
+      document.getElementById('kpi-cash').textContent = fmtRs(toNum(wallet.available_cash));
+      document.getElementById('kpi-pending-cash').textContent = `Pending T+2 cash: ${fmtRs(toNum(wallet.pending_cash) || 0)}`;
+      document.getElementById('kpi-holdings').textContent = fmtRs(toNum(wallet.holdings_value) || 0);
+      document.getElementById('kpi-positions-cnt').textContent = `${wallet.open_positions_count || 0} active positions`;
+
+      const sells = wallet.sell_trades || 0;
+      const wr = toNum(wallet.win_rate_pct);
+      document.getElementById('kpi-winrate').textContent = wr !== null
+        ? `${wr.toFixed(1)}% (${wallet.winning_sells}W/${wallet.losing_sells}L)`
+        : `${wallet.buy_trades || 0} open buys`;
+      document.getElementById('kpi-timing').textContent = sells > 0
+        ? `Avg hold ${wallet.avg_hold_days ?? '--'}d · Cash settle ${wallet.avg_cash_settle_days ?? 2}d`
+        : 'Waiting T+2 Demat unlock before first sell';
+
+      document.getElementById('kpi-fees').textContent = fmtRs(toNum(wallet.total_fees_paid) || 0);
+      document.getElementById('kpi-cgt').textContent = `5% CGT tax paid: ${fmtRs(toNum(wallet.total_cgt_paid) || 0)}`;
+
+      // Pending Settlement Banner
+      const pillsEl = document.getElementById('settlement-pills');
+      const pend = wallet.pending_settlements || [];
+      if (pend.length > 0) {
+        pillsEl.innerHTML = pend.map((p) =>
+          `<span class="settlement-pill">${esc(p.symbol)}: ${fmtRs(toNum(p.amount))} · Waiting ${p.days_elapsed}/${p.days_required}d (Releases ${esc(p.expected_release)})</span>`
+        ).join('');
+      } else {
+        pillsEl.innerHTML = '<span class="muted">No cash currently waiting in T+2 settlement for this account.</span>';
+      }
+
+      // Open Positions Table
+      const q = state.search.trim().toLowerCase();
+      const posRows = state.positions.filter((r) =>
+        r.mode === state.mode && (!q || r.symbol.toLowerCase().includes(q) || (r.sector || '').toLowerCase().includes(q))
+      );
+      document.getElementById('holdings-note').textContent = `${posRows.length} open positions in ${state.mode}`;
+      const posBody = document.getElementById('positions-tbody');
+      if (posRows.length === 0) {
+        posBody.innerHTML = '<tr><td colspan="11" class="empty-state">No open stock holdings in this account right now (100% cash/pending settlement).</td></tr>';
+      } else {
+        posBody.innerHTML = posRows.map((r) => {
+          const kitta = toNum(r.kitta);
+          const costBasis = toNum(r.cost_basis_incl_fees);
+          const buyPerSh = kitta && costBasis ? costBasis / kitta : toNum(r.buy_price);
+          const cur = toNum(r.current_price);
+          const mkt = toNum(r.market_value);
+          const upnl = toNum(r.unrealized_pnl);
+          const upct = toNum(r.unrealized_pnl_pct);
+          const cls = upnl > 0 ? 'pos' : upnl < 0 ? 'neg' : 'muted';
+          const locked = String(r.share_status || '').toLowerCase().includes('locked');
+          return `
+            <tr>
+              <td class="sym">${esc(r.symbol)}</td>
+              <td class="muted">${esc(r.sector || 'Unknown')}</td>
+              <td class="mono">${esc(r.buy_date)}</td>
+              <td class="mono muted">${esc(r.demat_settle_date)}</td>
+              <td class="num mono">${kitta ?? '--'}</td>
+              <td class="num mono">${buyPerSh !== null ? buyPerSh.toFixed(2) : '--'}</td>
+              <td class="num mono">${cur !== null ? cur.toFixed(2) : '--'}</td>
+              <td class="num mono">${fmtRs(mkt)}</td>
+              <td class="num mono ${cls}">${upnl !== null ? `${upnl >= 0 ? '+' : ''}${upnl.toFixed(0)} (${upct >= 0 ? '+' : ''}${upct.toFixed(2)}%)` : '--'}</td>
+              <td class="num mono muted">${r.holding_days ?? 0}d</td>
+              <td><span class="badge ${locked ? 'badge-wait' : 'badge-done'}">${esc(r.share_status)}</span></td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      // Trade Log Table
+      const tradeRows = state.trades.filter((r) => {
+        if (r.mode !== state.mode) return false;
+        if (state.action && r.action !== state.action) return false;
+        if (q && !r.symbol.toLowerCase().includes(q) && !(r.sector || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+      document.getElementById('trades-title').textContent = `${state.mode} Order, Fee & Cash Settlement Log`;
+      document.getElementById('trades-note').textContent = `Showing ${tradeRows.length} executed orders`;
+
+      const tradesBody = document.getElementById('trades-tbody');
+      if (tradeRows.length === 0) {
+        tradesBody.innerHTML = '<tr><td colspan="15" class="empty-state">No matching paper trades yet.</td></tr>';
+      } else {
+        tradesBody.innerHTML = tradeRows.map((r) => {
+          const kitta = toNum(r.kitta);
+          const price = toNum(r.price);
+          const gross = toNum(r.gross_amount);
+          const bFee = toNum(r.broker_fee);
+          const sFee = toNum(r.sebon_fee);
+          const dFee = toNum(r.dp_fee);
+          const cgt = toNum(r.cgt_tax);
+          const netFlow = toNum(r.net_cash_flow);
+          const rpnl = toNum(r.realized_pnl);
+          const rpct = toNum(r.realized_pnl_pct);
+          const isBuy = r.action === 'BUY';
+          const isPending = String(r.settlement_status || '').toLowerCase().includes('lock') ||
+                            String(r.settlement_status || '').toLowerCase().includes('pending');
+          const rpnlCls = rpnl > 0 ? 'pos' : rpnl < 0 ? 'neg' : 'muted';
+          return `
+            <tr>
+              <td class="mono">${esc(r.trade_date)}</td>
+              <td><span class="badge ${isBuy ? 'badge-buy' : 'badge-sell'}">${esc(r.action)}</span></td>
+              <td class="sym">${esc(r.symbol)}</td>
+              <td class="num mono">${kitta ?? '--'}</td>
+              <td class="num mono">${price !== null ? price.toFixed(2) : '--'}</td>
+              <td class="num mono">${gross !== null ? gross.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : '--'}</td>
+              <td class="num mono muted">${bFee !== null ? bFee.toFixed(2) : '--'}</td>
+              <td class="num mono muted">${sFee !== null ? sFee.toFixed(2) : '--'}</td>
+              <td class="num mono muted">${dFee !== null ? dFee.toFixed(0) : '--'}</td>
+              <td class="num mono muted">${cgt ? cgt.toFixed(2) : '0.00'}</td>
+              <td class="num mono ${netFlow > 0 ? 'pos' : ''}">${netFlow !== null ? `${netFlow >= 0 ? '+' : ''}${netFlow.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : '--'}</td>
+              <td class="mono muted">${esc(r.settlement_date)}</td>
+              <td><span class="badge ${isPending ? 'badge-wait' : 'badge-done'}">${esc(r.settlement_status)}</span></td>
+              <td class="num mono ${rpnlCls}">${rpnl !== null ? `${rpnl >= 0 ? '+' : ''}${rpnl.toFixed(0)} (${rpct >= 0 ? '+' : ''}${rpct.toFixed(1)}%)` : '--'}</td>
+              <td class="wrap-cell muted">${esc(r.reason)}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+    }
+
+    async function init() {
+      try {
+        const [tradesCsv, posCsv, summaryJson] = await Promise.all([
+          fetch('latest/paper_trades.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/paper_positions.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/paper_summary.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+        ]);
+        state.trades = parseCSV(tradesCsv);
+        state.positions = parseCSV(posCsv);
+        state.summary = summaryJson;
+        if (summaryJson) {
+          document.getElementById('updated-at').textContent = `Updated: ${summaryJson.updated_at || '--'}`;
+        }
+        renderAll();
+      } catch (e) {
+        document.getElementById('trades-tbody').innerHTML =
+          '<tr><td colspan="15" class="empty-state">Could not load paper trading files.</td></tr>';
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        renderAll();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderAll();
+    });
+
+    document.getElementById('action-select').addEventListener('change', (e) => {
+      state.action = e.target.value;
+      renderAll();
+    });
+
+    init();
+  </script>
+</body>
+</html>

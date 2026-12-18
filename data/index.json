@@ -1,7 +1,7 @@
 {
   "name": "NEPSE API",
   "description": "Nepal Stock Exchange data API",
-  "updated": "2026-12-18T14:05:40.499124Z",
+  "updated": "2026-12-18T14:19:13.432747Z",
   "latest_date": "2026-12-18",
   "available_dates": [
     "2026-12-18"
@@ -12,6 +12,9 @@
     "ai_signals_csv": "data/latest/ai_signals.csv",
     "accuracy_log": "data/latest/accuracy_log.csv",
     "accuracy_summary": "data/latest/accuracy_summary.json",
+    "paper_trades": "data/latest/paper_trades.csv",
+    "paper_positions": "data/latest/paper_positions.csv",
+    "paper_summary": "data/latest/paper_summary.json",
     "today_prices": "data/latest/today_prices.csv",
     "nepse_index": "data/latest/nepse_index.csv",
     "market_summary": "data/latest/market_summary.csv",

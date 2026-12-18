@@ -1,0 +1,212 @@
+{
+  "updated_at": "2026-12-18T14:19:10.696836Z",
+  "latest_market_date": "2026-12-18",
+  "rules": {
+    "starting_capital": 100000.0,
+    "lot_size": 10,
+    "max_per_stock_budget": 25000.0,
+    "demat_settlement": "T+2 trading days (shares locked until Demat credit)",
+    "cash_settlement": "T+2 trading days (sale cash locked until settlement)",
+    "fees": "Broker 0.36%/0.33% (min Rs. 10) + SEBON 0.015% + DP Rs. 25 + CGT 5% short-term on profit",
+    "sell_triggers": "Take profit >= +5.0%, Stop loss <= -4.0%, or 5-7d rotation after T+2"
+  },
+  "live": {
+    "starting_capital": 100000.0,
+    "start_date": "2026-12-18",
+    "latest_date": "2026-12-18",
+    "total_equity": 99800.69,
+    "available_cash": 59984.69,
+    "pending_cash": 0,
+    "holdings_value": 39816.0,
+    "net_pnl": -199.31,
+    "net_return_pct": -0.2,
+    "total_fees_paid": 199.31,
+    "total_cgt_paid": 0.0,
+    "total_trades": 2,
+    "buy_trades": 2,
+    "sell_trades": 0,
+    "winning_sells": 0,
+    "losing_sells": 0,
+    "win_rate_pct": null,
+    "avg_hold_days": null,
+    "avg_cash_settle_days": null,
+    "open_positions_count": 2,
+    "pending_cash_count": 0,
+    "pending_settlements": [],
+    "equity_curve": [
+      {
+        "date": "2026-12-18",
+        "total_equity": 99800.69,
+        "available_cash": 59984.69,
+        "pending_cash": 0,
+        "holdings_value": 39816.0
+      }
+    ]
+  },
+  "replay_2026": {
+    "starting_capital": 100000.0,
+    "start_date": "2026-11-20",
+    "latest_date": "2026-12-17",
+    "total_equity": 95540.72,
+    "available_cash": 49568.72,
+    "pending_cash": 0,
+    "holdings_value": 45972.0,
+    "net_pnl": -4459.28,
+    "net_return_pct": -4.46,
+    "total_fees_paid": 1613.9,
+    "total_cgt_paid": 23.38,
+    "total_trades": 16,
+    "buy_trades": 9,
+    "sell_trades": 7,
+    "winning_sells": 2,
+    "losing_sells": 5,
+    "win_rate_pct": 28.6,
+    "avg_hold_days": 4.4,
+    "avg_cash_settle_days": 2.0,
+    "open_positions_count": 2,
+    "pending_cash_count": 0,
+    "pending_settlements": [],
+    "equity_curve": [
+      {
+        "date": "2026-11-20",
+        "total_equity": 99775.79,
+        "available_cash": 53317.79,
+        "pending_cash": 0,
+        "holdings_value": 46458.0
+      },
+      {
+        "date": "2026-11-23",
+        "total_equity": 99784.79,
+        "available_cash": 53317.79,
+        "pending_cash": 0,
+        "holdings_value": 46467.0
+      },
+      {
+        "date": "2026-11-24",
+        "total_equity": 99310.79,
+        "available_cash": 53317.79,
+        "pending_cash": 0,
+        "holdings_value": 45993.0
+      },
+      {
+        "date": "2026-11-25",
+        "total_equity": 99607.79,
+        "available_cash": 53317.79,
+        "pending_cash": 0,
+        "holdings_value": 46290.0
+      },
+      {
+        "date": "2026-11-26",
+        "total_equity": 98840.05,
+        "available_cash": 36229.04,
+        "pending_cash": 21491.01,
+        "holdings_value": 41120.0
+      },
+      {
+        "date": "2026-11-27",
+        "total_equity": 98409.88,
+        "available_cash": 22653.42,
+        "pending_cash": 45256.46,
+        "holdings_value": 30500.0
+      },
+      {
+        "date": "2026-11-30",
+        "total_equity": 97859.88,
+        "available_cash": 44144.43,
+        "pending_cash": 23765.45,
+        "holdings_value": 29950.0
+      },
+      {
+        "date": "2026-12-01",
+        "total_equity": 97583.38,
+        "available_cash": 67909.88,
+        "pending_cash": 16313.5,
+        "holdings_value": 13360.0
+      },
+      {
+        "date": "2026-12-02",
+        "total_equity": 97393.23,
+        "available_cash": 47769.73,
+        "pending_cash": 16313.5,
+        "holdings_value": 33310.0
+      },
+      {
+        "date": "2026-12-03",
+        "total_equity": 97011.23,
+        "available_cash": 64083.23,
+        "pending_cash": 0,
+        "holdings_value": 32928.0
+      },
+      {
+        "date": "2026-12-04",
+        "total_equity": 97397.36,
+        "available_cash": 45488.86,
+        "pending_cash": 13125.5,
+        "holdings_value": 38783.0
+      },
+      {
+        "date": "2026-12-07",
+        "total_equity": 98397.36,
+        "available_cash": 45488.86,
+        "pending_cash": 13125.5,
+        "holdings_value": 39783.0
+      },
+      {
+        "date": "2026-12-08",
+        "total_equity": 98344.36,
+        "available_cash": 58614.36,
+        "pending_cash": 0,
+        "holdings_value": 39730.0
+      },
+      {
+        "date": "2026-12-09",
+        "total_equity": 98161.09,
+        "available_cash": 34710.15,
+        "pending_cash": 20460.94,
+        "holdings_value": 42990.0
+      },
+      {
+        "date": "2026-12-10",
+        "total_equity": 97581.09,
+        "available_cash": 34710.15,
+        "pending_cash": 20460.94,
+        "holdings_value": 42410.0
+      },
+      {
+        "date": "2026-12-11",
+        "total_equity": 97299.07,
+        "available_cash": 32408.14,
+        "pending_cash": 18717.93,
+        "holdings_value": 46173.0
+      },
+      {
+        "date": "2026-12-14",
+        "total_equity": 97770.07,
+        "available_cash": 32408.14,
+        "pending_cash": 18717.93,
+        "holdings_value": 46644.0
+      },
+      {
+        "date": "2026-12-15",
+        "total_equity": 96378.72,
+        "available_cash": 26699.9,
+        "pending_cash": 22868.82,
+        "holdings_value": 46810.0
+      },
+      {
+        "date": "2026-12-16",
+        "total_equity": 96374.72,
+        "available_cash": 26699.9,
+        "pending_cash": 22868.82,
+        "holdings_value": 46806.0
+      },
+      {
+        "date": "2026-12-17",
+        "total_equity": 95540.72,
+        "available_cash": 49568.72,
+        "pending_cash": 0,
+        "holdings_value": 45972.0
+      }
+    ]
+  }
+}

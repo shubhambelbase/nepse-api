@@ -43,6 +43,7 @@ jobs:
         run: |
           cp web/index.html data/index.html
           cp web/accuracy.html data/accuracy.html
+          cp web/paper-trade.html data/paper-trade.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
