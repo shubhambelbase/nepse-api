@@ -1,7 +1,11 @@
 {
   "name": "NEPSE API",
   "description": "Nepal Stock Exchange data API",
-  "updated": "2026-12-17T15:55:24.506422Z",
+  "updated": "2026-12-18T12:25:31.433817Z",
+  "latest_date": "2026-12-18",
+  "available_dates": [
+    "2026-12-18"
+  ],
   "endpoints": {
     "live_quotes": "data/live/YYYY-MM-DD_live_quotes.csv",
     "market_summary": "data/live/YYYY-MM-DD_market_summary.csv",
@@ -17,5 +21,5 @@
     "indices": "data/indices/INDEX_history.csv",
     "market_depth": "data/market-depth/SYMBOL_YYYY-MM-DD_depth.csv"
   },
-  "raw_csv_base": "https://raw.githubusercontent.com/{owner}/{repo}/main/data/"
+  "raw_csv_base": "https://raw.githubusercontent.com/shubhambelbase/nepse-api/main/data/"
 }

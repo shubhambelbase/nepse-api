@@ -1,30 +1,27 @@
 #!/usr/bin/env python3
-"""Check if market is open - for GitHub Actions"""
+"""Check if NEPSE market is open - for GitHub Actions."""
 
 import asyncio
 import sys
-sys.path.insert(0, 'src')
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 
 from nepse.client import NepseClient
 
 
 async def main():
     async with NepseClient() as client:
-        try:
-            status = await client.get_market_open_status()
-            # Handle both dict and list responses
-            if isinstance(status, dict):
-                is_open = status.get('isOpen', False) or status.get('marketOpen', False)
-            else:
-                is_open = False  # Empty list means closed
-            print(f"Market open: {is_open}")
-            print(f"Status: {status}")
-            with open('market_status.txt', 'w') as f:
-                f.write('true' if is_open else 'false')
-        except Exception as e:
-            print(f"Error checking market status: {e}")
-            with open('market_status.txt', 'w') as f:
-                f.write('true')
+        status = await client.get_market_open_status()
+        if isinstance(status, dict):
+            raw_state = str(status.get("isOpen", "")).strip().upper()
+            is_open = raw_state in ("OPEN", "HALT", "TRUE", "1")
+        else:
+            is_open = False
+
+        print(f"Market open: {is_open}")
+        print(f"Status: {status}")
+        Path("market_status.txt").write_text("true" if is_open else "false", encoding="utf-8")
 
 
 if __name__ == "__main__":

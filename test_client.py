@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Test script to verify NEPSE client works"""
+"""Test script to verify NEPSE client works against all core endpoints."""
 
 import asyncio
 import sys
@@ -11,76 +11,63 @@ from nepse.client import NepseClient
 
 
 async def test_client():
-    """Test basic client functionality"""
+    """Test core NEPSE client endpoints."""
     print("Testing NEPSE Client...")
-    
+
     async with NepseClient() as client:
-        # Test authentication
         print("\n1. Testing authentication...")
-        try:
-            # This will trigger authentication via prove endpoint
-            await client._refresh_token()
-            print(f"   [OK] Authenticated successfully")
-            print(f"   Token: {client._tokens.access_token[:50]}...")
-        except Exception as e:
-            print(f"   [FAIL] Authentication failed: {e}")
-            return
-        
-        # Test market open status
+        await client._refresh_token()
+        print("   [OK] Authenticated successfully")
+        print(f"   Token: {client._tokens.access_token[:50]}...")
+
         print("\n2. Testing market open status...")
-        try:
-            status = await client.get_market_open_status()
-            print(f"   [OK] Market status: {status}")
-        except Exception as e:
-            print(f"   [FAIL] Market status failed: {e}")
-        
-        # Test NEPSE index
+        status = await client.get_market_open_status()
+        print(f"   [OK] Market status: {status}")
+        assert isinstance(status, dict) and "isOpen" in status
+
         print("\n3. Testing NEPSE index...")
-        try:
-            index = await client.get_nepse_index()
-            print(f"   [OK] Index: {index}")
-        except Exception as e:
-            print(f"   [FAIL] Index failed: {e}")
-        
-        # Test market summary
+        index = await client.get_nepse_index()
+        print(f"   [OK] Indices: {len(index)}")
+        assert len(index) > 0, "Expected non-empty NEPSE indices"
+
         print("\n4. Testing market summary...")
-        try:
-            summary = await client.get_market_summary()
-            print(f"   [OK] Summary: {summary}")
-        except Exception as e:
-            print(f"   [FAIL] Summary failed: {e}")
-        
-        # Test live market (small sample)
+        summary = await client.get_market_summary()
+        print(f"   [OK] Summary items: {len(summary)}")
+        assert len(summary) > 0, "Expected non-empty market summary"
+
         print("\n5. Testing live market...")
-        try:
-            live = await client.get_live_market()
-            print(f"   [OK] Live market: {len(live)} symbols")
-            if live:
-                print(f"   Sample: {live[0]}")
-        except Exception as e:
-            print(f"   [FAIL] Live market failed: {e}")
-        
-        # Test top gainers
-        print("\n6. Testing top gainers...")
-        try:
-            gainers = await client.get_top_gainers()
-            print(f"   [OK] Top gainers: {len(gainers)}")
-            if gainers:
-                print(f"   Top: {gainers[0]}")
-        except Exception as e:
-            print(f"   [FAIL] Top gainers failed: {e}")
-        
-        # Test company list
-        print("\n7. Testing company list...")
-        try:
-            companies = await client.get_company_list()
-            print(f"   [OK] Companies: {len(companies)}")
-            if companies:
-                print(f"   Sample: {companies[0]}")
-        except Exception as e:
-            print(f"   [FAIL] Company list failed: {e}")
-        
-        print("\n[DONE] All tests completed!")
+        live = await client.get_live_market()
+        print(f"   [OK] Live market: {len(live)} symbols (0 when market is closed)")
+
+        print("\n6. Testing today's prices...")
+        prices = await client.get_today_prices(page=0, size=10)
+        items = prices.get("content", [])
+        print(f"   [OK] Today's prices sample: {len(items)} items (total={prices.get('totalElements')})")
+        assert len(items) > 0, "Expected non-empty today's prices"
+
+        print("\n7. Testing floor sheet...")
+        fs = await client.get_floor_sheet(page=0, size=10)
+        fs_items = fs.get("floorsheets", {}).get("content", [])
+        print(f"   [OK] Floor sheet sample: {len(fs_items)} entries")
+        assert len(fs_items) > 0, "Expected non-empty floor sheet"
+
+        print("\n8. Testing top gainers & sector summary...")
+        gainers = await client.get_top_gainers(all_symbols=False)
+        sectors = await client.get_sector_summary()
+        print(f"   [OK] Top gainers: {len(gainers)}, Sectors: {len(sectors)}")
+        assert len(gainers) > 0 and len(sectors) > 0
+
+        print("\n9. Testing company list...")
+        companies = await client.get_company_list()
+        print(f"   [OK] Companies: {len(companies)}")
+        assert len(companies) > 0
+
+        print("\n10. Testing historical data (NABIL)...")
+        hist = await client.get_historical_data("NABIL")
+        print(f"   [OK] Historical records for NABIL: {len(hist)}")
+        assert len(hist) > 0
+
+        print("\n[DONE] All tests passed!")
 
 
 if __name__ == "__main__":
