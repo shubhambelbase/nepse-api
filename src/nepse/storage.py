@@ -1,11 +1,13 @@
 """
 CSV Storage Module for NEPSE Data
 
-Organizes data in systematic CSV files by category and date.
+Organizes data in systematic CSV files by category and date,
+plus stable date-free snapshots in data/latest/.
 """
 
 import csv
 import logging
+import shutil
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -41,7 +43,7 @@ class CSVStorage:
     def _ensure_directories(self):
         """Create all required subdirectories."""
         subdirs = [
-            "live", "historical", "indices", "floorsheet",
+            "live", "latest", "historical", "indices", "floorsheet",
             "company", "market-depth", "summary"
         ]
         for subdir in subdirs:
@@ -85,6 +87,11 @@ class CSVStorage:
 
         logger.info(f"Written {len(rows)} rows to {filepath}")
 
+    def _sync_latest(self, source_path: Path, latest_name: str):
+        """Copy the latest file to data/latest/<latest_name> for direct, date-free access."""
+        if source_path.exists():
+            shutil.copy2(source_path, self.base_path / "latest" / latest_name)
+
     def _read_csv(self, filepath: Path) -> pd.DataFrame:
         """Read CSV as DataFrame."""
         if not filepath.exists():
@@ -94,32 +101,40 @@ class CSVStorage:
     # === Live Data ===
 
     def save_live_quotes(self, quotes: List[LiveQuote], date_str: Optional[str] = None):
-        """Append live quotes snapshot to dated CSV."""
+        """Append live quotes snapshot to dated CSV and update latest snapshot."""
+        if not quotes:
+            return
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_live_quotes.csv"
-        self._write_csv(filepath, [q.model_dump() for q in quotes])
+        rows = [q.model_dump() for q in quotes]
+        self._write_csv(filepath, rows)
+        self._write_csv(self.base_path / "latest" / "live_quotes.csv", rows, overwrite=True)
 
     def save_market_summary(self, summary: MarketSummary, date_str: Optional[str] = None):
-        """Append market summary snapshot to dated CSV."""
+        """Append market summary snapshot to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_market_summary.csv"
-        self._write_csv(filepath, [summary.model_dump()])
+        rows = [summary.model_dump()]
+        self._write_csv(filepath, rows)
+        self._write_csv(self.base_path / "latest" / "market_summary.csv", rows, overwrite=True)
 
     def save_nepse_index(
         self,
         index: Union[NepseIndex, List[NepseIndex]],
         date_str: Optional[str] = None,
     ):
-        """Append NEPSE index snapshot(s) to dated CSV."""
+        """Append NEPSE index snapshot(s) to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_nepse_index.csv"
         items = index if isinstance(index, list) else [index]
-        self._write_csv(filepath, [i.model_dump() for i in items])
+        rows = [i.model_dump() for i in items]
+        self._write_csv(filepath, rows)
+        self._write_csv(self.base_path / "latest" / "nepse_index.csv", rows, overwrite=True)
 
     # === Floor Sheet ===
 
     def save_floor_sheet(self, entries: List[FloorSheetEntry], date_str: Optional[str] = None):
-        """Save floor sheet entries to dated CSV, deduplicated by contract_id."""
+        """Save floor sheet entries to dated CSV (deduplicated by contract_id) and update latest."""
         if not entries:
             return
         date_str = date_str or npt_today()
@@ -137,40 +152,47 @@ class CSVStorage:
         else:
             self._write_csv(filepath, new_rows, overwrite=True)
 
+        self._sync_latest(filepath, "floorsheet.csv")
+
     # === Today's Prices ===
 
     def save_today_prices(self, prices: List[LiveQuote], date_str: Optional[str] = None):
-        """Save latest daily prices snapshot for the date (overwrites same-day snapshot)."""
+        """Save latest daily prices snapshot for the date and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_today_prices.csv"
         self._write_csv(filepath, [p.model_dump() for p in prices], overwrite=True)
+        self._sync_latest(filepath, "today_prices.csv")
 
     # === Top Lists ===
 
     def save_top_gainers(self, gainers: List[TopGainerLoser], date_str: Optional[str] = None):
-        """Save top gainers to dated CSV (overwrites same-day snapshot)."""
+        """Save top gainers to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "summary" / f"{date_str}_top_gainers.csv"
         self._write_csv(filepath, [g.model_dump() for g in gainers], overwrite=True)
+        self._sync_latest(filepath, "top_gainers.csv")
 
     def save_top_losers(self, losers: List[TopGainerLoser], date_str: Optional[str] = None):
-        """Save top losers to dated CSV (overwrites same-day snapshot)."""
+        """Save top losers to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "summary" / f"{date_str}_top_losers.csv"
         self._write_csv(filepath, [l.model_dump() for l in losers], overwrite=True)
+        self._sync_latest(filepath, "top_losers.csv")
 
     def save_top_turnover(self, turnover: List[TopGainerLoser], date_str: Optional[str] = None):
-        """Save top turnover to dated CSV (overwrites same-day snapshot)."""
+        """Save top turnover to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "summary" / f"{date_str}_top_turnover.csv"
         self._write_csv(filepath, [t.model_dump() for t in turnover], overwrite=True)
+        self._sync_latest(filepath, "top_turnover.csv")
 
     # === Company Data ===
 
     def save_company_list(self, companies: List[Company]):
-        """Save company master list (overwrites)."""
+        """Save company master list and copy to data/latest/companies.csv."""
         filepath = self.base_path / "company" / "companies.csv"
         self._write_csv(filepath, [c.model_dump() for c in companies], overwrite=True)
+        self._sync_latest(filepath, "companies.csv")
 
     def save_company_detail(self, company: Company):
         """Save detailed company info."""
@@ -251,10 +273,11 @@ class CSVStorage:
     # === Sector Summary ===
 
     def save_sector_summary(self, sectors: List[SectorSummary], date_str: Optional[str] = None):
-        """Save sector summary to dated CSV (overwrites same-day snapshot)."""
+        """Save sector summary to dated CSV and update latest snapshot."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "summary" / f"{date_str}_sector_summary.csv"
         self._write_csv(filepath, [s.model_dump() for s in sectors], overwrite=True)
+        self._sync_latest(filepath, "sector_summary.csv")
 
     # === Members/Brokers ===
 

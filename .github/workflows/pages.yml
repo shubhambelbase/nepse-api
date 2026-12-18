@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - 'data/**'
+      - '.github/workflows/pages.yml'
   workflow_dispatch:
 
 permissions:
@@ -23,102 +24,253 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      
+
       - name: Setup Pages
         uses: actions/configure-pages@v4
-      
+
       - name: Create static site
         run: |
-          # Create a simple index.html for the GitHub Pages site
           cat > data/index.html << 'EOF'
           <!DOCTYPE html>
           <html lang="en">
           <head>
               <meta charset="UTF-8">
               <meta name="viewport" content="width=device-width, initial-scale=1.0">
-              <title>NEPSE API</title>
+              <title>NEPSE Data Portal — Nepal Stock Exchange CSV &amp; JSON Feed</title>
+              <meta name="description" content="Automated Nepal Stock Exchange (NEPSE) market snapshots, company directory, floor sheet, and historical CSV feeds updated via GitHub Actions.">
+              <link rel="preconnect" href="https://fonts.googleapis.com">
+              <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+              <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
               <style>
-                  body { font-family: system-ui, sans-serif; max-width: 800px; margin: 2rem auto; padding: 0 1rem; }
-                  .endpoint { background: #f5f5f5; padding: 1rem; margin: 1rem 0; border-radius: 8px; }
-                  .endpoint h3 { margin-top: 0; color: #2c3e50; }
-                  code { background: #e8e8e8; padding: 0.2rem 0.4rem; border-radius: 4px; }
-                  a { color: #3498db; }
-                  .badge { display: inline-block; background: #27ae60; color: white; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.85rem; }
+                  :root {
+                      --bg: #f6f5f1;
+                      --surface: #ffffff;
+                      --ink: #16181d;
+                      --muted: #4b5563;
+                      --line: #d8d5cc;
+                      --accent: #0f766e;
+                      --accent-hover: #0d5e58;
+                  }
+                  * { box-sizing: border-box; }
+                  body {
+                      font-family: 'IBM Plex Sans', sans-serif;
+                      background: var(--bg);
+                      color: var(--ink);
+                      margin: 0;
+                      line-height: 1.6;
+                  }
+                  .wrap {
+                      max-width: 960px;
+                      margin: 0 auto;
+                      padding: 2.5rem 1.25rem 3.5rem;
+                  }
+                  header {
+                      border-bottom: 1px solid var(--line);
+                      padding-bottom: 1.5rem;
+                      margin-bottom: 2rem;
+                  }
+                  h1 {
+                      font-size: 2rem;
+                      line-height: 1.2;
+                      margin: 0 0 0.5rem;
+                      letter-spacing: -0.02em;
+                  }
+                  .subtitle {
+                      color: var(--muted);
+                      margin: 0 0 1rem;
+                      max-width: 65ch;
+                  }
+                  .meta-row {
+                      display: flex;
+                      flex-wrap: wrap;
+                      gap: 1rem;
+                      font-family: 'IBM Plex Mono', monospace;
+                      font-size: 0.875rem;
+                      color: var(--muted);
+                  }
+                  h2 {
+                      font-size: 1.25rem;
+                      margin: 2rem 0 0.75rem;
+                  }
+                  .panel {
+                      background: var(--surface);
+                      border: 1px solid var(--line);
+                      border-radius: 8px;
+                      overflow-x: auto;
+                  }
+                  table {
+                      width: 100%;
+                      border-collapse: collapse;
+                      font-size: 0.95rem;
+                  }
+                  th, td {
+                      text-align: left;
+                      padding: 0.75rem 1rem;
+                      border-bottom: 1px solid var(--line);
+                  }
+                  th {
+                      font-weight: 600;
+                      color: var(--muted);
+                      font-size: 0.85rem;
+                      background: #fbfaf7;
+                  }
+                  tr:last-child td { border-bottom: none; }
+                  code {
+                      font-family: 'IBM Plex Mono', monospace;
+                      font-size: 0.85rem;
+                      background: #f0eee8;
+                      padding: 0.15rem 0.4rem;
+                      border-radius: 4px;
+                  }
+                  a {
+                      color: var(--accent);
+                      font-weight: 500;
+                      text-decoration: none;
+                  }
+                  a:hover { color: var(--accent-hover); text-decoration: underline; }
+                  a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+                  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+                  footer {
+                      margin-top: 2.5rem;
+                      padding-top: 1.25rem;
+                      border-top: 1px solid var(--line);
+                      font-size: 0.875rem;
+                      color: var(--muted);
+                  }
               </style>
           </head>
           <body>
-              <h1>NEPSE API</h1>
-              <p>Nepal Stock Exchange data API - automated daily collection via GitHub Actions</p>
-              
-              <div class="endpoint">
-                  <h3>Live Data (Updated every 15 min during market hours)</h3>
-                  <ul>
-                      <li><code>data/live/YYYY-MM-DD_live_quotes.csv</code> - Real-time quotes for all symbols</li>
-                      <li><code>data/live/YYYY-MM-DD_market_summary.csv</code> - Turnover, trades, volume</li>
-                      <li><code>data/live/YYYY-MM-DD_nepse_index.csv</code> - NEPSE index value & change</li>
-                      <li><code>data/live/YYYY-MM-DD_today_prices.csv</code> - End-of-day prices</li>
-                  </ul>
-              </div>
-              
-              <div class="endpoint">
-                  <h3>Floor Sheet & Trade Log</h3>
-                  <ul>
-                      <li><code>data/floorsheet/YYYY-MM-DD_floorsheet.csv</code> - Individual trades (buyer/seller broker, qty, price)</li>
-                  </ul>
-              </div>
-              
-              <div class="endpoint">
-                  <h3>Top Lists</h3>
-                  <ul>
-                      <li><code>data/summary/YYYY-MM-DD_top_gainers.csv</code></li>
-                      <li><code>data/summary/YYYY-MM-DD_top_losers.csv</code></li>
-                      <li><code>data/summary/YYYY-MM-DD_top_turnover.csv</code></li>
-                  </ul>
-              </div>
-              
-              <div class="endpoint">
-                  <h3>Company Data</h3>
-                  <ul>
-                      <li><code>data/company/companies.csv</code> - Master list of all listed companies</li>
-                      <li><code>data/company/company_details_SYMBOL.csv</code> - Detailed info per company</li>
-                      <li><code>data/company/members.csv</code> - Broker/member directory</li>
-                  </ul>
-              </div>
-              
-              <div class="endpoint">
-                  <h3>Historical & Sector Data</h3>
-                  <ul>
-                      <li><code>data/historical/SYMBOL_historical.csv</code> - OHLCV history</li>
-                      <li><code>data/indices/INDEX_history.csv</code> - Index history</li>
-                      <li><code>data/summary/YYYY-MM-DD_sector_summary.csv</code> - Sector performance</li>
-                      <li><code>data/market-depth/SYMBOL_YYYY-MM-DD_depth.csv</code> - Order book</li>
-                  </ul>
-              </div>
-              
-              <div class="endpoint">
-                  <h3>Access Methods</h3>
-                  <p><strong>Raw CSV (GitHub):</strong> <code>https://raw.githubusercontent.com/OWNER/REPO/main/data/...</code></p>
-                  <p><strong>GitHub Pages:</strong> <code>https://OWNER.github.io/REPO/data/...</code></p>
-                  <p><strong>API Index:</strong> <a href="index.json">index.json</a></p>
-              </div>
-              
-              <hr>
-              <p><small>Data source: <a href="https://nepalstock.com">nepalstock.com</a> | Updated automatically via GitHub Actions | <a href="https://github.com/OWNER/REPO">Repository</a></small></p>
+              <main class="wrap">
+                  <header>
+                      <h1>NEPSE Market Data Portal</h1>
+                      <p class="subtitle">Public Nepal Stock Exchange CSV and JSON datasets collected automatically via GitHub Actions.</p>
+                      <div class="meta-row">
+                          <span id="updated-at">Loading latest metadata...</span>
+                          <span><a href="index.json">index.json</a></span>
+                          <span><a href="https://github.com/shubhambelbase/nepse-api">GitHub Repository</a></span>
+                      </div>
+                  </header>
+
+                  <h2>Latest Snapshot Files</h2>
+                  <div class="panel">
+                      <table>
+                          <thead>
+                              <tr>
+                                  <th>Dataset</th>
+                                  <th>Description</th>
+                                  <th>Direct Links</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <tr>
+                                  <td>Today's Prices</td>
+                                  <td>Daily open, high, low, close, volume, and turnover for all traded stocks</td>
+                                  <td class="links"><a href="latest/today_prices.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/today_prices.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Listed Companies</td>
+                                  <td>Security IDs, symbols, sectors, active status, and latest market prices</td>
+                                  <td class="links"><a href="latest/companies.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/companies.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>NEPSE Indices</td>
+                                  <td>NEPSE, Sensitive, Float, and Sensitive Float index values and changes</td>
+                                  <td class="links"><a href="latest/nepse_index.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/nepse_index.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Market Summary</td>
+                                  <td>Total market turnover, traded shares, total transactions, and status</td>
+                                  <td class="links"><a href="latest/market_summary.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/market_summary.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Floor Sheet</td>
+                                  <td>Recent trade-by-trade contracts with buyer and seller brokers</td>
+                                  <td class="links"><a href="latest/floorsheet.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/floorsheet.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Top Gainers</td>
+                                  <td>Top advancing symbols with price change, volume, and turnover</td>
+                                  <td class="links"><a href="latest/top_gainers.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/top_gainers.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Top Losers</td>
+                                  <td>Top declining symbols with price change, volume, and turnover</td>
+                                  <td class="links"><a href="latest/top_losers.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/top_losers.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Top Turnover</td>
+                                  <td>Highest-turnover symbols with closing price, volume, and change</td>
+                                  <td class="links"><a href="latest/top_turnover.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/top_turnover.csv">GitHub Table</a></td>
+                              </tr>
+                              <tr>
+                                  <td>Sector Summary</td>
+                                  <td>Sector turnover, volume, trades, company count, and top movers</td>
+                                  <td class="links"><a href="latest/sector_summary.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/sector_summary.csv">GitHub Table</a></td>
+                              </tr>
+                          </tbody>
+                      </table>
+                  </div>
+
+                  <h2>Dated &amp; Historical Endpoints</h2>
+                  <div class="panel">
+                      <table>
+                          <thead>
+                              <tr>
+                                  <th>Category</th>
+                                  <th>Path Pattern</th>
+                              </tr>
+                          </thead>
+                          <tbody>
+                              <tr>
+                                  <td>Live Intraday Quotes</td>
+                                  <td><code>live/YYYY-MM-DD_live_quotes.csv</code></td>
+                              </tr>
+                              <tr>
+                                  <td>Daily Prices</td>
+                                  <td><code>live/YYYY-MM-DD_today_prices.csv</code></td>
+                              </tr>
+                              <tr>
+                                  <td>Floor Sheet Archive</td>
+                                  <td><code>floorsheet/YYYY-MM-DD_floorsheet.csv</code></td>
+                              </tr>
+                              <tr>
+                                  <td>Historical OHLCV</td>
+                                  <td><code>historical/SYMBOL_historical.csv</code></td>
+                              </tr>
+                          </tbody>
+                      </table>
+                  </div>
+
+                  <footer>
+                      Data source: <a href="https://nepalstock.com">nepalstock.com</a>. Unofficial educational feed; verify against official NEPSE disclosures before making trading decisions.
+                  </footer>
+              </main>
+              <script>
+                  fetch('index.json')
+                      .then(r => r.json())
+                      .then(data => {
+                          const el = document.getElementById('updated-at');
+                          el.textContent = 'Latest trading date: ' + (data.latest_date || 'N/A') + ' | Updated: ' + data.updated;
+                      })
+                      .catch(() => {
+                          document.getElementById('updated-at').textContent = 'Metadata unavailable; use the direct CSV links below.';
+                      });
+              </script>
           </body>
           </html>
           EOF
-      
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: data
-      
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4

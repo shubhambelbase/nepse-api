@@ -73,17 +73,10 @@ class Company(BaseModel):
     sector: Optional[str] = None
     status: Optional[str] = None
     instrument_type: Optional[str] = None
-    listing_date: Optional[date] = None
-    paid_up_value: Optional[Decimal] = None
     market_price: Optional[Decimal] = None
-    total_shares: Optional[int] = None
-    public_shares: Optional[int] = None
-    promoter_shares: Optional[int] = None
-    eps: Optional[Decimal] = None
-    pe_ratio: Optional[Decimal] = None
-    book_value: Optional[Decimal] = None
-    dividend_percent: Optional[Decimal] = None
-    bonus_percent: Optional[Decimal] = None
+    website: Optional[str] = None
+    email: Optional[str] = None
+    regulatory_body: Optional[str] = None
     timestamp: datetime = Field(default_factory=_npt_now)
 
 
@@ -116,8 +109,6 @@ class HistoricalData(BaseModel):
     low: Optional[Decimal] = None
     close: Optional[Decimal] = None
     volume: Optional[int] = None
-    turnover: Optional[Decimal] = None
-    trades: Optional[int] = None
 
 
 class IndexHistory(BaseModel):
@@ -151,7 +142,6 @@ class Member(BaseModel):
     timestamp: datetime = Field(default_factory=_npt_now)
 
 
-# Serialization helpers
 def serialize_decimal(v: Optional[Decimal]) -> Optional[float]:
     return float(v) if v is not None else None
 

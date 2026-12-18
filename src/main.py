@@ -149,6 +149,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
     # 1. Live market snapshot (empty list outside trading hours)
     logger.info("Fetching live market...")
+    live_by_symbol: Dict[str, LiveQuote] = {}
     try:
         live_data = await client.get_live_market()
         if live_data:
@@ -156,6 +157,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
             if quotes:
                 storage.save_live_quotes(quotes, today)
                 saved_counts["live_quotes"] = len(quotes)
+                live_by_symbol = {q.symbol: q for q in quotes}
                 logger.info(f"Saved {len(quotes)} live quotes")
         else:
             logger.info("Live market returned 0 entries (normal when market is closed)")
@@ -205,6 +207,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
     # 4. Today's prices (0-indexed pagination, 'content' key)
     logger.info("Fetching today's prices...")
+    price_by_symbol: Dict[str, LiveQuote] = dict(live_by_symbol)
     try:
         page = 0
         all_prices: List[LiveQuote] = []
@@ -218,7 +221,9 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 price_date = str(items[0]["businessDate"])
             for item in items:
                 if item.get("symbol"):
-                    all_prices.append(_parse_quote(item))
+                    q = _parse_quote(item)
+                    all_prices.append(q)
+                    price_by_symbol[q.symbol] = q
             if price_data.get("last") is True or len(items) < 500:
                 break
             page += 1
@@ -230,26 +235,46 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching today prices: {e}")
 
-    # 5. Top lists
+    # 5. Top lists (enriched with volume/turnover/change from price_by_symbol)
     logger.info("Fetching top lists...")
     try:
+        def _build_top_row(idx: int, item: Dict[str, Any]) -> TopGainerLoser:
+            sym = item.get("symbol", "")
+            ref = price_by_symbol.get(sym)
+            ltp = _to_decimal(
+                item.get("ltp")
+                if item.get("ltp") is not None
+                else item.get("closingPrice")
+                if item.get("closingPrice") is not None
+                else item.get("cp")
+            ) or (ref.ltp if ref else None)
+            change = _to_decimal(
+                item.get("pointChange") if item.get("pointChange") is not None else item.get("change")
+            )
+            if change is None and ref:
+                change = ref.change
+            pct = _to_decimal(
+                item.get("percentageChange")
+                if item.get("percentageChange") is not None
+                else item.get("percentChange")
+            )
+            if pct is None and ref:
+                pct = ref.percent_change
+            vol = _to_int(item.get("volume")) or (ref.volume if ref else None)
+            tov = _to_decimal(item.get("turnover")) or (ref.turnover if ref else None)
+            return TopGainerLoser(
+                symbol=sym,
+                ltp=ltp,
+                change=change,
+                percent_change=pct,
+                volume=vol,
+                turnover=tov,
+                rank=idx + 1,
+            )
+
         gainers = await client.get_top_gainers(all_symbols=False)
         if gainers:
-            g_list = [
-                TopGainerLoser(
-                    symbol=g.get("symbol", ""),
-                    ltp=_to_decimal(g.get("ltp") if g.get("ltp") is not None else g.get("cp")),
-                    change=_to_decimal(g.get("pointChange") if g.get("pointChange") is not None else g.get("change")),
-                    percent_change=_to_decimal(
-                        g.get("percentageChange")
-                        if g.get("percentageChange") is not None
-                        else g.get("percentChange")
-                    ),
-                    rank=idx + 1,
-                )
-                for idx, g in enumerate(gainers)
-                if g.get("symbol")
-            ]
+            g_list = [_build_top_row(idx, g) for idx, g in enumerate(gainers) if g.get("symbol")]
             if g_list:
                 storage.save_top_gainers(g_list, today)
                 saved_counts["top_gainers"] = len(g_list)
@@ -257,23 +282,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
         losers = await client.get_top_losers(all_symbols=False)
         if losers:
-            l_list = [
-                TopGainerLoser(
-                    symbol=item.get("symbol", ""),
-                    ltp=_to_decimal(item.get("ltp") if item.get("ltp") is not None else item.get("cp")),
-                    change=_to_decimal(
-                        item.get("pointChange") if item.get("pointChange") is not None else item.get("change")
-                    ),
-                    percent_change=_to_decimal(
-                        item.get("percentageChange")
-                        if item.get("percentageChange") is not None
-                        else item.get("percentChange")
-                    ),
-                    rank=idx + 1,
-                )
-                for idx, item in enumerate(losers)
-                if item.get("symbol")
-            ]
+            l_list = [_build_top_row(idx, l) for idx, l in enumerate(losers) if l.get("symbol")]
             if l_list:
                 storage.save_top_losers(l_list, today)
                 saved_counts["top_losers"] = len(l_list)
@@ -281,16 +290,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
         turnover = await client.get_top_turnover(all_symbols=False)
         if turnover:
-            t_list = [
-                TopGainerLoser(
-                    symbol=t.get("symbol", ""),
-                    ltp=_to_decimal(t.get("closingPrice") if t.get("closingPrice") is not None else t.get("ltp")),
-                    turnover=_to_decimal(t.get("turnover")),
-                    rank=idx + 1,
-                )
-                for idx, t in enumerate(turnover)
-                if t.get("symbol")
-            ]
+            t_list = [_build_top_row(idx, t) for idx, t in enumerate(turnover) if t.get("symbol")]
             if t_list:
                 storage.save_top_turnover(t_list, today)
                 saved_counts["top_turnover"] = len(t_list)
@@ -327,23 +327,37 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching floor sheet: {e}")
 
-    # 7. Company list
+    # 7. Company list (enriched with latest market_price where available)
     logger.info("Fetching company list...")
+    company_sector_map: Dict[str, str] = {}
+    sector_company_counts: Dict[str, int] = {}
     try:
         companies = await client.get_company_list()
         if companies:
-            c_list = [
-                Company(
-                    security_id=_to_int(c.get("id")),
-                    symbol=c.get("symbol", ""),
-                    company_name=c.get("companyName") or c.get("name"),
-                    sector=c.get("sectorName") or c.get("sector"),
-                    status=c.get("status"),
-                    instrument_type=c.get("instrumentType"),
+            c_list: List[Company] = []
+            for c in companies:
+                sym = c.get("symbol", "")
+                if not sym:
+                    continue
+                sector = c.get("sectorName") or c.get("sector")
+                if sector:
+                    company_sector_map[sym] = sector
+                    sector_company_counts[sector] = sector_company_counts.get(sector, 0) + 1
+                ref = price_by_symbol.get(sym)
+                c_list.append(
+                    Company(
+                        security_id=_to_int(c.get("id")),
+                        symbol=sym,
+                        company_name=c.get("companyName") or c.get("name"),
+                        sector=sector,
+                        status=c.get("status"),
+                        instrument_type=c.get("instrumentType"),
+                        market_price=ref.ltp if ref else None,
+                        website=c.get("website") or None,
+                        email=c.get("companyEmail") or None,
+                        regulatory_body=c.get("regulatoryBody") or None,
+                    )
                 )
-                for c in companies
-                if c.get("symbol")
-            ]
             if c_list:
                 storage.save_company_list(c_list)
                 saved_counts["companies"] = len(c_list)
@@ -351,28 +365,47 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching company list: {e}")
 
-    # 8. Sector summary
+    # 8. Sector summary (enriched with company_count, top_gainer, top_loser)
     logger.info("Fetching sector summary...")
     try:
+        sector_quotes: Dict[str, List[LiveQuote]] = {}
+        for sym, q in price_by_symbol.items():
+            sec = company_sector_map.get(sym)
+            if sec and q.percent_change is not None:
+                sector_quotes.setdefault(sec, []).append(q)
+
         sectors = await client.get_sector_summary()
         if sectors:
-            s_list = [
-                SectorSummary(
-                    sector_name=s.get("sectorName") or s.get("name", ""),
-                    total_turnover=_to_decimal(
-                        s.get("turnOverValues") if s.get("turnOverValues") is not None else s.get("totalTurnover")
-                    ),
-                    total_volume=_to_int(
-                        s.get("turnOverVolume") if s.get("turnOverVolume") is not None else s.get("totalVolume")
-                    ),
-                    total_trades=_to_int(
-                        s.get("totalTransaction") if s.get("totalTransaction") is not None else s.get("totalTrades")
-                    ),
-                    business_date=s.get("businessDate"),
+            s_list: List[SectorSummary] = []
+            for s in sectors:
+                sname = s.get("sectorName") or s.get("name", "")
+                bdate = s.get("businessDate")
+                tov = _to_decimal(
+                    s.get("turnOverValues") if s.get("turnOverValues") is not None else s.get("totalTurnover")
                 )
-                for s in sectors
-                if s.get("sectorName") or s.get("name")
-            ]
+                if not sname or (bdate == "1970-01-01" and (tov is None or tov == 0)):
+                    continue
+                quotes_in_sector = sector_quotes.get(sname, [])
+                top_g = max(quotes_in_sector, key=lambda q: q.percent_change).symbol if quotes_in_sector else None
+                top_l = min(quotes_in_sector, key=lambda q: q.percent_change).symbol if quotes_in_sector else None
+                s_list.append(
+                    SectorSummary(
+                        sector_name=sname,
+                        total_turnover=tov,
+                        total_volume=_to_int(
+                            s.get("turnOverVolume") if s.get("turnOverVolume") is not None else s.get("totalVolume")
+                        ),
+                        total_trades=_to_int(
+                            s.get("totalTransaction")
+                            if s.get("totalTransaction") is not None
+                            else s.get("totalTrades")
+                        ),
+                        company_count=sector_company_counts.get(sname),
+                        top_gainer=top_g,
+                        top_loser=top_l,
+                        business_date=bdate,
+                    )
+                )
             if s_list:
                 storage.save_sector_summary(s_list, today)
                 saved_counts["sector_summary"] = len(s_list)
@@ -446,7 +479,7 @@ async def fetch_historical_data(
 
 
 def create_api_index(data_path: Path):
-    """Create index.json for GitHub Pages."""
+    """Create index.json for GitHub Pages and direct API consumers."""
     repo = os.environ.get("GITHUB_REPOSITORY", "shubhambelbase/nepse-api")
     available_dates = sorted({
         *CSVStorage(data_path).list_available_dates("live"),
@@ -459,7 +492,18 @@ def create_api_index(data_path: Path):
         "updated": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "latest_date": available_dates[-1] if available_dates else None,
         "available_dates": available_dates[-30:],
-        "endpoints": {
+        "latest_endpoints": {
+            "today_prices": "data/latest/today_prices.csv",
+            "nepse_index": "data/latest/nepse_index.csv",
+            "market_summary": "data/latest/market_summary.csv",
+            "floor_sheet": "data/latest/floorsheet.csv",
+            "top_gainers": "data/latest/top_gainers.csv",
+            "top_losers": "data/latest/top_losers.csv",
+            "top_turnover": "data/latest/top_turnover.csv",
+            "companies": "data/latest/companies.csv",
+            "sectors": "data/latest/sector_summary.csv",
+        },
+        "dated_endpoints": {
             "live_quotes": "data/live/YYYY-MM-DD_live_quotes.csv",
             "market_summary": "data/live/YYYY-MM-DD_market_summary.csv",
             "nepse_index": "data/live/YYYY-MM-DD_nepse_index.csv",
@@ -471,8 +515,6 @@ def create_api_index(data_path: Path):
             "companies": "data/company/companies.csv",
             "sectors": "data/summary/YYYY-MM-DD_sector_summary.csv",
             "historical": "data/historical/SYMBOL_historical.csv",
-            "indices": "data/indices/INDEX_history.csv",
-            "market_depth": "data/market-depth/SYMBOL_YYYY-MM-DD_depth.csv",
         },
         "raw_csv_base": f"https://raw.githubusercontent.com/{repo}/main/data/",
     }

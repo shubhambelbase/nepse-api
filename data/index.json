@@ -1,12 +1,23 @@
 {
   "name": "NEPSE API",
   "description": "Nepal Stock Exchange data API",
-  "updated": "2026-12-18T12:26:30.690998Z",
+  "updated": "2026-12-18T12:31:34.542113Z",
   "latest_date": "2026-12-18",
   "available_dates": [
     "2026-12-18"
   ],
-  "endpoints": {
+  "latest_endpoints": {
+    "today_prices": "data/latest/today_prices.csv",
+    "nepse_index": "data/latest/nepse_index.csv",
+    "market_summary": "data/latest/market_summary.csv",
+    "floor_sheet": "data/latest/floorsheet.csv",
+    "top_gainers": "data/latest/top_gainers.csv",
+    "top_losers": "data/latest/top_losers.csv",
+    "top_turnover": "data/latest/top_turnover.csv",
+    "companies": "data/latest/companies.csv",
+    "sectors": "data/latest/sector_summary.csv"
+  },
+  "dated_endpoints": {
     "live_quotes": "data/live/YYYY-MM-DD_live_quotes.csv",
     "market_summary": "data/live/YYYY-MM-DD_market_summary.csv",
     "nepse_index": "data/live/YYYY-MM-DD_nepse_index.csv",
@@ -17,9 +28,7 @@
     "top_turnover": "data/summary/YYYY-MM-DD_top_turnover.csv",
     "companies": "data/company/companies.csv",
     "sectors": "data/summary/YYYY-MM-DD_sector_summary.csv",
-    "historical": "data/historical/SYMBOL_historical.csv",
-    "indices": "data/indices/INDEX_history.csv",
-    "market_depth": "data/market-depth/SYMBOL_YYYY-MM-DD_depth.csv"
+    "historical": "data/historical/SYMBOL_historical.csv"
   },
   "raw_csv_base": "https://raw.githubusercontent.com/shubhambelbase/nepse-api/main/data/"
 }
