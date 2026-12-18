@@ -188,6 +188,10 @@
       overflow: hidden;
     }
 
+    .panel + .panel {
+      margin-top: 1.25rem;
+    }
+
     .panel-header {
       display: flex;
       flex-wrap: wrap;
@@ -424,6 +428,14 @@
 
       <div class="filters">
         <input id="search-input" class="input" type="search" placeholder="Search symbol..." aria-label="Search symbol" />
+        <select id="model-select" class="select" aria-label="Filter by AI model">
+          <option value="">All AI Models</option>
+          <option value="Broker">Model 3: Broker Flow</option>
+          <option value="Master">Master Ensemble</option>
+          <option value="Trend">Model 1: Price &amp; Trend</option>
+          <option value="Combined">Combined AI Score</option>
+          <option value="HIGH55">55%+ High-Confidence Picks</option>
+        </select>
         <select id="status-select" class="select" aria-label="Filter by outcome">
           <option value="">All Outcomes</option>
           <option value="Correct">Correct Only</option>
@@ -443,10 +455,34 @@
       </p>
     </section>
 
+    <section class="panel" aria-label="Model-by-model win rate comparison">
+      <div class="panel-header">
+        <h2 class="panel-title">Model-by-Model Win Rates</h2>
+        <span class="panel-note">Compare each AI model's separate 5-day win rate (&gt; +2.0% gain = Correct)</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>AI Model / Tier</th>
+              <th class="num">Live Win Rate</th>
+              <th class="num">Live Record</th>
+              <th class="num">Recent 2026 Win Rate</th>
+              <th class="num">Recent 2026 Record</th>
+              <th class="num">Recent Avg 5D %</th>
+            </tr>
+          </thead>
+          <tbody id="model-breakdown-tbody">
+            <tr><td colspan="6" class="empty-state">Loading per-model win rates...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section class="panel" aria-live="polite">
       <div class="panel-header">
         <h2 class="panel-title" id="panel-title">Live Prediction Outcomes</h2>
-        <span class="panel-note" id="panel-note">Showing top daily AI picks and their actual 5-day results</span>
+        <span class="panel-note" id="panel-note">Showing top daily picks per AI model and their actual 5-day results</span>
       </div>
       <div class="table-wrap">
         <table>
@@ -456,9 +492,11 @@
               <th>Checked Date</th>
               <th>Symbol</th>
               <th>Sector</th>
-              <th class="num">AI Score</th>
+              <th>Picked By</th>
+              <th class="num">Trend Prob</th>
               <th class="num">Broker Prob</th>
               <th class="num">Master Prob</th>
+              <th class="num">AI Score</th>
               <th class="num">Price Then</th>
               <th class="num">Price 5D Later</th>
               <th class="num">Actual 5D %</th>
@@ -467,14 +505,14 @@
             </tr>
           </thead>
           <tbody id="accuracy-tbody">
-            <tr><td colspan="12" class="empty-state">Loading prediction accuracy log...</td></tr>
+            <tr><td colspan="14" class="empty-state">Loading prediction accuracy log...</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section class="rule-note">
-      <strong>How grading works:</strong> Each day's top 15 equity picks are saved automatically. Once <strong>5 NEPSE trading days</strong> have passed, the script compares the stock's actual closing price against the price when predicted. A pick is marked <strong>Correct</strong> if it gained <strong>more than +2.0%</strong>, otherwise <strong>Wrong</strong>. Until 5 trading days pass, it stays <strong>Pending</strong>.
+      <strong>How grading works:</strong> Each day's top 10 picks from each AI model (Combined, Broker, Master, Trend) plus any 55%+ signals are saved automatically. Once <strong>5 NEPSE trading days</strong> have passed, the script compares the stock's actual closing price against the price when predicted. A pick is marked <strong>Correct</strong> if it gained <strong>more than +2.0%</strong>, otherwise <strong>Wrong</strong>. Until 5 trading days pass, it stays <strong>Pending</strong>.
     </section>
 
     <footer>
@@ -486,6 +524,7 @@
   <script>
     const state = {
       mode: 'ALL',
+      model: '',
       status: '',
       search: '',
       rows: []
@@ -528,12 +567,69 @@
       return Number.isFinite(n) ? n : null;
     }
 
+    function formatModelRecord(stats, isLive) {
+      if (!stats || !stats.total) return '--';
+      if (stats.resolved > 0) return `${stats.correct}W / ${stats.wrong}L (${stats.resolved})`;
+      return isLive ? `${stats.pending || 0} pending` : '0 resolved';
+    }
+
+    function renderModelBreakdown(liveByModel, valByModel) {
+      const tbody = document.getElementById('model-breakdown-tbody');
+      const modelOrder = [
+        ['broker_model', 'Model 3: Broker Flow'],
+        ['master_model', 'Master Ensemble'],
+        ['trend_model', 'Model 1: Price & Trend'],
+        ['combined', 'Combined AI Score'],
+        ['high_conf_55', '55%+ High-Confidence Picks'],
+      ];
+
+      tbody.innerHTML = modelOrder.map(([key, label]) => {
+        const live = (liveByModel && liveByModel[key]) || {};
+        const val = (valByModel && valByModel[key]) || {};
+
+        const liveRate = live.win_rate_pct !== null && live.win_rate_pct !== undefined
+          ? `${Number(live.win_rate_pct).toFixed(1)}%`
+          : (live.pending ? 'Pending 5D' : '--');
+        const valRate = val.win_rate_pct !== null && val.win_rate_pct !== undefined
+          ? `${Number(val.win_rate_pct).toFixed(1)}%`
+          : '--';
+        const valRet = val.avg_return_pct !== null && val.avg_return_pct !== undefined
+          ? `${Number(val.avg_return_pct) > 0 ? '+' : ''}${Number(val.avg_return_pct).toFixed(2)}%`
+          : '--';
+        const retCls = val.avg_return_pct > 0 ? 'pos' : val.avg_return_pct < 0 ? 'neg' : 'muted';
+        const valRateCls = val.win_rate_pct >= 50 ? 'pos' : (val.win_rate_pct !== null && val.win_rate_pct !== undefined ? 'neg' : 'muted');
+
+        return `
+          <tr>
+            <td><strong>${label}</strong></td>
+            <td class="num mono ${live.win_rate_pct >= 50 ? 'pos' : 'muted'}">${liveRate}</td>
+            <td class="num mono muted">${formatModelRecord(live, true)}</td>
+            <td class="num mono ${valRateCls}">${valRate}</td>
+            <td class="num mono muted">${formatModelRecord(val, false)}</td>
+            <td class="num mono ${retCls}">${valRet}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
     function renderTable() {
       const tbody = document.getElementById('accuracy-tbody');
       const q = state.search.trim().toLowerCase();
       const filtered = state.rows.filter((r) => {
         if (state.mode !== 'ALL' && r.tracking_mode !== state.mode) return false;
         if (state.status && r.status !== state.status) return false;
+        if (state.model) {
+          if (state.model === 'HIGH55') {
+            const b = toNum(r.broker_up_prob);
+            const m = toNum(r.master_up_prob);
+            const c = toNum(r.combined_score);
+            const isHigh = (b !== null && b >= 55) || (m !== null && m >= 55) || (c !== null && c >= 55);
+            if (!isHigh) return false;
+          } else {
+            const tags = (r.picked_by || '').split(',').map((s) => s.trim());
+            if (!tags.includes(state.model)) return false;
+          }
+        }
         if (q && !r.symbol.toLowerCase().includes(q) && !(r.sector || '').toLowerCase().includes(q)) return false;
         return true;
       });
@@ -546,12 +642,13 @@
       document.getElementById('panel-note').textContent = `Showing ${filtered.length} tracked picks`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="14" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map((r) => {
         const score = toNum(r.combined_score);
+        const tProb = toNum(r.trend_up_prob);
         const bProb = toNum(r.broker_up_prob);
         const mProb = toNum(r.master_up_prob);
         const pThen = toNum(r.price_then);
@@ -571,9 +668,11 @@
             <td class="mono muted">${r.eval_date || '--'}</td>
             <td class="sym">${r.symbol}</td>
             <td class="muted">${r.sector || 'Unknown'}</td>
-            <td class="num mono">${score !== null ? score.toFixed(1) + '%' : '--'}</td>
+            <td class="muted">${r.picked_by || 'Combined'}</td>
+            <td class="num mono">${tProb !== null ? tProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono">${bProb !== null ? bProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono">${mProb !== null ? mProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
+            <td class="num mono">${score !== null ? score.toFixed(1) + '%' : '--'}</td>
             <td class="num mono">${pThen !== null ? pThen.toFixed(2) : '--'}</td>
             <td class="num mono">${pLater !== null ? pLater.toFixed(2) : '--'}</td>
             <td class="num mono ${retCls}">${retStr}</td>
@@ -608,6 +707,7 @@
           document.getElementById('kpi-live-pending').textContent = String(live.pending || 0);
 
           const val = summary.recent_validation || {};
+          renderModelBreakdown(live.by_model, val.by_model);
           document.getElementById('kpi-val-rate').textContent =
             val.win_rate_pct !== null && val.win_rate_pct !== undefined ? `${val.win_rate_pct.toFixed(1)}%` : '--';
           document.getElementById('kpi-val-sub').textContent =
@@ -642,8 +742,10 @@
 
         renderTable();
       } catch (e) {
+        document.getElementById('model-breakdown-tbody').innerHTML =
+          '<tr><td colspan="6" class="empty-state">Could not load per-model metrics.</td></tr>';
         document.getElementById('accuracy-tbody').innerHTML =
-          '<tr><td colspan="12" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
+          '<tr><td colspan="14" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
       }
     }
 
@@ -659,6 +761,11 @@
 
     document.getElementById('search-input').addEventListener('input', (e) => {
       state.search = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('model-select').addEventListener('change', (e) => {
+      state.model = e.target.value;
       renderTable();
     });
 

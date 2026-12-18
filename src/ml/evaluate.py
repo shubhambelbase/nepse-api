@@ -2,8 +2,9 @@
 Evaluate past AI predictions against actual prices 5 trading days later.
 
 Automatically grades saved daily predictions in data/summary/*_ai_signals.csv
-as Correct, Wrong, or Pending, diagnoses why Wrong picks missed so the model
-can be tuned over time, and tracks recent unseen 2026 validation picks.
+as Correct, Wrong, or Pending, tracks per-model win rates (Model 1 Trend,
+Model 3 Broker, Master, and High-Confidence >=60%), and diagnoses why Wrong
+picks missed.
 Outputs:
   - data/latest/accuracy_log.csv
   - data/latest/accuracy_summary.json
@@ -26,7 +27,7 @@ logger = logging.getLogger(__name__)
 
 TARGET_RETURN = 0.02  # +2.0% over 5 trading days
 HORIZON_DAYS = 5
-TOP_N_PER_DAY = 15
+TOP_PER_MODEL = 10
 
 
 def _diagnose_failure(
@@ -46,7 +47,6 @@ def _diagnose_failure(
     reasons: List[str] = []
     tags: List[str] = []
 
-    # 1. Whole-market headwind
     idx_then = idx_lookup.get(pred_date)
     idx_later = idx_lookup.get(eval_date)
     if idx_then and idx_later and idx_then > 0:
@@ -55,7 +55,6 @@ def _diagnose_failure(
             reasons.append(f"Market fell ({idx_ret:+.1f}%)")
             tags.append("Market fell >=1%")
 
-    # 2. Low model confidence / missing broker signal
     if broker_prob is None:
         reasons.append("No broker data (Model 1 only)")
         tags.append("No broker data")
@@ -63,7 +62,6 @@ def _diagnose_failure(
         reasons.append(f"Low AI score ({combined_score:.0f}%)")
         tags.append("Low AI score (<50%)")
 
-    # 3. Prior overbought surge or volume drying up
     f_then = feat_lookup.get((pred_date, sym), {})
     prior_5d = f_then.get("ret_5d")
     if prior_5d is not None and pd.notna(prior_5d) and prior_5d >= 0.06:
@@ -83,7 +81,6 @@ def _diagnose_failure(
                 reasons.append("Volume dried up")
                 tags.append("Volume dried up")
 
-    # 4. Broker selling pressure during the 5-day window
     later_imbs = [
         feat_lookup.get((trading_dates[k], sym), {}).get("fs_buyer_seller_imbalance")
         for k in range(d_idx + 1, min(target_idx + 1, len(trading_dates)))
@@ -93,7 +90,6 @@ def _diagnose_failure(
         reasons.append("Broker selling pressure")
         tags.append("Broker selling pressure")
 
-    # 5. Small gain / sideways (didn't drop, just missed +2% bar)
     if 0.0 <= actual_ret_pct <= 2.0:
         reasons.append(f"Flat/small gain ({actual_ret_pct:+.1f}%)")
         tags.append("Flat (<+2% target)")
@@ -102,6 +98,37 @@ def _diagnose_failure(
         tags.append("Normal stock noise")
 
     return "; ".join(reasons[:3]), tags
+
+
+def _select_model_picks(day_df: pd.DataFrame) -> pd.DataFrame:
+    """
+    Select top picks from each model (Combined, Model 3 Broker, Master, Model 1 Trend,
+    plus any >=55% signal) and tag each row with picked_by.
+    """
+    if day_df.empty:
+        return day_df
+
+    picks_map: Dict[str, List[str]] = {}
+
+    def _mark(sub: pd.DataFrame, label: str):
+        for sym in sub["symbol"].astype(str):
+            picks_map.setdefault(sym, [])
+            if label not in picks_map[sym]:
+                picks_map[sym].append(label)
+
+    _mark(day_df.sort_values("combined_score", ascending=False).head(TOP_PER_MODEL), "Combined")
+    if "broker_up_prob" in day_df.columns and day_df["broker_up_prob"].notna().any():
+        _mark(day_df[day_df["broker_up_prob"].notna()].sort_values("broker_up_prob", ascending=False).head(TOP_PER_MODEL), "Broker")
+        _mark(day_df[day_df["broker_up_prob"] >= 55.0], "Broker")
+    if "master_up_prob" in day_df.columns and day_df["master_up_prob"].notna().any():
+        _mark(day_df[day_df["master_up_prob"].notna()].sort_values("master_up_prob", ascending=False).head(TOP_PER_MODEL), "Master")
+        _mark(day_df[day_df["master_up_prob"] >= 55.0], "Master")
+    if "trend_up_prob" in day_df.columns and day_df["trend_up_prob"].notna().any():
+        _mark(day_df[day_df["trend_up_prob"].notna()].sort_values("trend_up_prob", ascending=False).head(TOP_PER_MODEL), "Trend")
+
+    selected = day_df[day_df["symbol"].astype(str).isin(picks_map.keys())].copy()
+    selected["picked_by"] = selected["symbol"].astype(str).map(lambda s: ", ".join(picks_map.get(s, [])))
+    return selected
 
 
 def _grade_predictions_frame(
@@ -148,6 +175,7 @@ def _grade_predictions_frame(
 
         trend_prob = round(float(r["trend_up_prob"]), 1) if pd.notna(r.get("trend_up_prob")) else None
         broker_prob = round(float(r["broker_up_prob"]), 1) if pd.notna(r.get("broker_up_prob")) else None
+        master_prob = round(float(r["master_up_prob"]), 1) if pd.notna(r.get("master_up_prob")) else None
         comb_score = round(float(r["combined_score"]), 1) if pd.notna(r.get("combined_score")) else None
 
         failure_reason = ""
@@ -182,18 +210,63 @@ def _grade_predictions_frame(
             "days_elapsed": int(days_elapsed),
             "symbol": sym,
             "sector": str(r.get("sector", "Unknown")),
+            "picked_by": str(r.get("picked_by", "Combined")),
             "price_then": round(float(close_then), 2),
             "price_later": round(float(close_later), 2) if close_later is not None else None,
             "actual_return_pct": actual_ret_pct,
             "trend_up_prob": trend_prob,
             "broker_up_prob": broker_prob,
-            "master_up_prob": round(float(r["master_up_prob"]), 1) if pd.notna(r.get("master_up_prob")) else None,
+            "master_up_prob": master_prob,
             "combined_score": comb_score,
             "behavior_group": str(r.get("behavior_group", "")),
             "status": status,
             "failure_reason": failure_reason,
         })
     return rows, mistake_counts
+
+
+def _summarize_subset(sub: pd.DataFrame, mistakes: Optional[Counter] = None) -> Dict:
+    if sub.empty:
+        return {
+            "total": 0, "resolved": 0, "pending": 0,
+            "correct": 0, "wrong": 0, "win_rate_pct": None, "avg_return_pct": None,
+            "mistake_breakdown": {},
+        }
+    resolved = sub[sub["status"].isin(["Correct", "Wrong"])]
+    correct = int((resolved["status"] == "Correct").sum())
+    wrong = int((resolved["status"] == "Wrong").sum())
+    pending = int((sub["status"] == "Pending").sum())
+    win_rate = round((correct / len(resolved)) * 100.0, 1) if len(resolved) > 0 else None
+    avg_ret = round(float(resolved["actual_return_pct"].mean()), 2) if len(resolved) > 0 else None
+    return {
+        "total": int(len(sub)),
+        "resolved": int(len(resolved)),
+        "pending": pending,
+        "correct": correct,
+        "wrong": wrong,
+        "win_rate_pct": win_rate,
+        "avg_return_pct": avg_ret,
+        "mistake_breakdown": dict(mistakes.most_common()) if mistakes else {},
+    }
+
+
+def _summarize_by_model(sub: pd.DataFrame) -> Dict[str, Dict]:
+    """Compute separate win rates for Combined, Model 3 Broker, Master, Model 1 Trend, and >=55%/60%."""
+    if sub.empty:
+        return {}
+    pb = sub["picked_by"].astype(str)
+    has_high_conf = (
+        (pd.to_numeric(sub["broker_up_prob"], errors="coerce") >= 55.0)
+        | (pd.to_numeric(sub["master_up_prob"], errors="coerce") >= 55.0)
+        | (pd.to_numeric(sub["combined_score"], errors="coerce") >= 55.0)
+    )
+    return {
+        "combined": _summarize_subset(sub[pb.str.contains("Combined", na=False)]),
+        "broker_model": _summarize_subset(sub[pb.str.contains("Broker", na=False)]),
+        "master_model": _summarize_subset(sub[pb.str.contains("Master", na=False)]),
+        "trend_model": _summarize_subset(sub[pb.str.contains("Trend", na=False)]),
+        "high_conf_55": _summarize_subset(sub[has_high_conf]),
+    }
 
 
 def evaluate_predictions(
@@ -258,7 +331,7 @@ def evaluate_predictions(
                 sec.str.contains("debenture|mutual fund|preference", na=False)
                 | df["symbol"].astype(str).str.contains(r"\d+$", regex=True)
             )
-            picks = df[~is_bond].sort_values("combined_score", ascending=False).head(TOP_N_PER_DAY)
+            picks = _select_model_picks(df[~is_bond].copy())
             graded, m_cnt = _grade_predictions_frame(
                 picks, price_lookup, idx_lookup, feat_lookup, trading_dates, date_to_idx, tracking_mode="Live"
             )
@@ -267,7 +340,7 @@ def evaluate_predictions(
         except Exception as e:
             logger.debug(f"Error grading {f}: {e}")
 
-    # 2. Recent 2026 out-of-sample picks (last ~10 resolved dates from history_tail + broker_tail)
+    # 2. Recent 2026 out-of-sample picks (last ~10 resolved dates)
     bundle_path = models_dir / "nepse_models.joblib"
     if bundle_path.exists() and len(trading_dates) > 30:
         bundle = joblib.load(bundle_path)
@@ -322,7 +395,7 @@ def evaluate_predictions(
                 np.round(0.65 * day_df["broker_up_prob"] + 0.35 * day_df["master_up_prob"], 1),
                 np.where(day_df["broker_up_prob"].notna(), day_df["broker_up_prob"], day_df["trend_up_prob"]),
             )
-            picks = day_df.sort_values("combined_score", ascending=False).head(10)
+            picks = _select_model_picks(day_df)
             graded, m_cnt = _grade_predictions_frame(
                 picks, price_lookup, idx_lookup, feat_lookup, trading_dates, date_to_idx, tracking_mode="2026 Validation"
             )
@@ -335,39 +408,21 @@ def evaluate_predictions(
         out_df = out_df.sort_values(["pred_date", "combined_score"], ascending=[False, False])
     out_df.to_csv(data_dir / "latest" / "accuracy_log.csv", index=False)
 
-    def _summarize(sub: pd.DataFrame, mistakes: Counter) -> Dict:
-        if sub.empty:
-            return {
-                "total": 0, "resolved": 0, "pending": 0,
-                "correct": 0, "wrong": 0, "win_rate_pct": None, "avg_return_pct": None,
-                "mistake_breakdown": {},
-            }
-        resolved = sub[sub["status"].isin(["Correct", "Wrong"])]
-        correct = int((resolved["status"] == "Correct").sum())
-        wrong = int((resolved["status"] == "Wrong").sum())
-        pending = int((sub["status"] == "Pending").sum())
-        win_rate = round((correct / len(resolved)) * 100.0, 1) if len(resolved) > 0 else None
-        avg_ret = round(float(resolved["actual_return_pct"].mean()), 2) if len(resolved) > 0 else None
-        return {
-            "total": int(len(sub)),
-            "resolved": int(len(resolved)),
-            "pending": pending,
-            "correct": correct,
-            "wrong": wrong,
-            "win_rate_pct": win_rate,
-            "avg_return_pct": avg_ret,
-            "mistake_breakdown": dict(mistakes.most_common()),
-        }
-
     live_sub = out_df[out_df["tracking_mode"] == "Live"] if not out_df.empty else pd.DataFrame()
     val_sub = out_df[out_df["tracking_mode"] == "2026 Validation"] if not out_df.empty else pd.DataFrame()
+
+    live_summary = _summarize_subset(live_sub, live_mistakes)
+    live_summary["by_model"] = _summarize_by_model(live_sub)
+
+    val_summary = _summarize_subset(val_sub, val_mistakes)
+    val_summary["by_model"] = _summarize_by_model(val_sub)
 
     summary = {
         "updated_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z"),
         "latest_market_date": trading_dates[-1] if trading_dates else None,
         "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
-        "live": _summarize(live_sub, live_mistakes),
-        "recent_validation": _summarize(val_sub, val_mistakes),
+        "live": live_summary,
+        "recent_validation": val_summary,
     }
     (data_dir / "latest" / "accuracy_summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     logger.info(f"Updated accuracy_log.csv ({len(out_df)} picks) and accuracy_summary.json")
