@@ -97,10 +97,10 @@ def generate_daily_signals(
     symbol_clusters: Dict[str, str] = bundle.get("symbol_clusters", {})
     day_df["behavior_group"] = day_df["symbol"].map(symbol_clusters).fillna("New / Unclustered")
 
-    # Combined score for convenient sorting
+    # Combined score weights Model 3 (stronger 68% edge) 80/20 over Model 1 when broker data exists
     day_df["combined_score"] = np.where(
         day_df["broker_up_prob"].notna(),
-        np.round(0.6 * day_df["trend_up_prob"] + 0.4 * day_df["broker_up_prob"], 1),
+        np.round(0.20 * day_df["trend_up_prob"] + 0.80 * day_df["broker_up_prob"], 1),
         day_df["trend_up_prob"],
     )
 

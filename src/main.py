@@ -338,7 +338,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 if isinstance(item, dict)
             ]
             if saved_indices:
-                storage.save_nepse_index(saved_indices, today)
+                storage.save_nepse_index(saved_indices, today, is_closed=(market_status == "CLOSE"))
                 saved_counts["nepse_index"] = len(saved_indices)
                 logger.info(f"Saved {len(saved_indices)} index records")
     except Exception as e:
@@ -455,12 +455,29 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching top lists: {e}")
 
-    # 6. Floor sheet (first page of latest 500 trades per run, deduplicated by contract_id)
+    # 6. Floor sheet (fetches ALL pages when market is closed so Model 3 has 100% of daily trades)
     logger.info("Fetching floor sheet...")
     try:
-        fs_data = await client.get_floor_sheet(page=0, size=500)
-        fs_wrapper = fs_data.get("floorsheets", {}) if isinstance(fs_data, dict) else {}
-        fs_items = fs_wrapper.get("content", []) if isinstance(fs_wrapper, dict) else []
+        first_page = await client.get_floor_sheet(page=0, size=500)
+        fs_wrapper = first_page.get("floorsheets", {}) if isinstance(first_page, dict) else {}
+        fs_items = list(fs_wrapper.get("content", [])) if isinstance(fs_wrapper, dict) else []
+        total_pages = int(fs_wrapper.get("totalPages", 1)) if isinstance(fs_wrapper, dict) else 1
+        fetch_all_pages = (market_status == "CLOSE") and total_pages > 1
+
+        if fetch_all_pages:
+            logger.info(f"Market closed: fetching all {total_pages} floor sheet pages...")
+            sem = asyncio.Semaphore(4)
+
+            async def _fetch_fs_page(p: int) -> List[Dict[str, Any]]:
+                async with sem:
+                    data = await client.get_floor_sheet(page=p, size=500)
+                    wrap = data.get("floorsheets", {}) if isinstance(data, dict) else {}
+                    return wrap.get("content", []) if isinstance(wrap, dict) else []
+
+            extra_pages = await asyncio.gather(*[_fetch_fs_page(p) for p in range(1, total_pages)])
+            for page_items in extra_pages:
+                fs_items.extend(page_items)
+
         if fs_items:
             fs_date = str(fs_items[0].get("businessDate") or today)
             entries = [
@@ -480,7 +497,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 if item.get("stockSymbol") or item.get("symbol")
             ]
             if entries:
-                storage.save_floor_sheet(entries, fs_date)
+                storage.save_floor_sheet(entries, fs_date, is_full_day=fetch_all_pages)
                 saved_counts["floorsheet"] = len(entries)
                 logger.info(f"Saved {len(entries)} floor sheet entries for {fs_date}")
     except Exception as e:
@@ -604,12 +621,16 @@ async def fetch_historical_data(
         if not companies:
             logger.warning("No company list available")
             return 0
+        # Prioritize active ('A') companies first
+        companies = sorted(companies, key=lambda c: 0 if c.get("status") == "A" else 1)
         pairs = [
             (str(c["symbol"]), int(c["id"]))
             for c in companies
             if c.get("symbol") and c.get("id") is not None
         ]
     else:
+        if "status" in companies_df.columns:
+            companies_df = companies_df.assign(_active=(companies_df["status"] == "A").astype(int)).sort_values("_active", ascending=False)
         if "security_id" in companies_df.columns:
             pairs = [
                 (str(row["symbol"]), int(row["security_id"]))

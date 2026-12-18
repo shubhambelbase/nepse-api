@@ -7,6 +7,9 @@ on:
       - 'data/**'
       - 'web/**'
       - '.github/workflows/pages.yml'
+  workflow_run:
+    workflows: ["Fetch NEPSE Data"]
+    types: [completed]
   workflow_dispatch:
 
 permissions:
@@ -21,6 +24,7 @@ concurrency:
 jobs:
   deploy:
     name: Deploy to GitHub Pages
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

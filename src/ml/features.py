@@ -76,23 +76,26 @@ def aggregate_floorsheet_df(df: pd.DataFrame, default_date: Optional[str] = None
         return pd.DataFrame()
 
     work = df.copy()
-    # Normalize column names across both schemas
+    # Normalize column names across both schemas (prefer numeric broker IDs when available)
     col_map = {}
     if "stockSymbol" in work.columns and "symbol" not in work.columns:
         col_map["stockSymbol"] = "symbol"
-    if "buyerMemberId" in work.columns and "buyer" not in work.columns:
-        col_map["buyerMemberId"] = "buyer"
-    elif "buyer_broker_id" in work.columns and "buyer" not in work.columns:
-        col_map["buyer_broker_id"] = "buyer"
-    elif "buyer_broker" in work.columns and "buyer" not in work.columns:
-        col_map["buyer_broker"] = "buyer"
 
-    if "sellerMemberId" in work.columns and "seller" not in work.columns:
-        col_map["sellerMemberId"] = "seller"
-    elif "seller_broker_id" in work.columns and "seller" not in work.columns:
-        col_map["seller_broker_id"] = "seller"
-    elif "seller_broker" in work.columns and "seller" not in work.columns:
-        col_map["seller_broker"] = "seller"
+    if "buyer" not in work.columns:
+        if "buyer_broker_id" in work.columns and work["buyer_broker_id"].notna().any():
+            work["buyer"] = work["buyer_broker_id"].fillna(work.get("buyer_broker", ""))
+        elif "buyerMemberId" in work.columns:
+            col_map["buyerMemberId"] = "buyer"
+        elif "buyer_broker" in work.columns:
+            col_map["buyer_broker"] = "buyer"
+
+    if "seller" not in work.columns:
+        if "seller_broker_id" in work.columns and work["seller_broker_id"].notna().any():
+            work["seller"] = work["seller_broker_id"].fillna(work.get("seller_broker", ""))
+        elif "sellerMemberId" in work.columns:
+            col_map["sellerMemberId"] = "seller"
+        elif "seller_broker" in work.columns:
+            col_map["seller_broker"] = "seller"
 
     if "trade_date" in work.columns and "date" not in work.columns:
         col_map["trade_date"] = "date"
@@ -345,9 +348,13 @@ def load_local_repo_data(data_dir: Path) -> Tuple[pd.DataFrame, pd.DataFrame, pd
                 idx_frames.append(pd.DataFrame({"date": [date_str], "idx_close": [float(val)]}))
     local_idx = pd.concat(idx_frames, ignore_index=True) if idx_frames else pd.DataFrame()
 
-    # 3. Floorsheet
+    # 3. Floorsheet (supports both .csv and .csv.gz)
     fs_frames: List[pd.DataFrame] = []
-    for f in sorted((data_dir / "floorsheet").glob("*_floorsheet.csv")):
+    fs_files = sorted(
+        list((data_dir / "floorsheet").glob("*_floorsheet.csv"))
+        + list((data_dir / "floorsheet").glob("*_floorsheet.csv.gz"))
+    )
+    for f in fs_files:
         date_str = f.name[:10]
         df = pd.read_csv(f)
         agg = aggregate_floorsheet_df(df, default_date=date_str)

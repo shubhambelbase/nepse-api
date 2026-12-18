@@ -111,13 +111,20 @@ class CSVStorage:
         self._write_csv(self.base_path / "latest" / "live_quotes.csv", rows, overwrite=True)
 
     def save_market_summary(self, summary: MarketSummary, date_str: Optional[str] = None):
-        """Append market summary snapshot to dated CSV and update latest snapshot."""
+        """Append market summary snapshot (avoiding duplicate CLOSE rows) and update latest."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_market_summary.csv"
         rows = [summary.model_dump()]
+        new_df = pd.DataFrame([self._decimal_to_float(r) for r in rows])
         if filepath.exists():
             existing_df = self._read_csv(filepath)
-            new_df = pd.DataFrame([self._decimal_to_float(r) for r in rows])
+            if (
+                summary.market_status == "CLOSE"
+                and not existing_df.empty
+                and "market_status" in existing_df.columns
+                and str(existing_df.iloc[-1]["market_status"]).upper() == "CLOSE"
+            ):
+                existing_df = existing_df.iloc[:-1]
             combined = pd.concat([existing_df, new_df], ignore_index=True)
             combined.to_csv(filepath, index=False)
         else:
@@ -137,37 +144,60 @@ class CSVStorage:
         self,
         index: Union[NepseIndex, List[NepseIndex]],
         date_str: Optional[str] = None,
+        is_closed: bool = False,
     ):
-        """Append NEPSE index snapshot(s) to dated CSV and update latest snapshot."""
+        """Append NEPSE index snapshot(s) (or overwrite final CLOSE snapshot) and update latest."""
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_nepse_index.csv"
         items = index if isinstance(index, list) else [index]
         rows = [i.model_dump() for i in items]
-        self._write_csv(filepath, rows)
+        self._write_csv(filepath, rows, overwrite=is_closed)
         self._write_csv(self.base_path / "latest" / "nepse_index.csv", rows, overwrite=True)
 
     # === Floor Sheet ===
 
-    def save_floor_sheet(self, entries: List[FloorSheetEntry], date_str: Optional[str] = None):
-        """Save floor sheet entries to dated CSV (deduplicated by contract_id) and update latest."""
+    def save_floor_sheet(
+        self,
+        entries: List[FloorSheetEntry],
+        date_str: Optional[str] = None,
+        is_full_day: bool = False,
+    ):
+        """
+        Save floor sheet entries to dated CSV/CSV.GZ (deduplicated by contract_id)
+        and keep data/latest/floorsheet.csv capped at the latest 1,000 rows for quick viewing.
+        """
         if not entries:
             return
         date_str = date_str or npt_today()
-        filepath = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv"
+        gz_path = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv.gz"
+        csv_path = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv"
         new_rows = [self._decimal_to_float(e.model_dump()) for e in entries]
+        new_df = pd.DataFrame(new_rows)
 
-        if filepath.exists():
-            existing_df = self._read_csv(filepath)
-            new_df = pd.DataFrame(new_rows)
-            combined = pd.concat([existing_df, new_df], ignore_index=True)
+        if is_full_day:
+            if "contract_id" in new_df.columns:
+                new_df = new_df.drop_duplicates(subset=["contract_id"], keep="last")
+            new_df.to_csv(gz_path, index=False, compression="gzip")
+            if csv_path.exists():
+                csv_path.unlink()
+            logger.info(f"Saved full-day floor sheet ({len(new_df)} unique contracts) to {gz_path}")
+            latest_df = new_df.head(1000)
+        else:
+            existing_df = pd.DataFrame()
+            if gz_path.exists():
+                existing_df = pd.read_csv(gz_path)
+            elif csv_path.exists():
+                existing_df = self._read_csv(csv_path)
+            combined = pd.concat([existing_df, new_df], ignore_index=True) if not existing_df.empty else new_df
             if "contract_id" in combined.columns:
                 combined = combined.drop_duplicates(subset=["contract_id"], keep="last")
-            combined.to_csv(filepath, index=False)
-            logger.info(f"Updated {filepath} ({len(combined)} unique contracts)")
-        else:
-            self._write_csv(filepath, new_rows, overwrite=True)
+            combined.to_csv(gz_path, index=False, compression="gzip")
+            if csv_path.exists():
+                csv_path.unlink()
+            logger.info(f"Updated {gz_path} ({len(combined)} unique contracts)")
+            latest_df = combined.head(1000)
 
-        self._sync_latest(filepath, "floorsheet.csv")
+        latest_df.to_csv(self.base_path / "latest" / "floorsheet.csv", index=False)
 
     # === Today's Prices ===
 

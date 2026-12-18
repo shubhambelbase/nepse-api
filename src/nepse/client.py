@@ -150,6 +150,8 @@ class NepseClient:
         self._client: Optional[httpx.AsyncClient] = None
         self._lock = asyncio.Lock()
         self._symbol_id_map: Optional[Dict[str, int]] = None
+        self._market_open_cache: Optional[Dict[str, Any]] = None
+        self._market_open_fetched_at: float = 0.0
 
     async def __aenter__(self):
         self._client = httpx.AsyncClient(
@@ -329,7 +331,11 @@ class NepseClient:
         if not self._tokens:
             await self._refresh_token()
 
-        market_open = await self.get_market_open_status()
+        if not self._market_open_cache or (time.time() - self._market_open_fetched_at) > 60:
+            self._market_open_cache = await self.get_market_open_status()
+            self._market_open_fetched_at = time.time()
+
+        market_open = self._market_open_cache
         market_id = int(market_open.get("id", 0)) if isinstance(market_open, dict) else 0
         npt_day = datetime.now(NPT_TZ).day
         dummy_offset = _DUMMY_DATA[market_id % len(_DUMMY_DATA)]

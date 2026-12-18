@@ -644,7 +644,7 @@
       const sym = row.symbol || '';
       const sec = (row.sector || '').toLowerCase();
       if (sec.includes('debenture') || sec.includes('mutual fund') || sec.includes('preference')) return true;
-      if (/\d{2,4}$/.test(sym) || /^.+D\d+/.test(sym)) return true;
+      if (/\d+$/.test(sym) || /^.+D\d+/.test(sym)) return true;
       const close = toNum(row.close);
       if (close !== null && close < 25 && !sec.includes('hydro') && !sec.includes('finance')) return true;
       return false;

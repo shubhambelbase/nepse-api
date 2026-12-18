@@ -255,7 +255,7 @@ def evaluate_predictions(
             sec = df["sector"].astype(str).str.lower()
             is_bond = (
                 sec.str.contains("debenture|mutual fund|preference", na=False)
-                | df["symbol"].astype(str).str.contains(r"\d{2,4}$", regex=True)
+                | df["symbol"].astype(str).str.contains(r"\d+$", regex=True)
             )
             picks = df[~is_bond].sort_values("combined_score", ascending=False).head(TOP_N_PER_DAY)
             graded, m_cnt = _grade_predictions_frame(
@@ -291,7 +291,7 @@ def evaluate_predictions(
             sec = day_df["sector"].astype(str).str.lower()
             is_bond = (
                 sec.str.contains("debenture|mutual fund|preference", na=False)
-                | day_df["symbol"].astype(str).str.contains(r"\d{2,4}$", regex=True)
+                | day_df["symbol"].astype(str).str.contains(r"\d+$", regex=True)
             )
             day_df = day_df[~is_bond].copy()
             if day_df.empty:
@@ -308,7 +308,7 @@ def evaluate_predictions(
                 )
             day_df["combined_score"] = np.where(
                 day_df["broker_up_prob"].notna(),
-                np.round(0.6 * day_df["trend_up_prob"] + 0.4 * day_df["broker_up_prob"], 1),
+                np.round(0.20 * day_df["trend_up_prob"] + 0.80 * day_df["broker_up_prob"], 1),
                 day_df["trend_up_prob"],
             )
             day_df["behavior_group"] = day_df["symbol"].map(bundle.get("symbol_clusters", {})).fillna("New / Unclustered")
