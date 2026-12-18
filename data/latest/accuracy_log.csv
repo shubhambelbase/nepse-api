@@ -20,8 +20,8 @@ Live,2026-12-18,2026-12-18,0,MATRI,Microfinance,615.1,615.1,0.0,40.3,,40.3,Low-L
 2026 Validation,2026-12-11,2026-12-18,5,SAPIL,Manufacturing And Processing,862.0,799.9,-7.2,36.4,30.7,34.1,High-Volatility Movers,Wrong
 2026 Validation,2026-12-11,2026-12-18,5,VLUCL,Hydro Power,300.0,300.2,0.07,36.3,29.2,33.5,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-11,2026-12-18,5,HBLPO,Unknown,115.0,,,33.0,,33.0,New / Unclustered,No Data
-2026 Validation,2026-12-11,2026-12-18,5,MLBS,Microfinance,877.3,890.0,1.45,32.9,,32.9,Low-Liquidity / Thinly Traded,Wrong
 2026 Validation,2026-12-11,2026-12-18,5,MLBLPO,Unknown,195.0,,,32.9,,32.9,New / Unclustered,No Data
+2026 Validation,2026-12-11,2026-12-18,5,MLBS,Microfinance,877.3,890.0,1.45,32.9,,32.9,Low-Liquidity / Thinly Traded,Wrong
 2026 Validation,2026-12-11,2026-12-18,5,BGWT,Hydro Power,465.0,451.3,-2.95,31.5,34.5,32.7,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-11,2026-12-18,5,CYCL,Microfinance,1039.9,1018.0,-2.11,35.1,28.9,32.6,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-10,2026-12-17,5,NWCL,Others,376.3,370.5,-1.54,48.3,31.8,41.7,Mid-Cap Balanced #6,Wrong
@@ -42,8 +42,8 @@ Live,2026-12-18,2026-12-18,0,MATRI,Microfinance,615.1,615.1,0.0,40.3,,40.3,Low-L
 2026 Validation,2026-12-09,2026-12-16,5,SPHL,Hydro Power,433.3,416.3,-3.92,39.0,39.8,39.3,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-09,2026-12-16,5,APHL,Hydro Power,516.0,522.0,1.16,37.9,40.8,39.1,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-09,2026-12-16,5,MATRI,Microfinance,630.0,626.1,-0.62,36.8,40.3,38.2,Low-Liquidity / Thinly Traded,Wrong
-2026 Validation,2026-12-09,2026-12-16,5,OMPL,Manufacturing And Processing,614.1,582.0,-5.23,38.5,37.4,38.1,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-09,2026-12-16,5,CORBL,Development Banks,593.0,674.0,13.66,39.6,35.8,38.1,High-Volatility Movers,Correct
+2026 Validation,2026-12-09,2026-12-16,5,OMPL,Manufacturing And Processing,614.1,582.0,-5.23,38.5,37.4,38.1,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-08,2026-12-15,5,ICFCPO,Unknown,313.0,,,46.2,,46.2,New / Unclustered,No Data
 2026 Validation,2026-12-08,2026-12-15,5,MABEL,Hydro Power,440.0,458.9,4.3,41.8,43.1,42.3,High-Volatility Movers,Correct
 2026 Validation,2026-12-08,2026-12-15,5,MLBLPO,Unknown,201.0,,,41.9,,41.9,New / Unclustered,No Data
@@ -68,8 +68,8 @@ Live,2026-12-18,2026-12-18,0,MATRI,Microfinance,615.1,615.1,0.0,40.3,,40.3,Low-L
 2026 Validation,2026-12-04,2026-12-11,5,JHAPA,Others,745.0,771.2,3.52,27.4,51.1,36.9,High-Volatility Movers,Correct
 2026 Validation,2026-12-04,2026-12-11,5,ICFCPO,Unknown,322.2,,,36.7,,36.7,New / Unclustered,No Data
 2026 Validation,2026-12-04,2026-12-11,5,CYCL,Microfinance,1027.0,1039.9,1.26,27.0,51.0,36.6,Mid-Cap Balanced #6,Wrong
-2026 Validation,2026-12-04,2026-12-11,5,NWCL,Others,417.8,374.0,-10.48,29.1,47.5,36.5,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-04,2026-12-11,5,SLBSL,Microfinance,735.0,743.6,1.17,27.5,50.1,36.5,Mid-Cap Balanced #6,Wrong
+2026 Validation,2026-12-04,2026-12-11,5,NWCL,Others,417.8,374.0,-10.48,29.1,47.5,36.5,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-04,2026-12-11,5,AVYAN,Microfinance,925.0,941.0,1.73,25.5,51.6,35.9,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-04,2026-12-11,5,ECL,Manufacturing And Processing,952.1,968.6,1.73,31.0,43.1,35.8,High-Volatility Movers,Wrong
 2026 Validation,2026-12-04,2026-12-11,5,SMFBS,Microfinance,1315.0,1335.5,1.56,31.1,41.1,35.1,Mid-Cap Balanced #6,Wrong
@@ -87,8 +87,8 @@ Live,2026-12-18,2026-12-18,0,MATRI,Microfinance,615.1,615.1,0.0,40.3,,40.3,Low-L
 2026 Validation,2026-12-02,2026-12-09,5,CZBILP,Unknown,123.0,,,39.8,,39.8,New / Unclustered,No Data
 2026 Validation,2026-12-02,2026-12-09,5,MKCL,Others,625.0,542.1,-13.26,42.8,34.6,39.5,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-02,2026-12-09,5,CYCL,Microfinance,1044.0,1057.2,1.26,35.7,39.6,37.3,Mid-Cap Balanced #6,Wrong
-2026 Validation,2026-12-02,2026-12-09,5,ECL,Manufacturing And Processing,1020.0,928.0,-9.02,39.3,34.1,37.2,High-Volatility Movers,Wrong
 2026 Validation,2026-12-02,2026-12-09,5,SNORL,Hydro Power,668.0,686.0,2.69,34.5,41.2,37.2,High-Volatility Movers,Correct
+2026 Validation,2026-12-02,2026-12-09,5,ECL,Manufacturing And Processing,1020.0,928.0,-9.02,39.3,34.1,37.2,High-Volatility Movers,Wrong
 2026 Validation,2026-12-02,2026-12-09,5,GMFBS,Microfinance,915.0,913.7,-0.14,35.7,38.7,36.9,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-02,2026-12-09,5,SAPIL,Manufacturing And Processing,865.0,977.4,12.99,36.5,36.4,36.5,High-Volatility Movers,Correct
 2026 Validation,2026-12-02,2026-12-09,5,JSLBB,Microfinance,820.0,782.0,-4.63,37.6,34.3,36.3,Low-Liquidity / Thinly Traded,Wrong
@@ -100,10 +100,10 @@ Live,2026-12-18,2026-12-18,0,MATRI,Microfinance,615.1,615.1,0.0,40.3,,40.3,Low-L
 2026 Validation,2026-12-01,2026-12-08,5,PURE,Others,680.1,680.0,-0.01,32.7,36.1,34.1,High-Volatility Movers,Wrong
 2026 Validation,2026-12-01,2026-12-08,5,OMPL,Manufacturing And Processing,641.0,623.9,-2.67,35.3,32.2,34.1,Mid-Cap Balanced #6,Wrong
 2026 Validation,2026-12-01,2026-12-08,5,MKCL,Others,618.0,560.5,-9.3,38.5,27.3,34.0,Mid-Cap Balanced #6,Wrong
-2026 Validation,2026-12-01,2026-12-08,5,USLB,Microfinance,844.9,869.0,2.85,35.1,31.5,33.7,Mid-Cap Balanced #6,Correct
 2026 Validation,2026-12-01,2026-12-08,5,SAPIL,Manufacturing And Processing,868.0,850.0,-2.07,36.8,29.0,33.7,High-Volatility Movers,Wrong
+2026 Validation,2026-12-01,2026-12-08,5,USLB,Microfinance,844.9,869.0,2.85,35.1,31.5,33.7,Mid-Cap Balanced #6,Correct
 2026 Validation,2026-12-01,2026-12-08,5,DHEL,Hydro Power,460.0,458.9,-0.24,31.5,36.7,33.6,High-Volatility Movers,Wrong
-2026 Validation,2026-12-01,2026-12-08,5,BJHL,Hydro Power,495.0,478.0,-3.43,34.8,31.6,33.5,High-Volatility Movers,Wrong
+2026 Validation,2026-12-01,2026-12-08,5,JBBLPO,Unknown,179.0,,,33.5,,33.5,New / Unclustered,No Data
 2026 Validation,2026-11-30,2026-12-07,5,CZBILP,Unknown,123.0,,,44.5,,44.5,New / Unclustered,No Data
 2026 Validation,2026-11-30,2026-12-07,5,SNORL,Hydro Power,670.0,660.1,-1.48,38.6,45.7,41.4,High-Volatility Movers,Wrong
 2026 Validation,2026-11-30,2026-12-07,5,BJHL,Hydro Power,482.9,475.0,-1.64,36.8,44.4,39.8,High-Volatility Movers,Wrong
