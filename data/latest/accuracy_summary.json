@@ -1,0 +1,23 @@
+{
+  "updated_at": "2026-12-18T13:28:25.907417Z",
+  "latest_market_date": "2026-12-18",
+  "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
+  "live": {
+    "total": 15,
+    "resolved": 0,
+    "pending": 15,
+    "correct": 0,
+    "wrong": 0,
+    "win_rate_pct": null,
+    "avg_return_pct": null
+  },
+  "recent_validation": {
+    "total": 100,
+    "resolved": 89,
+    "pending": 0,
+    "correct": 16,
+    "wrong": 73,
+    "win_rate_pct": 18.0,
+    "avg_return_pct": -0.62
+  }
+}

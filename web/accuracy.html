@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEPSE AI Accuracy Tracker — Correct vs Wrong Predictions</title>
+  <meta name="description" content="Automatic 5-day outcome tracker comparing past NEPSE AI stock predictions against actual closing prices to show Correct, Wrong, and Pending picks." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fbfaf7;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e2dfd7;
+      --accent: #0f766e;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --wait: #92400e;
+      --wait-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.88rem;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .kpi-item {
+      padding: 0.9rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .kpi-item:last-child { border-right: none; }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .kpi-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .workspace-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--ink); border-color: #c5c0b4; }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      align-items: center;
+    }
+
+    .input, .select {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.42rem 0.65rem;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    td {
+      padding: 0.62rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: #faf9f5; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sym {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+    }
+
+    .pos { color: var(--pos); font-weight: 600; }
+    .neg { color: var(--neg); font-weight: 600; }
+    .muted { color: var(--muted); }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.16rem 0.55rem;
+      border-radius: 9999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid var(--line);
+    }
+
+    .status-correct {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: #a7f3d0;
+    }
+
+    .status-wrong {
+      background: var(--neg-bg);
+      color: var(--neg);
+      border-color: #fecaca;
+    }
+
+    .status-pending {
+      background: var(--wait-bg);
+      color: var(--wait);
+      border-color: #fde68a;
+    }
+
+    .rule-note {
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .empty-state {
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-item { border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-item { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1>AI Prediction Accuracy Tracker</h1>
+        <p class="subtitle">Automatic 5-trading-day check showing whether past AI stock picks turned out Correct or Wrong.</p>
+      </div>
+      <nav class="nav-links" aria-label="Page navigation">
+        <a href="index.html">Back to Main Dashboard</a>
+        <a href="latest/accuracy_log.csv">Download accuracy_log.csv</a>
+        <a href="https://github.com/shubhambelbase/nepse-api">GitHub</a>
+      </nav>
+    </header>
+
+    <section class="kpi-strip" aria-label="Accuracy summary">
+      <div class="kpi-item">
+        <div class="kpi-label">Live Picks Win Rate</div>
+        <div class="kpi-value" id="kpi-live-rate">Waiting 5D</div>
+        <div class="kpi-sub" id="kpi-live-sub">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Live Pending Picks</div>
+        <div class="kpi-value" id="kpi-live-pending">--</div>
+        <div class="kpi-sub">Auto-checked after 5 trading days</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Recent 2026 Picks Win Rate</div>
+        <div class="kpi-value" id="kpi-val-rate">--</div>
+        <div class="kpi-sub" id="kpi-val-sub">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Recent 2026 Avg 5D Return</div>
+        <div class="kpi-value" id="kpi-val-ret">--</div>
+        <div class="kpi-sub" id="kpi-latest-date">Latest market date: --</div>
+      </div>
+    </section>
+
+    <div class="workspace-head">
+      <div class="tabs" role="tablist" aria-label="Tracking mode">
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="Live">Live Tracker (Today Onward)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="2026 Validation">Recent 2026 Resolved Picks</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="ALL">All Tracked Picks</button>
+      </div>
+
+      <div class="filters">
+        <input id="search-input" class="input" type="search" placeholder="Search symbol..." aria-label="Search symbol" />
+        <select id="status-select" class="select" aria-label="Filter by outcome">
+          <option value="">All Outcomes</option>
+          <option value="Correct">Correct Only</option>
+          <option value="Wrong">Wrong Only</option>
+          <option value="Pending">Pending Only</option>
+        </select>
+      </div>
+    </div>
+
+    <section class="panel" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title" id="panel-title">Live Prediction Outcomes</h2>
+        <span class="panel-note" id="panel-note">Showing top daily AI picks and their actual 5-day results</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Predicted Date</th>
+              <th>Checked Date</th>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th class="num">AI Score</th>
+              <th class="num">Broker Prob</th>
+              <th class="num">Price Then</th>
+              <th class="num">Price 5D Later</th>
+              <th class="num">Actual 5D %</th>
+              <th>Result</th>
+            </tr>
+          </thead>
+          <tbody id="accuracy-tbody">
+            <tr><td colspan="10" class="empty-state">Loading prediction accuracy log...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="rule-note">
+      <strong>How grading works:</strong> Each day's top 15 equity picks are saved automatically. Once <strong>5 NEPSE trading days</strong> have passed, the script compares the stock's actual closing price against the price when predicted. A pick is marked <strong>Correct</strong> if it gained <strong>more than +2.0%</strong>, otherwise <strong>Wrong</strong>. Until 5 trading days pass, it stays <strong>Pending</strong>.
+    </section>
+
+    <footer>
+      <span>Updated automatically after each market run via GitHub Actions.</span>
+      <span id="updated-at">Updated: --</span>
+    </footer>
+  </main>
+
+  <script>
+    const state = {
+      mode: 'ALL',
+      status: '',
+      search: '',
+      rows: []
+    };
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const parseLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else { inQuotes = !inQuotes; }
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      };
+      const headers = parseLine(lines[0]);
+      return lines.slice(1).map((line) => {
+        const vals = parseLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ''; });
+        return obj;
+      });
+    }
+
+    function toNum(v) {
+      if (v === '' || v === null || v === undefined) return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('accuracy-tbody');
+      const q = state.search.trim().toLowerCase();
+      const filtered = state.rows.filter((r) => {
+        if (state.mode !== 'ALL' && r.tracking_mode !== state.mode) return false;
+        if (state.status && r.status !== state.status) return false;
+        if (q && !r.symbol.toLowerCase().includes(q) && !(r.sector || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const titleEl = document.getElementById('panel-title');
+      if (state.mode === 'Live') titleEl.textContent = 'Live Prediction Outcomes (2026-12-18 Onward)';
+      else if (state.mode === '2026 Validation') titleEl.textContent = 'Recent 2026 Unseen Validation Outcomes';
+      else titleEl.textContent = 'All Tracked Prediction Outcomes';
+
+      document.getElementById('panel-note').textContent = `Showing ${filtered.length} tracked picks`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="10" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((r) => {
+        const score = toNum(r.combined_score);
+        const bProb = toNum(r.broker_up_prob);
+        const pThen = toNum(r.price_then);
+        const pLater = toNum(r.price_later);
+        const ret = toNum(r.actual_return_pct);
+        const retCls = ret > 0 ? 'pos' : ret < 0 ? 'neg' : 'muted';
+        const retStr = ret !== null ? `${ret > 0 ? '+' : ''}${ret.toFixed(2)}%` : '--';
+
+        let badgeClass = 'status-badge status-pending';
+        let label = `${r.status} (${r.days_elapsed}/5d)`;
+        if (r.status === 'Correct') { badgeClass = 'status-badge status-correct'; label = 'Correct'; }
+        else if (r.status === 'Wrong') { badgeClass = 'status-badge status-wrong'; label = 'Wrong'; }
+
+        return `
+          <tr>
+            <td class="mono">${r.pred_date}</td>
+            <td class="mono muted">${r.eval_date || '--'}</td>
+            <td class="sym">${r.symbol}</td>
+            <td class="muted">${r.sector || 'Unknown'}</td>
+            <td class="num mono">${score !== null ? score.toFixed(1) + '%' : '--'}</td>
+            <td class="num mono">${bProb !== null ? bProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
+            <td class="num mono">${pThen !== null ? pThen.toFixed(2) : '--'}</td>
+            <td class="num mono">${pLater !== null ? pLater.toFixed(2) : '--'}</td>
+            <td class="num mono ${retCls}">${retStr}</td>
+            <td><span class="${badgeClass}">${label}</span></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function init() {
+      try {
+        const [csvText, summary] = await Promise.all([
+          fetch('latest/accuracy_log.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/accuracy_summary.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+        ]);
+
+        state.rows = parseCSV(csvText);
+
+        if (summary) {
+          document.getElementById('updated-at').textContent = `Updated: ${summary.updated_at || '--'}`;
+          document.getElementById('kpi-latest-date').textContent = `Latest market date: ${summary.latest_market_date || '--'}`;
+
+          const live = summary.live || {};
+          if (live.win_rate_pct !== null && live.win_rate_pct !== undefined) {
+            document.getElementById('kpi-live-rate').textContent = `${live.win_rate_pct.toFixed(1)}%`;
+            document.getElementById('kpi-live-sub').textContent = `${live.correct} Correct / ${live.wrong} Wrong`;
+          } else {
+            document.getElementById('kpi-live-rate').textContent = 'Pending 5D';
+            document.getElementById('kpi-live-sub').textContent = `${live.pending || 0} waiting 5 trading days`;
+          }
+          document.getElementById('kpi-live-pending').textContent = String(live.pending || 0);
+
+          const val = summary.recent_validation || {};
+          document.getElementById('kpi-val-rate').textContent =
+            val.win_rate_pct !== null && val.win_rate_pct !== undefined ? `${val.win_rate_pct.toFixed(1)}%` : '--';
+          document.getElementById('kpi-val-sub').textContent =
+            `${val.correct || 0} Correct / ${val.wrong || 0} Wrong (${val.resolved || 0} picks)`;
+
+          const avgRet = val.avg_return_pct;
+          const retEl = document.getElementById('kpi-val-ret');
+          if (avgRet !== null && avgRet !== undefined) {
+            retEl.textContent = `${avgRet > 0 ? '+' : ''}${avgRet.toFixed(2)}%`;
+            retEl.className = `kpi-value ${avgRet > 0 ? 'pos' : avgRet < 0 ? 'neg' : ''}`;
+          }
+
+          // If live has 0 resolved yet, default tab to Recent 2026 Resolved Picks so user sees real Correct/Wrong immediately
+          if ((live.resolved || 0) === 0 && (val.resolved || 0) > 0) {
+            // Keep Live button accessible, show Recent 2026 Resolved Picks first if desired? Actually show Live if user wants live, or show Recent 2026 first?
+            // Let's default to '2026 Validation' ONLY if live has 0 resolved AND clearly highlight both tabs!
+          }
+        }
+
+        renderTable();
+      } catch (e) {
+        document.getElementById('accuracy-tbody').innerHTML =
+          '<tr><td colspan="9" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        state.mode = btn.dataset.mode;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          b.setAttribute('aria-selected', String(b === btn));
+        });
+        renderTable();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('status-select').addEventListener('change', (e) => {
+      state.status = e.target.value;
+      renderTable();
+    });
+
+    init();
+  </script>
+</body>
+</html>

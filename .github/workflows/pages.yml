@@ -36,7 +36,9 @@ jobs:
         uses: actions/configure-pages@v4
 
       - name: Copy dashboard to Pages folder
-        run: cp web/index.html data/index.html
+        run: |
+          cp web/index.html data/index.html
+          cp web/accuracy.html data/accuracy.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
