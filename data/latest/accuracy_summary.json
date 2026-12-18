@@ -9,7 +9,8 @@
     "correct": 0,
     "wrong": 0,
     "win_rate_pct": null,
-    "avg_return_pct": null
+    "avg_return_pct": null,
+    "mistake_breakdown": {}
   },
   "recent_validation": {
     "total": 100,

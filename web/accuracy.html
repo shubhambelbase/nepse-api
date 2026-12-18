@@ -299,6 +299,58 @@
       color: var(--muted);
     }
 
+    .insights-box {
+      margin-bottom: 1.25rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .insights-title {
+      margin: 0 0 0.5rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .insights-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .mistake-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.25rem 0.6rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .mistake-count {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--neg);
+    }
+
+    .insights-tip {
+      margin: 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .wrap-cell {
+      white-space: normal;
+      min-width: 190px;
+      max-width: 320px;
+    }
+
     .empty-state {
       padding: 2.5rem 1.25rem;
       text-align: center;
@@ -381,6 +433,16 @@
       </div>
     </div>
 
+    <section class="insights-box" aria-label="Why predictions missed">
+      <h2 class="insights-title">Why Wrong Picks Missed (Tweak Insights)</h2>
+      <div class="insights-pills" id="mistake-pills">
+        <span class="muted">Loading mistake patterns...</span>
+      </div>
+      <p class="insights-tip" id="mistake-tip">
+        Tracking recurring reasons behind misses helps you tweak future training (for example, filtering out low-confidence scores or requiring full broker flow).
+      </p>
+    </section>
+
     <section class="panel" aria-live="polite">
       <div class="panel-header">
         <h2 class="panel-title" id="panel-title">Live Prediction Outcomes</h2>
@@ -400,10 +462,11 @@
               <th class="num">Price 5D Later</th>
               <th class="num">Actual 5D %</th>
               <th>Result</th>
+              <th>Why It Missed</th>
             </tr>
           </thead>
           <tbody id="accuracy-tbody">
-            <tr><td colspan="10" class="empty-state">Loading prediction accuracy log...</td></tr>
+            <tr><td colspan="11" class="empty-state">Loading prediction accuracy log...</td></tr>
           </tbody>
         </table>
       </div>
@@ -482,7 +545,7 @@
       document.getElementById('panel-note').textContent = `Showing ${filtered.length} tracked picks`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="10" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="11" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
         return;
       }
 
@@ -512,6 +575,7 @@
             <td class="num mono">${pLater !== null ? pLater.toFixed(2) : '--'}</td>
             <td class="num mono ${retCls}">${retStr}</td>
             <td><span class="${badgeClass}">${label}</span></td>
+            <td class="wrap-cell muted">${r.failure_reason || '--'}</td>
           </tr>
         `;
       }).join('');
@@ -553,17 +617,30 @@
             retEl.className = `kpi-value ${avgRet > 0 ? 'pos' : avgRet < 0 ? 'neg' : ''}`;
           }
 
-          // If live has 0 resolved yet, default tab to Recent 2026 Resolved Picks so user sees real Correct/Wrong immediately
-          if ((live.resolved || 0) === 0 && (val.resolved || 0) > 0) {
-            // Keep Live button accessible, show Recent 2026 Resolved Picks first if desired? Actually show Live if user wants live, or show Recent 2026 first?
-            // Let's default to '2026 Validation' ONLY if live has 0 resolved AND clearly highlight both tabs!
+          const mergedMistakes = {};
+          [live.mistake_breakdown || {}, val.mistake_breakdown || {}].forEach((obj) => {
+            Object.entries(obj).forEach(([k, v]) => {
+              mergedMistakes[k] = (mergedMistakes[k] || 0) + v;
+            });
+          });
+          const entries = Object.entries(mergedMistakes).sort((a, b) => b[1] - a[1]);
+          const pillsEl = document.getElementById('mistake-pills');
+          if (entries.length > 0) {
+            pillsEl.innerHTML = entries.map(([label, cnt]) =>
+              `<span class="mistake-pill">${label} <span class="mistake-count">${cnt}</span></span>`
+            ).join('');
+            const topCause = entries[0][0];
+            document.getElementById('mistake-tip').textContent =
+              `Most frequent miss factor: "${topCause}". Use this log to tune thresholds (for example, skipping picks under 55% or trading only with strong Model 3 broker flow).`;
+          } else {
+            pillsEl.innerHTML = '<span class="muted">No resolved misses yet.</span>';
           }
         }
 
         renderTable();
       } catch (e) {
         document.getElementById('accuracy-tbody').innerHTML =
-          '<tr><td colspan="9" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
+          '<tr><td colspan="11" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
       }
     }
 
