@@ -31,8 +31,8 @@ Live,2026-12-18,2026-12-18,0,SLBSL,Microfinance,714.0,714.0,0.0,41.5,36.4,36.3,3
 2026 Validation,2026-12-10,2026-12-17,5,SINDU,Development Banks,388.0,381.0,-1.8,40.2,34.8,34.4,34.7,High-Volatility Movers,Wrong,Market fell (-1.1%); Low AI score (35%); Volume dried up
 2026 Validation,2026-12-10,2026-12-17,5,JSLBB,Microfinance,778.1,783.0,0.63,40.7,30.1,41.3,34.0,Low-Liquidity / Thinly Traded,Wrong,Market fell (-1.1%); Low AI score (34%); Volume dried up
 2026 Validation,2026-12-10,2026-12-17,5,NABBC,Development Banks,593.5,545.0,-8.17,37.7,28.0,44.0,33.6,High-Volatility Movers,Wrong,Market fell (-1.1%); Low AI score (34%); Volume dried up
-2026 Validation,2026-12-10,2026-12-17,5,MHCL,Hydro Power,275.0,279.0,1.45,35.2,29.8,40.8,33.6,Mid-Cap Balanced #6,Wrong,Market fell (-1.1%); Low AI score (34%); Volume dried up
 2026 Validation,2026-12-10,2026-12-17,5,CREST,Life Insurance,890.0,845.0,-5.06,47.0,33.1,34.6,33.6,High-Volatility Movers,Wrong,Market fell (-1.1%); Low AI score (34%)
+2026 Validation,2026-12-10,2026-12-17,5,MHCL,Hydro Power,275.0,279.0,1.45,35.2,29.8,40.8,33.6,Mid-Cap Balanced #6,Wrong,Market fell (-1.1%); Low AI score (34%); Volume dried up
 2026 Validation,2026-12-10,2026-12-17,5,MEPDL,Hydro Power,569.0,559.0,-1.76,32.0,29.4,39.1,32.8,Mid-Cap Balanced #6,Wrong,Market fell (-1.1%); Low AI score (33%)
 2026 Validation,2026-12-09,2026-12-16,5,HLBSL,Microfinance,793.0,769.7,-2.94,39.8,41.5,51.7,45.1,Low-Liquidity / Thinly Traded,Wrong,Low AI score (45%); Broker selling pressure
 2026 Validation,2026-12-09,2026-12-16,5,MATRI,Microfinance,630.0,626.1,-0.62,36.8,40.3,47.2,42.7,Low-Liquidity / Thinly Traded,Wrong,Low AI score (43%)
@@ -81,8 +81,8 @@ Live,2026-12-18,2026-12-18,0,SLBSL,Microfinance,714.0,714.0,0.0,41.5,36.4,36.3,3
 2026 Validation,2026-12-03,2026-12-10,5,SMFBS,Microfinance,1325.0,1340.0,1.13,35.0,41.9,42.3,42.0,Mid-Cap Balanced #6,Wrong,Low AI score (42%); Volume dried up; Broker selling pressure
 2026 Validation,2026-12-03,2026-12-10,5,DHEL,Hydro Power,462.0,454.8,-1.56,34.2,41.7,40.4,41.2,High-Volatility Movers,Wrong,Low AI score (41%)
 2026 Validation,2026-12-03,2026-12-10,5,BJHL,Hydro Power,484.0,478.9,-1.05,38.2,43.8,35.3,40.8,High-Volatility Movers,Wrong,Low AI score (41%); Broker selling pressure
-2026 Validation,2026-12-03,2026-12-10,5,CORBL,Development Banks,652.0,595.0,-8.74,32.3,34.7,46.6,38.9,High-Volatility Movers,Wrong,Low AI score (39%); Broker selling pressure
 2026 Validation,2026-12-03,2026-12-10,5,KMCDB,Microfinance,737.0,756.0,2.58,29.3,41.7,33.7,38.9,Mid-Cap Balanced #6,Correct,
+2026 Validation,2026-12-03,2026-12-10,5,CORBL,Development Banks,652.0,595.0,-8.74,32.3,34.7,46.6,38.9,High-Volatility Movers,Wrong,Low AI score (39%); Broker selling pressure
 2026 Validation,2026-12-03,2026-12-10,5,USLB,Microfinance,820.0,852.9,4.01,32.7,40.0,35.8,38.5,Mid-Cap Balanced #6,Correct,
 2026 Validation,2026-12-02,2026-12-09,5,SNORL,Hydro Power,668.0,686.0,2.69,34.5,41.2,37.6,39.9,High-Volatility Movers,Correct,
 2026 Validation,2026-12-02,2026-12-09,5,CZBILP,Unknown,123.0,,,39.8,,,39.8,New / Unclustered,No Data,
