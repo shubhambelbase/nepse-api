@@ -561,6 +561,12 @@
       });
     }
 
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, (c) => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+      ));
+    }
+
     function toNum(v) {
       if (v === '' || v === null || v === undefined) return null;
       const n = Number(v);
@@ -590,6 +596,9 @@
         const liveRate = live.win_rate_pct !== null && live.win_rate_pct !== undefined
           ? `${Number(live.win_rate_pct).toFixed(1)}%`
           : (live.pending ? 'Pending 5D' : '--');
+        const liveRateCls = live.win_rate_pct !== null && live.win_rate_pct !== undefined
+          ? (live.win_rate_pct >= 50 ? 'pos' : 'neg')
+          : 'muted';
         const valRate = val.win_rate_pct !== null && val.win_rate_pct !== undefined
           ? `${Number(val.win_rate_pct).toFixed(1)}%`
           : '--';
@@ -597,12 +606,14 @@
           ? `${Number(val.avg_return_pct) > 0 ? '+' : ''}${Number(val.avg_return_pct).toFixed(2)}%`
           : '--';
         const retCls = val.avg_return_pct > 0 ? 'pos' : val.avg_return_pct < 0 ? 'neg' : 'muted';
-        const valRateCls = val.win_rate_pct >= 50 ? 'pos' : (val.win_rate_pct !== null && val.win_rate_pct !== undefined ? 'neg' : 'muted');
+        const valRateCls = val.win_rate_pct !== null && val.win_rate_pct !== undefined
+          ? (val.win_rate_pct >= 50 ? 'pos' : 'neg')
+          : 'muted';
 
         return `
           <tr>
-            <td><strong>${label}</strong></td>
-            <td class="num mono ${live.win_rate_pct >= 50 ? 'pos' : 'muted'}">${liveRate}</td>
+            <td><strong>${esc(label)}</strong></td>
+            <td class="num mono ${liveRateCls}">${liveRate}</td>
             <td class="num mono muted">${formatModelRecord(live, true)}</td>
             <td class="num mono ${valRateCls}">${valRate}</td>
             <td class="num mono muted">${formatModelRecord(val, false)}</td>
@@ -661,14 +672,15 @@
         let label = `${r.status} (${r.days_elapsed}/5d)`;
         if (r.status === 'Correct') { badgeClass = 'status-badge status-correct'; label = 'Correct'; }
         else if (r.status === 'Wrong') { badgeClass = 'status-badge status-wrong'; label = 'Wrong'; }
+        else if (r.status === 'No Trade' || r.status === 'No Data') { badgeClass = 'status-badge muted'; label = 'No Trade'; }
 
         return `
           <tr>
-            <td class="mono">${r.pred_date}</td>
-            <td class="mono muted">${r.eval_date || '--'}</td>
-            <td class="sym">${r.symbol}</td>
-            <td class="muted">${r.sector || 'Unknown'}</td>
-            <td class="muted">${r.picked_by || 'Combined'}</td>
+            <td class="mono">${esc(r.pred_date)}</td>
+            <td class="mono muted">${esc(r.eval_date || '--')}</td>
+            <td class="sym">${esc(r.symbol)}</td>
+            <td class="muted">${esc(r.sector || 'Unknown')}</td>
+            <td class="muted">${esc(r.picked_by || 'Combined')}</td>
             <td class="num mono">${tProb !== null ? tProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono">${bProb !== null ? bProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono">${mProb !== null ? mProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
@@ -677,7 +689,7 @@
             <td class="num mono">${pLater !== null ? pLater.toFixed(2) : '--'}</td>
             <td class="num mono ${retCls}">${retStr}</td>
             <td><span class="${badgeClass}">${label}</span></td>
-            <td class="wrap-cell muted">${r.failure_reason || '--'}</td>
+            <td class="wrap-cell muted">${esc(r.failure_reason || '--')}</td>
           </tr>
         `;
       }).join('');
@@ -730,7 +742,7 @@
           const pillsEl = document.getElementById('mistake-pills');
           if (entries.length > 0) {
             pillsEl.innerHTML = entries.map(([label, cnt]) =>
-              `<span class="mistake-pill">${label} <span class="mistake-count">${cnt}</span></span>`
+              `<span class="mistake-pill">${esc(label)} <span class="mistake-count">${cnt}</span></span>`
             ).join('');
             const topCause = entries[0][0];
             document.getElementById('mistake-tip').textContent =

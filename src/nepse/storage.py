@@ -262,7 +262,11 @@ class CSVStorage:
             combined.to_csv(filepath, index=False)
             logger.info(f"Updated {filepath} ({len(combined)} total records)")
         else:
-            self._write_csv(filepath, new_rows, overwrite=True)
+            new_df = pd.DataFrame(new_rows)
+            if "date" in new_df.columns:
+                new_df = new_df.drop_duplicates(subset=["date"], keep="last").sort_values("date")
+            new_df.to_csv(filepath, index=False)
+            logger.info(f"Written {len(new_df)} rows to {filepath}")
 
     def save_index_history(self, index_code: str, data: List[IndexHistory]):
         """Save historical index data, deduplicated by date."""
@@ -350,19 +354,23 @@ class CSVStorage:
         return self._read_csv(filepath)
 
     def get_floor_sheet(self, date_str: Optional[str] = None) -> pd.DataFrame:
-        """Get floor sheet for a date."""
+        """Get floor sheet for a date (supports .csv.gz and .csv)."""
         date_str = date_str or npt_today()
-        filepath = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv"
-        return self._read_csv(filepath)
+        gz_path = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv.gz"
+        if gz_path.exists():
+            return pd.read_csv(gz_path)
+        csv_path = self.base_path / "floorsheet" / f"{date_str}_floorsheet.csv"
+        return self._read_csv(csv_path)
 
     def list_available_dates(self, category: str) -> List[str]:
-        """List available dates for a category."""
+        """List available dates for a category (supports both .csv and .csv.gz)."""
         cat_path = self.base_path / category
         if not cat_path.exists():
             return []
         dates = set()
-        for f in cat_path.glob("*.csv"):
-            parts = f.stem.split("_")
-            if parts and len(parts[0]) == 10 and parts[0][4] == "-":
-                dates.add(parts[0])
+        for pattern in ("*.csv", "*.csv.gz"):
+            for f in cat_path.glob(pattern):
+                parts = f.name.split("_")
+                if parts and len(parts[0]) == 10 and parts[0][4] == "-":
+                    dates.add(parts[0])
         return sorted(dates)

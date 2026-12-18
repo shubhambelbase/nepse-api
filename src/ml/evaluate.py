@@ -164,6 +164,15 @@ def _grade_predictions_frame(
             eval_date = trading_dates[target_idx]
             close_later = price_lookup.get((eval_date, sym))
             days_elapsed = HORIZON_DAYS
+            if close_later is None:
+                for k in range(target_idx + 1, min(target_idx + 4, len(trading_dates))):
+                    alt_date = trading_dates[k]
+                    alt_price = price_lookup.get((alt_date, sym))
+                    if alt_price is not None:
+                        eval_date = alt_date
+                        close_later = alt_price
+                        days_elapsed = k - d_idx
+                        break
         else:
             eval_date = latest_known_date
             close_later = price_lookup.get((latest_known_date, sym)) if latest_known_date else None
@@ -199,7 +208,7 @@ def _grade_predictions_frame(
                 )
                 mistake_counts.update(tags)
         elif target_idx < len(trading_dates) and actual_ret_pct is None:
-            status = "No Data"
+            status = "No Trade"
         else:
             status = "Pending"
 

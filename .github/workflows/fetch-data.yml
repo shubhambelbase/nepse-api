@@ -2,9 +2,10 @@ name: Fetch NEPSE Data
 
 on:
   schedule:
-    # Run every 15 minutes during trading hours (11:00-15:00 NPT = 05:15-09:15 UTC, Sun-Thu)
-    - cron: '*/15 5-9 * * 0-4'
-    # Run once after market close (15:15 NPT = 09:30 UTC, Sun-Thu) for final data + historical
+    # Run every 15 minutes during trading hours (10:45-15:00 NPT = 05:00-09:15 UTC, Sun-Thu)
+    - cron: '*/15 5-8 * * 0-4'
+    - cron: '0,15 9 * * 0-4'
+    # Run once after market close (15:15 NPT = 09:30 UTC, Sun-Thu) for final data + historical + full floorsheet
     - cron: '30 9 * * 0-4'
 
   workflow_dispatch:  # Manual trigger
@@ -18,6 +19,10 @@ on:
 
 permissions:
   contents: write  # Needed to commit data files
+
+concurrency:
+  group: fetch-nepse-data
+  cancel-in-progress: false
 
 env:
   PYTHON_VERSION: '3.11'
@@ -77,6 +82,7 @@ jobs:
             echo "No changes to commit"
           else
             git commit -m "chore: update NEPSE data $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase -X ours origin main
             git push
             echo "Data committed and pushed"
           fi

@@ -66,12 +66,12 @@
   },
   "recent_validation": {
     "total": 239,
-    "resolved": 227,
+    "resolved": 228,
     "pending": 0,
-    "correct": 33,
+    "correct": 34,
     "wrong": 194,
-    "win_rate_pct": 14.5,
-    "avg_return_pct": -1.3,
+    "win_rate_pct": 14.9,
+    "avg_return_pct": -1.28,
     "mistake_breakdown": {
       "Low AI score (<50%)": 194,
       "Broker selling pressure": 105,
@@ -84,12 +84,12 @@
     "by_model": {
       "combined": {
         "total": 100,
-        "resolved": 91,
+        "resolved": 92,
         "pending": 0,
-        "correct": 16,
+        "correct": 17,
         "wrong": 75,
-        "win_rate_pct": 17.6,
-        "avg_return_pct": -0.31,
+        "win_rate_pct": 18.5,
+        "avg_return_pct": -0.29,
         "mistake_breakdown": {}
       },
       "broker_model": {
@@ -114,12 +114,12 @@
       },
       "trend_model": {
         "total": 100,
-        "resolved": 90,
+        "resolved": 91,
         "pending": 0,
-        "correct": 13,
+        "correct": 14,
         "wrong": 77,
-        "win_rate_pct": 14.4,
-        "avg_return_pct": -1.88,
+        "win_rate_pct": 15.4,
+        "avg_return_pct": -1.84,
         "mistake_breakdown": {}
       },
       "high_conf_55": {

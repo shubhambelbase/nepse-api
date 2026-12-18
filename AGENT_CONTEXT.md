@@ -1,7 +1,7 @@
 # AGENT_CONTEXT.md — NEPSE API
 
-Last updated: 2026-12-18
-Status: Working locally and on GitHub Actions; all 5 AI models (Models 1–4 + Master Ensemble) trained on 2011–2026 data (`models/nepse_models.joblib`, ~1 MB), daily `ai_signals.md`/`ai_signals.csv` generation wired into CI, and per-model 5-day win-rate tracking live on `web/accuracy.html`.
+Last updated: 2026-12-18 (codebase bugfix & reliability pass)
+Status: Working locally and on GitHub Actions; all 5 AI models (Models 1–4 + Master Ensemble) trained on 2011–2026 data (`models/nepse_models.joblib`, ~1 MB), daily `ai_signals.md`/`ai_signals.csv` generation wired into CI with serialized workflow concurrency, and per-model 5-day win-rate tracking live on `web/accuracy.html`.
 
 ## Project Overview
 Unofficial Nepal Stock Exchange (NEPSE) market data collector and ML signal generator. Uses async Python (`httpx` + `pydantic` + `pandas`) to fetch public market feeds from `https://nepalstock.com/api`, saves organized CSVs and Markdown reports under `data/` (including date-free `data/latest/`), trains 4 `scikit-learn` models locally, and runs daily predictions in GitHub Actions.

@@ -281,6 +281,9 @@ class NepseClient:
             salt5=salt5,
             expires_at=time.time() + 1800,
         )
+        # Clear cached market-open id so POST payloads re-sync after token refresh
+        self._market_open_cache = None
+        self._market_open_fetched_at = 0.0
         logger.info("Authentication successful")
 
     @staticmethod

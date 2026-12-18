@@ -101,6 +101,9 @@ def aggregate_floorsheet_df(df: pd.DataFrame, default_date: Optional[str] = None
         col_map["trade_date"] = "date"
     work = work.rename(columns=col_map)
 
+    if "symbol" not in work.columns or "buyer" not in work.columns or "seller" not in work.columns:
+        return pd.DataFrame()
+
     if "date" not in work.columns or work["date"].isna().all():
         work["date"] = default_date
     work["date"] = work["date"].astype(str).str.slice(0, 10)
@@ -348,14 +351,14 @@ def load_local_repo_data(data_dir: Path) -> Tuple[pd.DataFrame, pd.DataFrame, pd
                 idx_frames.append(pd.DataFrame({"date": [date_str], "idx_close": [float(val)]}))
     local_idx = pd.concat(idx_frames, ignore_index=True) if idx_frames else pd.DataFrame()
 
-    # 3. Floorsheet (supports both .csv and .csv.gz)
+    # 3. Floorsheet (prefer compressed .csv.gz when both exist for the same date)
     fs_frames: List[pd.DataFrame] = []
-    fs_files = sorted(
-        list((data_dir / "floorsheet").glob("*_floorsheet.csv"))
-        + list((data_dir / "floorsheet").glob("*_floorsheet.csv.gz"))
-    )
-    for f in fs_files:
-        date_str = f.name[:10]
+    fs_by_date: Dict[str, Path] = {}
+    for f in sorted((data_dir / "floorsheet").glob("*_floorsheet.csv")):
+        fs_by_date[f.name[:10]] = f
+    for f in sorted((data_dir / "floorsheet").glob("*_floorsheet.csv.gz")):
+        fs_by_date[f.name[:10]] = f
+    for date_str, f in sorted(fs_by_date.items()):
         df = pd.read_csv(f)
         agg = aggregate_floorsheet_df(df, default_date=date_str)
         if not agg.empty:
@@ -450,7 +453,10 @@ def compute_features(
 
     # Benchmark index features
     if not idx_df.empty:
-        idx = idx_df.copy().drop_duplicates(subset=["date"], keep="last").sort_values("date")
+        idx = idx_df.copy()
+        idx["date"] = idx["date"].astype(str).str.slice(0, 10)
+        idx["idx_close"] = pd.to_numeric(idx["idx_close"], errors="coerce")
+        idx = idx.dropna(subset=["date", "idx_close"]).drop_duplicates(subset=["date"], keep="last").sort_values("date")
         idx["idx_ret_1d"] = idx["idx_close"].pct_change(1)
         idx["idx_ret_5d"] = idx["idx_close"].pct_change(5)
         idx_sma20 = idx["idx_close"].rolling(20, min_periods=10).mean()
@@ -470,12 +476,19 @@ def compute_features(
 
     # Broker flow features
     if not broker_df.empty:
-        bdf = broker_df.copy().drop_duplicates(subset=["date", "symbol"], keep="last").sort_values(["symbol", "date"])
+        bdf = broker_df.copy()
+        bdf["date"] = bdf["date"].astype(str).str.slice(0, 10)
+        bdf["symbol"] = bdf["symbol"].astype(str).str.strip().str.upper()
+        bdf = bdf.drop_duplicates(subset=["date", "symbol"], keep="last").sort_values(["symbol", "date"])
         bg = bdf.groupby("symbol", group_keys=False)
         bdf["fs_imbalance_3d"] = bg["fs_buyer_seller_imbalance"].transform(lambda s: s.rolling(3, min_periods=1).mean())
         bdf["fs_imbalance_5d"] = bg["fs_buyer_seller_imbalance"].transform(lambda s: s.rolling(5, min_periods=1).mean())
         bdf["fs_top3_buyer_5d"] = bg["fs_top3_buyer_share"].transform(lambda s: s.rolling(5, min_periods=1).mean())
         df = df.merge(bdf, on=["date", "symbol"], how="left")
+
+    for col in BROKER_FEATURES + ["fs_total_trades"]:
+        if col not in df.columns:
+            df[col] = np.nan
 
     return df, sector_encoder
 
