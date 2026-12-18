@@ -62,6 +62,8 @@ class FloorSheetEntry(BaseModel):
     """Single floor sheet (trade) entry"""
     contract_id: Optional[int] = None
     symbol: str
+    buyer_broker_id: Optional[str] = None
+    seller_broker_id: Optional[str] = None
     buyer_broker: Optional[str] = None
     seller_broker: Optional[str] = None
     quantity: Optional[int] = None

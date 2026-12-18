@@ -467,6 +467,8 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 FloorSheetEntry(
                     contract_id=_to_int(item.get("contractId")),
                     symbol=item.get("stockSymbol") or item.get("symbol", ""),
+                    buyer_broker_id=str(item.get("buyerMemberId")) if item.get("buyerMemberId") is not None else None,
+                    seller_broker_id=str(item.get("sellerMemberId")) if item.get("sellerMemberId") is not None else None,
                     buyer_broker=item.get("buyerBrokerName") or item.get("buyerMemberId"),
                     seller_broker=item.get("sellerBrokerName") or item.get("sellerMemberId"),
                     quantity=_to_int(item.get("contractQuantity") or item.get("quantity")),
@@ -665,6 +667,8 @@ def create_api_index(data_path: Path):
         "available_dates": available_dates[-30:],
         "latest_endpoints": {
             "daily_summary_report": "data/latest/daily_summary.md",
+            "ai_signals_report": "data/latest/ai_signals.md",
+            "ai_signals_csv": "data/latest/ai_signals.csv",
             "today_prices": "data/latest/today_prices.csv",
             "nepse_index": "data/latest/nepse_index.csv",
             "market_summary": "data/latest/market_summary.csv",

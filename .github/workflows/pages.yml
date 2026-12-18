@@ -169,6 +169,11 @@ jobs:
                           </thead>
                           <tbody>
                               <tr>
+                                  <td>AI Market Signals</td>
+                                  <td>Daily 5-day trend scores, unusual activity alerts, broker accumulation, and behavior groups</td>
+                                  <td class="links"><a href="latest/ai_signals.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/ai_signals.md">GitHub Report</a></td>
+                              </tr>
+                              <tr>
                                   <td>Today's Prices</td>
                                   <td>Daily open, high, low, close, volume, and turnover for all traded stocks</td>
                                   <td class="links"><a href="latest/today_prices.csv">Pages CSV</a><a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/today_prices.csv">GitHub Table</a></td>

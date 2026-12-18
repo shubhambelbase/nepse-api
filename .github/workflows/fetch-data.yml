@@ -55,6 +55,10 @@ jobs:
       - name: Fetch live & daily market data
         run: python scripts/fetch_data.py
 
+      - name: Generate AI daily signals
+        if: hashFiles('models/nepse_models.joblib') != ''
+        run: python scripts/predict_daily.py
+
       - name: Fetch historical data (post-market or manual)
         if: (github.event_name == 'schedule' && contains(github.event.schedule, '30 9')) || github.event_name == 'workflow_dispatch'
         run: python scripts/fetch_historical.py

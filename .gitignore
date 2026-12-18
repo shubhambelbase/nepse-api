@@ -55,6 +55,9 @@ htmlcov/
 .pytest_cache/
 .tox/
 
+# Temporary / large training archives
+.tmp/
+
 # Distribution
 *.tar.gz
 *.whl
