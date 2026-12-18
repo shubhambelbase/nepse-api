@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEPSE AI Dashboard — Daily Signals &amp; Model Performance</title>
+  <meta name="description" content="Clean live dashboard showing NEPSE stock market summary, 5-day AI trend predictions, unusual volume alerts, broker flow, and model accuracy." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --surface-alt: #fbfaf7;
+      --ink: #111827;
+      --muted: #4b5563;
+      --line: #e2dfd7;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-bg: #fffbeb;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'IBM Plex Sans', sans-serif;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 3rem;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    h1 {
+      margin: 0 0 0.25rem;
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.2rem 0.55rem;
+      border-radius: 9999px;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.02em;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .status-pill.open {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: #a7f3d0;
+    }
+
+    .status-pill.close {
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    button:focus-visible,
+    a:focus-visible,
+    input:focus-visible,
+    select:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Single-Row Market Summary Strip */
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      margin: 1.25rem 0 1.5rem;
+    }
+
+    .kpi-item {
+      padding: 0.9rem 1rem;
+      border-right: 1px solid var(--line);
+    }
+
+    .kpi-item:last-child { border-right: none; }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .kpi-value {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 1.15rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--ink);
+    }
+
+    .kpi-sub {
+      font-family: 'IBM Plex Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 0.15rem;
+    }
+
+    .breadth-bar {
+      display: flex;
+      height: 6px;
+      border-radius: 9999px;
+      overflow: hidden;
+      background: var(--line);
+      margin-top: 0.45rem;
+    }
+
+    .breadth-adv { background: var(--pos); }
+    .breadth-flat { background: #9ca3af; }
+    .breadth-dec { background: var(--neg); }
+
+    /* Tabs & Controls */
+    .workspace-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.875rem;
+      font-weight: 500;
+      padding: 0.45rem 0.85rem;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover { color: var(--ink); border-color: #c5c0b4; }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .input, .select {
+      font-family: 'IBM Plex Sans', sans-serif;
+      font-size: 0.85rem;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 0.42rem 0.65rem;
+    }
+
+    .input { min-width: 170px; }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+      cursor: pointer;
+      user-select: none;
+      padding: 0.3rem 0.5rem;
+    }
+
+    /* Main Panel */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .panel-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1rem;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .panel-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      max-height: 620px;
+      overflow-y: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.875rem;
+    }
+
+    th {
+      position: sticky;
+      top: 0;
+      z-index: 1;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    th.num, td.num { text-align: right; }
+
+    .sort-btn {
+      appearance: none;
+      border: none;
+      background: none;
+      padding: 0;
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .sort-btn:hover { color: var(--ink); }
+
+    td {
+      padding: 0.62rem 0.85rem;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+
+    tbody tr:hover { background: #faf9f5; }
+    tbody tr:last-child td { border-bottom: none; }
+
+    .mono {
+      font-family: 'IBM Plex Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sym {
+      font-family: 'IBM Plex Mono', monospace;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pos { color: var(--pos); font-weight: 500; }
+    .neg { color: var(--neg); font-weight: 500; }
+    .muted { color: var(--muted); }
+
+    .badge {
+      display: inline-block;
+      padding: 0.14rem 0.48rem;
+      border-radius: 9999px;
+      font-size: 0.75rem;
+      font-weight: 500;
+      border: 1px solid var(--line);
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    .badge-high {
+      background: var(--pos-bg);
+      color: var(--pos);
+      border-color: #a7f3d0;
+    }
+
+    .badge-alert {
+      background: var(--warn-bg);
+      color: var(--warn);
+      border-color: #fde68a;
+    }
+
+    .wrap-cell {
+      white-space: normal;
+      min-width: 180px;
+      max-width: 320px;
+    }
+
+    .empty-state {
+      padding: 2.5rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* Models Performance Section */
+    .hidden { display: none; }
+
+    .model-explain {
+      padding: 1rem;
+      border-top: 1px solid var(--line);
+      background: var(--surface-alt);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+
+    /* Quick CSV Downloads Bar */
+    .downloads {
+      margin-top: 1.5rem;
+      padding: 0.9rem 1rem;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+    }
+
+    .download-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+    }
+
+    footer {
+      margin-top: 1.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 900px) {
+      .kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .kpi-item { border-bottom: 1px solid var(--line); }
+    }
+
+    @media (max-width: 520px) {
+      .kpi-strip { grid-template-columns: 1fr; }
+      .kpi-item { border-right: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header class="topbar">
+      <div>
+        <h1>NEPSE AI Market Dashboard</h1>
+        <p class="subtitle">Daily 5-day trend scores, unusual volume alerts, broker flow, and honest model accuracy.</p>
+      </div>
+      <div class="top-meta">
+        <span id="market-status-pill" class="status-pill close">Status: Loading</span>
+        <span id="data-date">Date: --</span>
+        <a href="https://github.com/shubhambelbase/nepse-api/blob/main/data/latest/ai_signals.md">GitHub Report</a>
+        <a href="https://github.com/shubhambelbase/nepse-api">Repository</a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" aria-label="Market snapshot">
+      <div class="kpi-item">
+        <div class="kpi-label">NEPSE Index</div>
+        <div class="kpi-value" id="kpi-index">--</div>
+        <div class="kpi-sub" id="kpi-index-chg">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Total Turnover</div>
+        <div class="kpi-value" id="kpi-turnover">--</div>
+        <div class="kpi-sub" id="kpi-trades">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Market Breadth</div>
+        <div class="kpi-value" id="kpi-breadth">--</div>
+        <div class="breadth-bar" aria-hidden="true">
+          <div class="breadth-adv" id="bar-adv" style="width:33%"></div>
+          <div class="breadth-flat" id="bar-flat" style="width:34%"></div>
+          <div class="breadth-dec" id="bar-dec" style="width:33%"></div>
+        </div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Stocks Scored</div>
+        <div class="kpi-value" id="kpi-scored">--</div>
+        <div class="kpi-sub" id="kpi-unusual">--</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-label">Best Model (2026 Test)</div>
+        <div class="kpi-value" id="kpi-best-model">--</div>
+        <div class="kpi-sub" id="kpi-best-sub">Broker Flow (&ge;60% conf)</div>
+      </div>
+    </section>
+
+    <div class="workspace-head">
+      <div class="tabs" role="tablist" aria-label="Dashboard views">
+        <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="signals">Top Signals</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="broker">Broker Flow (Model 3)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="unusual">Unusual Activity (Model 2)</button>
+        <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="models">Model Scorecard</button>
+      </div>
+
+      <div class="filters" id="filter-bar">
+        <input id="search-input" class="input" type="search" placeholder="Search symbol or sector..." aria-label="Search symbol or sector" />
+        <select id="sector-select" class="select" aria-label="Filter by sector">
+          <option value="">All Sectors</option>
+        </select>
+        <select id="group-select" class="select" aria-label="Filter by behavior group">
+          <option value="">All Groups</option>
+        </select>
+        <label class="toggle-label">
+          <input id="equities-only" type="checkbox" checked />
+          Equities only
+        </label>
+      </div>
+    </div>
+
+    <section id="signals-panel" class="panel" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title" id="panel-title">5-Day AI Outlook &amp; Market Signals</h2>
+        <span class="panel-note" id="panel-note">Showing stocks sorted by combined AI probability</span>
+      </div>
+      <div class="table-wrap">
+        <table id="signals-table">
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Sector</th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="close">Close</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="ret_1d_pct">1D %</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="ret_5d_pct">5D %</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="vol_ratio_20d">Vol Ratio</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="trend_up_prob">Trend Prob</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="broker_up_prob">Broker Prob</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="fs_buyer_seller_imbalance">Broker Imb.</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="combined_score">AI Score</button></th>
+              <th>Behavior Group</th>
+              <th>Alert</th>
+            </tr>
+          </thead>
+          <tbody id="signals-tbody">
+            <tr><td colspan="12" class="empty-state">Loading daily AI signals...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="models-panel" class="panel hidden" aria-live="polite">
+      <div class="panel-header">
+        <h2 class="panel-title">What Each AI Model Did &amp; Real 2026 Test Accuracy</h2>
+        <span class="panel-note" id="model-trained-at">Trained locally on historical data</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th>What It Predicts</th>
+              <th>Training Data</th>
+              <th>Unseen 2026 Test</th>
+              <th>Measured Performance</th>
+            </tr>
+          </thead>
+          <tbody id="models-tbody">
+            <tr><td colspan="5" class="empty-state">Loading model scorecard...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="model-explain">
+        Models 1 and 3 estimate the probability that a stock closes <strong>more than +2% higher 5 trading days ahead</strong>. Model 2 detects abnormal daily volume/swings today. Model 4 groups stocks by trailing 1-year volatility and turnover so you can diversify risk.
+      </div>
+    </section>
+
+    <section class="downloads" aria-label="Direct CSV and JSON files">
+      <strong>Direct Data Downloads:</strong>
+      <div class="download-links">
+        <a href="latest/ai_signals.csv">ai_signals.csv</a>
+        <a href="latest/today_prices.csv">today_prices.csv</a>
+        <a href="latest/nepse_index.csv">nepse_index.csv</a>
+        <a href="latest/market_summary.csv">market_summary.csv</a>
+        <a href="latest/floorsheet.csv">floorsheet.csv</a>
+        <a href="latest/companies.csv">companies.csv</a>
+        <a href="latest/sector_summary.csv">sector_summary.csv</a>
+        <a href="index.json">index.json</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Source: nepalstock.com + historical training archive. Educational research only — not financial advice.</span>
+      <span id="updated-footer">Updated: --</span>
+    </footer>
+  </main>
+
+  <script>
+    const state = {
+      tab: 'signals',
+      rows: [],
+      metrics: null,
+      sortKey: 'combined_score',
+      sortDir: 'desc',
+      search: '',
+      sector: '',
+      group: '',
+      equitiesOnly: true
+    };
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      if (lines.length < 2) return [];
+      const parseLine = (line) => {
+        const out = [];
+        let cur = '';
+        let inQuotes = false;
+        for (let i = 0; i < line.length; i++) {
+          const ch = line[i];
+          if (ch === '"') {
+            if (inQuotes && line[i + 1] === '"') { cur += '"'; i++; }
+            else { inQuotes = !inQuotes; }
+          } else if (ch === ',' && !inQuotes) {
+            out.push(cur);
+            cur = '';
+          } else {
+            cur += ch;
+          }
+        }
+        out.push(cur);
+        return out;
+      };
+      const headers = parseLine(lines[0]);
+      return lines.slice(1).map((line) => {
+        const vals = parseLine(line);
+        const obj = {};
+        headers.forEach((h, i) => { obj[h] = vals[i] ?? ''; });
+        return obj;
+      });
+    }
+
+    function toNum(v) {
+      if (v === '' || v === null || v === undefined) return null;
+      const n = Number(v);
+      return Number.isFinite(n) ? n : null;
+    }
+
+    function fmtNum(v, decimals = 2) {
+      if (v === null || v === undefined || !Number.isFinite(v)) return '--';
+      return v.toLocaleString('en-US', { minimumFractionDigits: decimals, maximumFractionDigits: decimals });
+    }
+
+    function fmtPct(v) {
+      if (v === null || v === undefined || !Number.isFinite(v)) return '--';
+      const sign = v > 0 ? '+' : '';
+      return `${sign}${v.toFixed(2)}%`;
+    }
+
+    function fmtTurnover(rs) {
+      if (!Number.isFinite(rs)) return '--';
+      if (rs >= 1e9) return `Rs. ${(rs / 1e9).toFixed(2)}B`;
+      if (rs >= 1e7) return `Rs. ${(rs / 1e7).toFixed(2)}Cr`;
+      return `Rs. ${fmtNum(rs, 0)}`;
+    }
+
+    function isLikelyBondOrFund(row) {
+      const sym = row.symbol || '';
+      const sec = (row.sector || '').toLowerCase();
+      if (sec.includes('debenture') || sec.includes('mutual fund') || sec.includes('preference')) return true;
+      if (/\d{2,4}$/.test(sym) || /^.+D\d+/.test(sym)) return true;
+      const close = toNum(row.close);
+      if (close !== null && close < 25 && !sec.includes('hydro') && !sec.includes('finance')) return true;
+      return false;
+    }
+
+    function getFilteredRows() {
+      const q = state.search.trim().toLowerCase();
+      let list = state.rows.filter((r) => {
+        if (state.equitiesOnly && isLikelyBondOrFund(r)) return false;
+        if (state.sector && r.sector !== state.sector) return false;
+        if (state.group && r.behavior_group !== state.group) return false;
+        if (state.tab === 'broker' && toNum(r.broker_up_prob) === null) return false;
+        if (state.tab === 'unusual' && String(r.is_unusual).toLowerCase() !== 'true') return false;
+        if (q && !r.symbol.toLowerCase().includes(q) && !(r.sector || '').toLowerCase().includes(q)) return false;
+        return true;
+      });
+
+      const key = state.sortKey;
+      const dir = state.sortDir === 'asc' ? 1 : -1;
+      list.sort((a, b) => {
+        const av = toNum(a[key]);
+        const bv = toNum(b[key]);
+        if (av === null && bv === null) return 0;
+        if (av === null) return 1;
+        if (bv === null) return -1;
+        return (av - bv) * dir;
+      });
+      return list;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('signals-tbody');
+      const filtered = getFilteredRows();
+      const note = document.getElementById('panel-note');
+      const title = document.getElementById('panel-title');
+
+      if (state.tab === 'signals') title.textContent = '5-Day AI Outlook & Market Signals';
+      if (state.tab === 'broker') title.textContent = 'Broker Accumulation Signals (Model 3)';
+      if (state.tab === 'unusual') title.textContent = 'Unusual Volume & Price Alerts (Model 2)';
+
+      note.textContent = `Showing ${filtered.length} of ${state.rows.length} traded symbols`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No stocks match the current tab or filters. Try clearing filters or turning off "Equities only".</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = filtered.slice(0, 200).map((r) => {
+        const close = toNum(r.close);
+        const r1 = toNum(r.ret_1d_pct);
+        const r5 = toNum(r.ret_5d_pct);
+        const vr = toNum(r.vol_ratio_20d);
+        const tp = toNum(r.trend_up_prob);
+        const bp = toNum(r.broker_up_prob);
+        const imb = toNum(r.fs_buyer_seller_imbalance);
+        const score = toNum(r.combined_score);
+        const unusual = String(r.is_unusual).toLowerCase() === 'true';
+
+        const r1Cls = r1 > 0 ? 'pos' : r1 < 0 ? 'neg' : 'muted';
+        const r5Cls = r5 > 0 ? 'pos' : r5 < 0 ? 'neg' : 'muted';
+        const imbCls = imb > 0.05 ? 'pos' : imb < -0.05 ? 'neg' : 'muted';
+        const scoreBadge = score !== null && score >= 55 ? 'badge badge-high' : 'badge';
+
+        return `
+          <tr>
+            <td class="sym">${r.symbol}</td>
+            <td class="muted">${r.sector || 'Unknown'}</td>
+            <td class="num mono">${fmtNum(close)}</td>
+            <td class="num mono ${r1Cls}">${fmtPct(r1)}</td>
+            <td class="num mono ${r5Cls}">${fmtPct(r5)}</td>
+            <td class="num mono">${vr !== null ? vr.toFixed(2) + 'x' : '--'}</td>
+            <td class="num mono">${tp !== null ? tp.toFixed(1) + '%' : '--'}</td>
+            <td class="num mono">${bp !== null ? bp.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
+            <td class="num mono ${imbCls}">${imb !== null ? (imb > 0 ? '+' : '') + imb.toFixed(3) : '<span class="muted">--</span>'}</td>
+            <td class="num mono"><span class="${scoreBadge}">${score !== null ? score.toFixed(1) + '%' : '--'}</span></td>
+            <td><span class="badge">${r.behavior_group || '--'}</span></td>
+            <td class="wrap-cell">${unusual ? `<span class="badge badge-alert">${r.unusual_reason || 'Unusual'}</span>` : '<span class="muted">--</span>'}</td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderModels() {
+      const m = state.metrics;
+      const tbody = document.getElementById('models-tbody');
+      if (!m) {
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-state">Training metrics unavailable.</td></tr>';
+        return;
+      }
+      document.getElementById('model-trained-at').textContent =
+        `Trained: ${m.trained_at.slice(0, 10)} | Split date: ${m.split_date}`;
+
+      const t = m.trend_model || {};
+      const a = m.anomaly_model || {};
+      const b = m.broker_model || {};
+      const c = m.cluster_model || {};
+
+      const rows = [
+        {
+          name: 'Model 1: 5-Day Trend Predictor',
+          what: 'Chance stock closes > +2% higher in 5 trading days using price, moving averages, volume, and index trend',
+          train: `${(t.train_rows || 0).toLocaleString()} rows (${t.train_date_range || ''})`,
+          test: `${(t.test_rows || 0).toLocaleString()} rows (${t.test_date_range || ''})`,
+          perf: `Accuracy ${((t.accuracy || 0) * 100).toFixed(1)}% · AUC ${t.roc_auc ?? '--'} · Top 500 precision ${((t.top_500_precision || 0) * 100).toFixed(1)}%`
+        },
+        {
+          name: 'Model 2: Unusual Activity Detector',
+          what: 'Flags stocks with abnormal volume spikes, price gaps, or wide intraday swings today',
+          train: `${(a.train_rows || 0).toLocaleString()} rows (< 2026)`,
+          test: `${(a.test_rows || 0).toLocaleString()} rows (2026)`,
+          perf: `Flagged ${((a.flagged_rate || 0) * 100).toFixed(2)}% of days · Avg ${a.avg_vol_ratio_flagged ?? '--'}x vol vs ${a.avg_vol_ratio_normal ?? '--'}x normal`
+        },
+        {
+          name: 'Model 3: Broker Flow Predictor',
+          what: 'Chance stock closes > +2% higher in 5 trading days based on buyer/seller broker concentration',
+          train: `${(b.train_rows || 0).toLocaleString()} rows (${b.train_date_range || ''})`,
+          test: `${(b.test_rows || 0).toLocaleString()} rows (${b.test_date_range || ''})`,
+          perf: `Top 500 precision ${((b.top_500_precision || 0) * 100).toFixed(1)}% · >=60% conf: ${((b.high_conf_precision || 0) * 100).toFixed(1)}% (${b.high_conf_count || 0} picks)`
+        },
+        {
+          name: 'Model 4: Stock Behavior Grouping',
+          what: 'Groups stocks by trailing 1-year volatility, return, and daily turnover for diversification',
+          train: `${c.symbols_clustered || 0} active symbols (trailing 250 days)`,
+          test: 'Unsupervised (6 groups)',
+          perf: Object.entries(c.cluster_counts || {}).map(([k, v]) => `${k}: ${v}`).join(' · ')
+        }
+      ];
+
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${r.name}</strong></td>
+          <td class="wrap-cell">${r.what}</td>
+          <td class="mono">${r.train}</td>
+          <td class="mono">${r.test}</td>
+          <td class="wrap-cell mono">${r.perf}</td>
+        </tr>
+      `).join('');
+    }
+
+    function switchTab(tabName) {
+      state.tab = tabName;
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.setAttribute('aria-selected', String(btn.dataset.tab === tabName));
+      });
+
+      const isModels = tabName === 'models';
+      document.getElementById('signals-panel').classList.toggle('hidden', isModels);
+      document.getElementById('filter-bar').classList.toggle('hidden', isModels);
+      document.getElementById('models-panel').classList.toggle('hidden', !isModels);
+
+      if (!isModels) {
+        if (tabName === 'broker') { state.sortKey = 'broker_up_prob'; state.sortDir = 'desc'; }
+        else if (tabName === 'unusual') { state.sortKey = 'unusual_score'; state.sortDir = 'desc'; }
+        else { state.sortKey = 'combined_score'; state.sortDir = 'desc'; }
+        renderTable();
+      }
+    }
+
+    async function loadDashboard() {
+      try {
+        const [idxMeta, indexCsv, summaryCsv, signalsCsv, metricsJson] = await Promise.all([
+          fetch('index.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+          fetch('latest/nepse_index.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/market_summary.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/ai_signals.csv').then((r) => r.ok ? r.text() : '').catch(() => ''),
+          fetch('latest/training_metrics.json').then((r) => r.ok ? r.json() : null).catch(() => null),
+        ]);
+
+        if (idxMeta) {
+          document.getElementById('data-date').textContent = `Date: ${idxMeta.latest_date || '--'}`;
+          document.getElementById('updated-footer').textContent = `Updated: ${idxMeta.updated || '--'}`;
+        }
+
+        const idxRows = parseCSV(indexCsv);
+        const nepseRow = idxRows.find((r) => (r.index_name || '').toUpperCase() === 'NEPSE INDEX') || idxRows[0];
+        if (nepseRow) {
+          const val = toNum(nepseRow.index_value);
+          const chg = toNum(nepseRow.change);
+          const pct = toNum(nepseRow.percent_change);
+          document.getElementById('kpi-index').textContent = fmtNum(val);
+          const chgEl = document.getElementById('kpi-index-chg');
+          chgEl.textContent = `${chg >= 0 ? '+' : ''}${fmtNum(chg)} (${fmtPct(pct)})`;
+          chgEl.className = `kpi-sub ${chg > 0 ? 'pos' : chg < 0 ? 'neg' : ''}`;
+        }
+
+        const sumRows = parseCSV(summaryCsv);
+        if (sumRows.length > 0) {
+          const s = sumRows[sumRows.length - 1];
+          const status = (s.market_status || 'UNKNOWN').toUpperCase();
+          const pill = document.getElementById('market-status-pill');
+          pill.textContent = `Market: ${status}`;
+          pill.className = `status-pill ${status === 'OPEN' ? 'open' : 'close'}`;
+
+          document.getElementById('kpi-turnover').textContent = fmtTurnover(toNum(s.total_turnover));
+          document.getElementById('kpi-trades').textContent =
+            `${fmtNum(toNum(s.total_trades), 0)} trades · ${fmtNum(toNum(s.total_scrips_traded), 0)} scrips`;
+
+          const adv = toNum(s.advancers) || 0;
+          const dec = toNum(s.decliners) || 0;
+          const flat = toNum(s.unchanged) || 0;
+          const tot = adv + dec + flat;
+          document.getElementById('kpi-breadth').textContent = `${adv} Up / ${dec} Down`;
+          if (tot > 0) {
+            document.getElementById('bar-adv').style.width = `${(adv / tot) * 100}%`;
+            document.getElementById('bar-flat').style.width = `${(flat / tot) * 100}%`;
+            document.getElementById('bar-dec').style.width = `${(dec / tot) * 100}%`;
+          }
+        }
+
+        state.rows = parseCSV(signalsCsv);
+        const unusualCount = state.rows.filter((r) => String(r.is_unusual).toLowerCase() === 'true').length;
+        document.getElementById('kpi-scored').textContent = String(state.rows.length);
+        document.getElementById('kpi-unusual').textContent = `${unusualCount} unusual alerts today`;
+
+        // Populate filter dropdowns
+        const sectors = [...new Set(state.rows.map((r) => r.sector).filter(Boolean))].sort();
+        const secSel = document.getElementById('sector-select');
+        sectors.forEach((sec) => {
+          const opt = document.createElement('option');
+          opt.value = sec;
+          opt.textContent = sec;
+          secSel.appendChild(opt);
+        });
+
+        const groups = [...new Set(state.rows.map((r) => r.behavior_group).filter(Boolean))].sort();
+        const grpSel = document.getElementById('group-select');
+        groups.forEach((grp) => {
+          const opt = document.createElement('option');
+          opt.value = grp;
+          opt.textContent = grp;
+          grpSel.appendChild(opt);
+        });
+
+        state.metrics = metricsJson;
+        if (metricsJson && metricsJson.broker_model && metricsJson.broker_model.high_conf_precision !== null) {
+          document.getElementById('kpi-best-model').textContent =
+            `${(metricsJson.broker_model.high_conf_precision * 100).toFixed(1)}%`;
+        }
+
+        renderTable();
+        renderModels();
+      } catch (err) {
+        document.getElementById('signals-tbody').innerHTML =
+          '<tr><td colspan="12" class="empty-state">Could not load CSV feeds. Refresh the page or check the raw files below.</td></tr>';
+      }
+    }
+
+    document.querySelectorAll('.tab-btn').forEach((btn) => {
+      btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+    });
+
+    document.querySelectorAll('.sort-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.sort;
+        if (state.sortKey === key) {
+          state.sortDir = state.sortDir === 'desc' ? 'asc' : 'desc';
+        } else {
+          state.sortKey = key;
+          state.sortDir = 'desc';
+        }
+        renderTable();
+      });
+    });
+
+    document.getElementById('search-input').addEventListener('input', (e) => {
+      state.search = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('sector-select').addEventListener('change', (e) => {
+      state.sector = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('group-select').addEventListener('change', (e) => {
+      state.group = e.target.value;
+      renderTable();
+    });
+
+    document.getElementById('equities-only').addEventListener('change', (e) => {
+      state.equitiesOnly = e.target.checked;
+      renderTable();
+    });
+
+    loadDashboard();
+  </script>
+</body>
+</html>

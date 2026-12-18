@@ -135,6 +135,14 @@ def generate_daily_signals(
     out_df.to_csv(data_dir / "latest" / "ai_signals.csv", index=False)
     out_df.to_csv(data_dir / "summary" / f"{latest_date}_ai_signals.csv", index=False)
 
+    # Copy training metrics into data/latest/ so GitHub Pages dashboard can display model performance
+    metrics_src = models_dir / "training_metrics.json"
+    if metrics_src.exists():
+        (data_dir / "latest" / "training_metrics.json").write_text(
+            metrics_src.read_text(encoding="utf-8"),
+            encoding="utf-8",
+        )
+
     # Build human-readable Markdown report
     md = _build_signals_markdown(latest_date, out_df, bundle.get("trained_at", ""))
     (data_dir / "latest" / "ai_signals.md").write_text(md, encoding="utf-8")

@@ -1,6 +1,8 @@
 # NEPSE API
 
-Unofficial Nepal Stock Exchange (NEPSE) data API with automated daily collection via GitHub Actions and direct CSV/JSON access.
+Unofficial Nepal Stock Exchange (NEPSE) data API with automated daily collection via GitHub Actions, AI market signals, and a live web dashboard.
+
+**Live AI Dashboard:** [https://shubhambelbase.github.io/nepse-api/](https://shubhambelbase.github.io/nepse-api/)
 
 ---
 
