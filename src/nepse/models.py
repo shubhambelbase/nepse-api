@@ -36,6 +36,12 @@ class MarketSummary(BaseModel):
     total_turnover: Optional[Decimal] = None
     total_trades: Optional[int] = None
     total_volume: Optional[int] = None
+    total_scrips_traded: Optional[int] = None
+    total_market_cap: Optional[Decimal] = None
+    total_float_market_cap: Optional[Decimal] = None
+    advancers: Optional[int] = None
+    decliners: Optional[int] = None
+    unchanged: Optional[int] = None
     market_status: str = "UNKNOWN"
     timestamp: datetime = Field(default_factory=_npt_now)
 

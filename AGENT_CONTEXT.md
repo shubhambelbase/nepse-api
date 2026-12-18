@@ -1,7 +1,7 @@
 # AGENT_CONTEXT.md — NEPSE API
 
 Last updated: 2026-12-18
-Status: Working locally and verified on GitHub Actions; `data/latest/` snapshots, enriched `companies.csv`/`top_*`/`sector_summary`, updated `README.md`, and upgraded GitHub Pages portal ready.
+Status: Working locally and verified on GitHub Actions; `data/latest/` snapshots, enriched `market_summary`/`companies`/`top_*`/`sector_summary`, `daily_summary.md` report, updated `README.md`, and upgraded GitHub Pages portal ready.
 
 ## Project Overview
 Unofficial Nepal Stock Exchange (NEPSE) market data collector. Uses async Python (`httpx` + `pydantic` + `pandas`) to fetch public market feeds from `https://nepalstock.com/api`, saves organized CSVs under `data/` (including date-free snapshots in `data/latest/`), and automates collection + GitHub Pages publishing via GitHub Actions.

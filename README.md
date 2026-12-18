@@ -10,6 +10,7 @@ Open the [latest snapshot folder](data/latest) or click any file below to browse
 
 | Dataset | View on GitHub | What's Inside |
 |---------|----------------|---------------|
+| Daily Market Report | [Open Report](data/latest/daily_summary.md) | Formatted post-market summary, indices, movers, and sectors |
 | Today's Prices | [Open Table](data/latest/today_prices.csv) | Daily open, high, low, close, volume, and turnover |
 | NEPSE Indices | [Open Table](data/latest/nepse_index.csv) | NEPSE, Sensitive, Float, and Sensitive Float indices |
 | Market Summary | [Open Table](data/latest/market_summary.csv) | Total turnover, shares traded, transactions, and status |

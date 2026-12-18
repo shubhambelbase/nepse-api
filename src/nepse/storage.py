@@ -115,8 +115,23 @@ class CSVStorage:
         date_str = date_str or npt_today()
         filepath = self.base_path / "live" / f"{date_str}_market_summary.csv"
         rows = [summary.model_dump()]
-        self._write_csv(filepath, rows)
+        if filepath.exists():
+            existing_df = self._read_csv(filepath)
+            new_df = pd.DataFrame([self._decimal_to_float(r) for r in rows])
+            combined = pd.concat([existing_df, new_df], ignore_index=True)
+            combined.to_csv(filepath, index=False)
+        else:
+            self._write_csv(filepath, rows, overwrite=True)
         self._write_csv(self.base_path / "latest" / "market_summary.csv", rows, overwrite=True)
+
+    def save_daily_summary_markdown(self, content: str, date_str: Optional[str] = None):
+        """Save human-readable daily market summary Markdown to summary/ and latest/."""
+        date_str = date_str or npt_today()
+        dated_path = self.base_path / "summary" / f"{date_str}_daily_summary.md"
+        latest_path = self.base_path / "latest" / "daily_summary.md"
+        dated_path.write_text(content, encoding="utf-8")
+        latest_path.write_text(content, encoding="utf-8")
+        logger.info(f"Written daily summary report to {dated_path}")
 
     def save_nepse_index(
         self,

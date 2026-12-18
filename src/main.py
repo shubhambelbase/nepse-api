@@ -110,7 +110,11 @@ def _parse_quote(item: Dict[str, Any]) -> LiveQuote:
     )
 
 
-def _parse_market_summary(summary_items: List[Dict[str, Any]], market_status: str) -> Optional[MarketSummary]:
+def _parse_market_summary(
+    summary_items: List[Dict[str, Any]],
+    market_status: str,
+    quotes: Optional[List[LiveQuote]] = None,
+) -> Optional[MarketSummary]:
     if not summary_items:
         return None
     lookup = {str(item.get("detail", "")).lower(): item.get("value") for item in summary_items if isinstance(item, dict)}
@@ -121,12 +125,150 @@ def _parse_market_summary(summary_items: List[Dict[str, Any]], market_status: st
                 return v
         return None
 
+    advancers = decliners = unchanged = None
+    if quotes:
+        advancers = sum(1 for q in quotes if q.change is not None and q.change > 0)
+        decliners = sum(1 for q in quotes if q.change is not None and q.change < 0)
+        unchanged = sum(1 for q in quotes if q.change is not None and q.change == 0)
+
     return MarketSummary(
         total_turnover=_to_decimal(find_val("turnover")),
         total_trades=_to_int(find_val("transaction")),
         total_volume=_to_int(find_val("traded shares")),
+        total_scrips_traded=_to_int(find_val("scrips traded")),
+        total_market_cap=_to_decimal(find_val("total market capitalization")),
+        total_float_market_cap=_to_decimal(find_val("float market capitalization")),
+        advancers=advancers,
+        decliners=decliners,
+        unchanged=unchanged,
         market_status=market_status,
     )
+
+
+def _fmt_num(val: Any, decimals: int = 2) -> str:
+    if val is None:
+        return "N/A"
+    try:
+        num = float(val)
+        if decimals == 0:
+            return f"{int(round(num)):,}"
+        return f"{num:,.{decimals}f}"
+    except Exception:
+        return str(val)
+
+
+def _build_daily_summary_markdown(
+    report_date: str,
+    summary: Optional[MarketSummary],
+    indices: List[NepseIndex],
+    gainers: List[TopGainerLoser],
+    losers: List[TopGainerLoser],
+    turnover: List[TopGainerLoser],
+    sectors: List[SectorSummary],
+) -> str:
+    lines: List[str] = [
+        f"# NEPSE Daily Market Summary ({report_date})",
+        "",
+        f"Market status: **{summary.market_status if summary else 'UNKNOWN'}**",
+        "",
+    ]
+
+    if indices:
+        lines.extend([
+            "## Indices",
+            "",
+            "| Index | Value | Change | Change % | High | Low |",
+            "|-------|------:|-------:|---------:|-----:|----:|",
+        ])
+        for idx in indices:
+            lines.append(
+                f"| {idx.index_name} | {_fmt_num(idx.index_value)} | "
+                f"{_fmt_num(idx.change)} | {_fmt_num(idx.percent_change)}% | "
+                f"{_fmt_num(idx.high)} | {_fmt_num(idx.low)} |"
+            )
+        lines.append("")
+
+    if summary:
+        lines.extend([
+            "## Market Overview",
+            "",
+            "| Metric | Value |",
+            "|--------|------:|",
+            f"| Total Turnover (Rs.) | {_fmt_num(summary.total_turnover)} |",
+            f"| Total Traded Shares | {_fmt_num(summary.total_volume, 0)} |",
+            f"| Total Transactions | {_fmt_num(summary.total_trades, 0)} |",
+            f"| Total Scrips Traded | {_fmt_num(summary.total_scrips_traded, 0)} |",
+            f"| Total Market Cap (Rs.) | {_fmt_num(summary.total_market_cap)} |",
+            f"| Float Market Cap (Rs.) | {_fmt_num(summary.total_float_market_cap)} |",
+            f"| Advancing Stocks | {_fmt_num(summary.advancers, 0)} |",
+            f"| Declining Stocks | {_fmt_num(summary.decliners, 0)} |",
+            f"| Unchanged Stocks | {_fmt_num(summary.unchanged, 0)} |",
+            "",
+        ])
+
+    if gainers:
+        lines.extend([
+            "## Top Gainers",
+            "",
+            "| Symbol | LTP | Change | Change % | Volume |",
+            "|--------|----:|-------:|---------:|-------:|",
+        ])
+        for g in gainers[:10]:
+            lines.append(
+                f"| {g.symbol} | {_fmt_num(g.ltp)} | {_fmt_num(g.change)} | "
+                f"{_fmt_num(g.percent_change)}% | {_fmt_num(g.volume, 0)} |"
+            )
+        lines.append("")
+
+    if losers:
+        lines.extend([
+            "## Top Losers",
+            "",
+            "| Symbol | LTP | Change | Change % | Volume |",
+            "|--------|----:|-------:|---------:|-------:|",
+        ])
+        for item in losers[:10]:
+            lines.append(
+                f"| {item.symbol} | {_fmt_num(item.ltp)} | {_fmt_num(item.change)} | "
+                f"{_fmt_num(item.percent_change)}% | {_fmt_num(item.volume, 0)} |"
+            )
+        lines.append("")
+
+    if turnover:
+        lines.extend([
+            "## Top Turnover",
+            "",
+            "| Symbol | Close | Turnover (Rs.) | Volume | Change % |",
+            "|--------|------:|---------------:|-------:|---------:|",
+        ])
+        for t in turnover[:10]:
+            lines.append(
+                f"| {t.symbol} | {_fmt_num(t.ltp)} | {_fmt_num(t.turnover)} | "
+                f"{_fmt_num(t.volume, 0)} | {_fmt_num(t.percent_change)}% |"
+            )
+        lines.append("")
+
+    if sectors:
+        lines.extend([
+            "## Sector Performance",
+            "",
+            "| Sector | Turnover (Rs.) | Volume | Trades | Companies | Top Gainer | Top Loser |",
+            "|--------|---------------:|-------:|-------:|----------:|------------|-----------|",
+        ])
+        sorted_sectors = sorted(
+            sectors,
+            key=lambda s: float(s.total_turnover or 0),
+            reverse=True,
+        )
+        for s in sorted_sectors:
+            lines.append(
+                f"| {s.sector_name} | {_fmt_num(s.total_turnover)} | "
+                f"{_fmt_num(s.total_volume, 0)} | {_fmt_num(s.total_trades, 0)} | "
+                f"{_fmt_num(s.company_count, 0)} | {s.top_gainer or 'N/A'} | {s.top_loser or 'N/A'} |"
+            )
+        lines.append("")
+
+    return "\n".join(lines)
 
 
 async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Optional[str] = None) -> Dict[str, int]:
@@ -164,24 +306,21 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching live market: {e}")
 
-    # 2. Market summary
+    # 2. Fetch raw market summary (saved after today_prices so breadth counts are included)
     logger.info("Fetching market summary...")
+    raw_summary_data: List[Dict[str, Any]] = []
     try:
-        summary_data = await client.get_market_summary()
-        summary = _parse_market_summary(summary_data, market_status)
-        if summary:
-            storage.save_market_summary(summary, today)
-            saved_counts["market_summary"] = 1
-            logger.info("Saved market summary")
+        raw_summary_data = await client.get_market_summary()
     except Exception as e:
         logger.error(f"Error fetching market summary: {e}")
 
     # 3. NEPSE Indices
     logger.info("Fetching NEPSE indices...")
+    saved_indices: List[NepseIndex] = []
     try:
         index_items = await client.get_nepse_index()
         if index_items:
-            indices = [
+            saved_indices = [
                 NepseIndex(
                     index_name=str(item.get("index", "NEPSE Index")),
                     index_value=_to_decimal(
@@ -198,16 +337,17 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 for item in index_items
                 if isinstance(item, dict)
             ]
-            if indices:
-                storage.save_nepse_index(indices, today)
-                saved_counts["nepse_index"] = len(indices)
-                logger.info(f"Saved {len(indices)} index records")
+            if saved_indices:
+                storage.save_nepse_index(saved_indices, today)
+                saved_counts["nepse_index"] = len(saved_indices)
+                logger.info(f"Saved {len(saved_indices)} index records")
     except Exception as e:
         logger.error(f"Error fetching NEPSE indices: {e}")
 
     # 4. Today's prices (0-indexed pagination, 'content' key)
     logger.info("Fetching today's prices...")
     price_by_symbol: Dict[str, LiveQuote] = dict(live_by_symbol)
+    report_date = today
     try:
         page = 0
         all_prices: List[LiveQuote] = []
@@ -219,6 +359,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                 break
             if page == 0 and items[0].get("businessDate"):
                 price_date = str(items[0]["businessDate"])
+                report_date = price_date
             for item in items:
                 if item.get("symbol"):
                     q = _parse_quote(item)
@@ -235,8 +376,24 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
     except Exception as e:
         logger.error(f"Error fetching today prices: {e}")
 
+    # 4b. Save enriched market summary (includes scrips, market cap, and advancers/decliners)
+    saved_summary: Optional[MarketSummary] = None
+    if raw_summary_data:
+        saved_summary = _parse_market_summary(
+            raw_summary_data,
+            market_status,
+            quotes=list(price_by_symbol.values()),
+        )
+        if saved_summary:
+            storage.save_market_summary(saved_summary, report_date)
+            saved_counts["market_summary"] = 1
+            logger.info("Saved enriched market summary")
+
     # 5. Top lists (enriched with volume/turnover/change from price_by_symbol)
     logger.info("Fetching top lists...")
+    g_list: List[TopGainerLoser] = []
+    l_list: List[TopGainerLoser] = []
+    t_list: List[TopGainerLoser] = []
     try:
         def _build_top_row(idx: int, item: Dict[str, Any]) -> TopGainerLoser:
             sym = item.get("symbol", "")
@@ -276,7 +433,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
         if gainers:
             g_list = [_build_top_row(idx, g) for idx, g in enumerate(gainers) if g.get("symbol")]
             if g_list:
-                storage.save_top_gainers(g_list, today)
+                storage.save_top_gainers(g_list, report_date)
                 saved_counts["top_gainers"] = len(g_list)
                 logger.info(f"Saved {len(g_list)} top gainers")
 
@@ -284,7 +441,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
         if losers:
             l_list = [_build_top_row(idx, l) for idx, l in enumerate(losers) if l.get("symbol")]
             if l_list:
-                storage.save_top_losers(l_list, today)
+                storage.save_top_losers(l_list, report_date)
                 saved_counts["top_losers"] = len(l_list)
                 logger.info(f"Saved {len(l_list)} top losers")
 
@@ -292,7 +449,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
         if turnover:
             t_list = [_build_top_row(idx, t) for idx, t in enumerate(turnover) if t.get("symbol")]
             if t_list:
-                storage.save_top_turnover(t_list, today)
+                storage.save_top_turnover(t_list, report_date)
                 saved_counts["top_turnover"] = len(t_list)
                 logger.info(f"Saved {len(t_list)} top turnover")
     except Exception as e:
@@ -367,6 +524,7 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
     # 8. Sector summary (enriched with company_count, top_gainer, top_loser)
     logger.info("Fetching sector summary...")
+    s_list: List[SectorSummary] = []
     try:
         sector_quotes: Dict[str, List[LiveQuote]] = {}
         for sym, q in price_by_symbol.items():
@@ -376,7 +534,6 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
 
         sectors = await client.get_sector_summary()
         if sectors:
-            s_list: List[SectorSummary] = []
             for s in sectors:
                 sname = s.get("sectorName") or s.get("name", "")
                 bdate = s.get("businessDate")
@@ -407,11 +564,25 @@ async def fetch_all_data(storage: CSVStorage, client: NepseClient, today: Option
                     )
                 )
             if s_list:
-                storage.save_sector_summary(s_list, today)
+                storage.save_sector_summary(s_list, report_date)
                 saved_counts["sector_summary"] = len(s_list)
                 logger.info(f"Saved {len(s_list)} sector summaries")
     except Exception as e:
         logger.error(f"Error fetching sector summary: {e}")
+
+    # 9. Human-readable daily summary Markdown report
+    if saved_summary or saved_indices or g_list or s_list:
+        report_md = _build_daily_summary_markdown(
+            report_date=report_date,
+            summary=saved_summary,
+            indices=saved_indices,
+            gainers=g_list,
+            losers=l_list,
+            turnover=t_list,
+            sectors=s_list,
+        )
+        storage.save_daily_summary_markdown(report_md, report_date)
+        saved_counts["daily_summary_md"] = 1
 
     return saved_counts
 
@@ -493,6 +664,7 @@ def create_api_index(data_path: Path):
         "latest_date": available_dates[-1] if available_dates else None,
         "available_dates": available_dates[-30:],
         "latest_endpoints": {
+            "daily_summary_report": "data/latest/daily_summary.md",
             "today_prices": "data/latest/today_prices.csv",
             "nepse_index": "data/latest/nepse_index.csv",
             "market_summary": "data/latest/market_summary.csv",
