@@ -1,11 +1,13 @@
 """
-Train all 4 NEPSE AI models on historical + recent data using strict time-based splits.
+Train all 4 base NEPSE AI models plus the Unified Master model
+using strict time-based splits with zero future data leakage.
 
 Models:
   1. trend_model:   5-day upward trend (>+2%) probability (HistGradientBoostingClassifier)
   2. anomaly_model: Unusual volume & price activity detector (IsolationForest)
   3. broker_model:  Broker accumulation -> 5-day upside probability (HistGradientBoostingClassifier)
   4. cluster_model: Stock behavior & volatility grouping (KMeans)
+  5. master_model:  Unified model combining all price, volume, anomaly, broker, cluster, and market features
 """
 
 import json
@@ -37,6 +39,14 @@ from .features import (
 
 logger = logging.getLogger(__name__)
 
+MASTER_FEATURES = list(
+    dict.fromkeys(
+        TREND_FEATURES
+        + BROKER_FEATURES
+        + ["abs_ret_1d", "m2_unusual_score", "m2_is_unusual", "m4_cluster_id"]
+    )
+)
+
 
 def _eval_classifier(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dict[str, Any]:
     probs = model.predict_proba(X_test)[:, 1]
@@ -45,7 +55,7 @@ def _eval_classifier(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dic
     top_k = min(500, len(probs))
     top_idx = np.argsort(probs)[-top_k:]
 
-    metrics = {
+    return {
         "test_rows": int(len(y_test)),
         "positive_rate": round(float(y_test.mean()), 4),
         "roc_auc": round(float(roc_auc_score(y_test, probs)), 4) if y_test.nunique() > 1 else None,
@@ -58,7 +68,6 @@ def _eval_classifier(model: Any, X_test: pd.DataFrame, y_test: pd.Series) -> Dic
             else None
         ),
     }
-    return metrics
 
 
 def _name_clusters(centers_df: pd.DataFrame) -> Dict[int, str]:
@@ -66,7 +75,6 @@ def _name_clusters(centers_df: pd.DataFrame) -> Dict[int, str]:
     labels: Dict[int, str] = {}
     used = set()
 
-    # Order by turnover & volatility to give intuitive labels
     vol_rank = centers_df["volatility_20d"].rank(ascending=False)
     turn_rank = centers_df["log_turnover"].rank(ascending=False)
     ret_rank = centers_df["mean_ret_20d"].rank(ascending=False)
@@ -95,20 +103,19 @@ def train_all_models(
     models_dir: Path = Path("models"),
     split_date: str = "2026-01-01",
 ) -> Tuple[Dict[str, Any], Dict[str, Any]]:
-    """Train all 4 models using time-split validation and save compact artifacts."""
+    """Train Models 1-4 + Unified Master model and save compact artifacts."""
     models_dir.mkdir(parents=True, exist_ok=True)
     feat_df, sector_encoder = build_training_dataset(open_data_dir, data_dir, cache_dir)
 
-    # Filter liquid/valid trading rows for supervised learning
     valid = feat_df[
         (feat_df["volume"] > 0)
         & (feat_df["close"] > 0)
         & feat_df["ret_20d"].notna()
     ].copy()
+    sup = valid[valid["target_up_5d"].notna()].copy()
 
     # === Model 1: 5-Day Trend Predictor ===
     logger.info("Training Model 1: 5-Day Trend Predictor...")
-    sup = valid[valid["target_up_5d"].notna()].copy()
     train_df = sup[sup["date"] < split_date]
     test_df = sup[sup["date"] >= split_date]
 
@@ -210,11 +217,39 @@ def train_all_models(
     cluster_labels = _name_clusters(centers_df)
     sym_stats["cluster_name"] = sym_stats["cluster_id"].map(cluster_labels)
     symbol_clusters = dict(zip(sym_stats["symbol"], sym_stats["cluster_name"]))
+    symbol_cluster_id = dict(zip(sym_stats["symbol"], sym_stats["cluster_id"].astype(int)))
     cluster_metrics = {
         "symbols_clustered": int(len(sym_stats)),
         "cluster_counts": sym_stats["cluster_name"].value_counts().to_dict(),
     }
     logger.info(f"Model 4 Metrics: {cluster_metrics}")
+
+    # === Model 5: Unified Master Model (all 4 feature domains combined) ===
+    logger.info("Training Master Model (all 4 feature domains combined)...")
+    m_sup = broker_sup.copy()
+    m_sup["m2_unusual_score"] = -anomaly_model.decision_function(m_sup[ANOMALY_FEATURES])
+    m_sup["m2_is_unusual"] = (anomaly_model.predict(m_sup[ANOMALY_FEATURES]) == -1).astype(int)
+    m_sup["m4_cluster_id"] = m_sup["symbol"].map(symbol_cluster_id).fillna(-1).astype(int)
+
+    m_train = m_sup[m_sup["date"] < split_date]
+    m_test = m_sup[m_sup["date"] >= split_date]
+
+    master_model = HistGradientBoostingClassifier(
+        max_iter=200,
+        max_depth=5,
+        learning_rate=0.05,
+        min_samples_leaf=50,
+        l2_regularization=1.0,
+        random_state=42,
+    )
+    master_model.fit(m_train[MASTER_FEATURES], m_train["target_up_5d"].astype(int))
+    master_metrics = {
+        "train_rows": int(len(m_train)),
+        "train_date_range": f"{m_train['date'].min()} to {m_train['date'].max()}",
+        "test_date_range": f"{m_test['date'].min()} to {m_test['date'].max()}" if not m_test.empty else "N/A",
+        **_eval_classifier(master_model, m_test[MASTER_FEATURES], m_test["target_up_5d"].astype(int)),
+    }
+    logger.info(f"Master Model Metrics: {master_metrics}")
 
     # Save compact model bundle
     bundle = {
@@ -225,18 +260,21 @@ def train_all_models(
         "anomaly_model": anomaly_model,
         "broker_model": broker_model,
         "cluster_model": cluster_pipe,
+        "master_model": master_model,
         "cluster_labels": cluster_labels,
         "symbol_clusters": symbol_clusters,
+        "symbol_cluster_id": symbol_cluster_id,
         "sector_encoder": sector_encoder,
         "trend_features": TREND_FEATURES,
         "anomaly_features": ANOMALY_FEATURES,
         "broker_features": BROKER_FEATURES,
+        "master_features": MASTER_FEATURES,
     }
     model_path = models_dir / "nepse_models.joblib"
     joblib.dump(bundle, model_path, compress=3)
     logger.info(f"Saved model bundle to {model_path} ({model_path.stat().st_size / 1024:.1f} KB)")
 
-    # Save compact 75-day rolling tails so GitHub Actions predictions need zero 700 MB download
+    # Save compact rolling tails
     ohlc_hist = load_open_data_ohlc(open_data_dir, cache_dir)
     idx_hist = load_open_data_index(open_data_dir, cache_dir)
     broker_hist = load_open_data_floorsheet(open_data_dir, cache_dir)
@@ -264,6 +302,7 @@ def train_all_models(
         "anomaly_model": anom_metrics,
         "broker_model": broker_metrics,
         "cluster_model": cluster_metrics,
+        "master_model": master_metrics,
     }
     (models_dir / "training_metrics.json").write_text(json.dumps(all_metrics, indent=2), encoding="utf-8")
     return bundle, all_metrics

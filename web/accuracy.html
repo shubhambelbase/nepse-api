@@ -458,6 +458,7 @@
               <th>Sector</th>
               <th class="num">AI Score</th>
               <th class="num">Broker Prob</th>
+              <th class="num">Master Prob</th>
               <th class="num">Price Then</th>
               <th class="num">Price 5D Later</th>
               <th class="num">Actual 5D %</th>
@@ -466,7 +467,7 @@
             </tr>
           </thead>
           <tbody id="accuracy-tbody">
-            <tr><td colspan="11" class="empty-state">Loading prediction accuracy log...</td></tr>
+            <tr><td colspan="12" class="empty-state">Loading prediction accuracy log...</td></tr>
           </tbody>
         </table>
       </div>
@@ -545,13 +546,14 @@
       document.getElementById('panel-note').textContent = `Showing ${filtered.length} tracked picks`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="11" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No predictions match your current filter. Try clearing filters.</td></tr>';
         return;
       }
 
       tbody.innerHTML = filtered.map((r) => {
         const score = toNum(r.combined_score);
         const bProb = toNum(r.broker_up_prob);
+        const mProb = toNum(r.master_up_prob);
         const pThen = toNum(r.price_then);
         const pLater = toNum(r.price_later);
         const ret = toNum(r.actual_return_pct);
@@ -571,6 +573,7 @@
             <td class="muted">${r.sector || 'Unknown'}</td>
             <td class="num mono">${score !== null ? score.toFixed(1) + '%' : '--'}</td>
             <td class="num mono">${bProb !== null ? bProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
+            <td class="num mono">${mProb !== null ? mProb.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono">${pThen !== null ? pThen.toFixed(2) : '--'}</td>
             <td class="num mono">${pLater !== null ? pLater.toFixed(2) : '--'}</td>
             <td class="num mono ${retCls}">${retStr}</td>
@@ -640,7 +643,7 @@
         renderTable();
       } catch (e) {
         document.getElementById('accuracy-tbody').innerHTML =
-          '<tr><td colspan="11" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
+          '<tr><td colspan="12" class="empty-state">Could not load accuracy_log.csv.</td></tr>';
       }
     }
 

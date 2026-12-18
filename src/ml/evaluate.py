@@ -187,6 +187,7 @@ def _grade_predictions_frame(
             "actual_return_pct": actual_ret_pct,
             "trend_up_prob": trend_prob,
             "broker_up_prob": broker_prob,
+            "master_up_prob": round(float(r["master_up_prob"]), 1) if pd.notna(r.get("master_up_prob")) else None,
             "combined_score": comb_score,
             "behavior_group": str(r.get("behavior_group", "")),
             "status": status,
@@ -306,12 +307,21 @@ def evaluate_predictions(
                 day_df.loc[has_fs, "broker_up_prob"] = np.round(
                     bundle["broker_model"].predict_proba(day_df.loc[has_fs, bundle["broker_features"]])[:, 1] * 100.0, 1
                 )
-            day_df["combined_score"] = np.where(
-                day_df["broker_up_prob"].notna(),
-                np.round(0.20 * day_df["trend_up_prob"] + 0.80 * day_df["broker_up_prob"], 1),
-                day_df["trend_up_prob"],
-            )
             day_df["behavior_group"] = day_df["symbol"].map(bundle.get("symbol_clusters", {})).fillna("New / Unclustered")
+            day_df["master_up_prob"] = np.nan
+            if "master_model" in bundle and has_fs.any():
+                m_df = day_df.loc[has_fs].copy()
+                m_df["m2_unusual_score"] = -bundle["anomaly_model"].decision_function(m_df[bundle["anomaly_features"]])
+                m_df["m2_is_unusual"] = (bundle["anomaly_model"].predict(m_df[bundle["anomaly_features"]]) == -1).astype(int)
+                m_df["m4_cluster_id"] = m_df["symbol"].map(bundle.get("symbol_cluster_id", {})).fillna(-1).astype(int)
+                day_df.loc[has_fs, "master_up_prob"] = np.round(
+                    bundle["master_model"].predict_proba(m_df[bundle["master_features"]])[:, 1] * 100.0, 1
+                )
+            day_df["combined_score"] = np.where(
+                day_df["broker_up_prob"].notna() & day_df["master_up_prob"].notna(),
+                np.round(0.65 * day_df["broker_up_prob"] + 0.35 * day_df["master_up_prob"], 1),
+                np.where(day_df["broker_up_prob"].notna(), day_df["broker_up_prob"], day_df["trend_up_prob"]),
+            )
             picks = day_df.sort_values("combined_score", ascending=False).head(10)
             graded, m_cnt = _grade_predictions_frame(
                 picks, price_lookup, idx_lookup, feat_lookup, trading_dates, date_to_idx, tracking_mode="2026 Validation"

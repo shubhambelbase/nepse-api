@@ -1,5 +1,5 @@
 {
-  "trained_at": "2026-12-18T13:07:04.207905Z",
+  "trained_at": "2026-12-18T13:50:08.130020Z",
   "split_date": "2026-01-01",
   "latest_data_date": "2026-12-18",
   "trend_model": {
@@ -43,5 +43,17 @@
       "High-Volatility Movers": 42,
       "High-Turnover Leaders": 3
     }
+  },
+  "master_model": {
+    "train_rows": 125125,
+    "train_date_range": "2024-01-01 to 2025-12-31",
+    "test_date_range": "2026-01-01 to 2026-12-11",
+    "test_rows": 62021,
+    "positive_rate": 0.2021,
+    "roc_auc": 0.5432,
+    "accuracy": 0.7916,
+    "top_500_precision": 0.398,
+    "high_conf_count": 420,
+    "high_conf_precision": 0.4024
   }
 }

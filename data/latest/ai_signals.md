@@ -2,25 +2,25 @@
 
 Educational research signals across 360 traded stocks. Not financial advice.
 
-## Top Upward Trend Candidates (Model 1 + Model 3)
+## Top Upward Trend Candidates (Master + Model 3)
 
-| Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Group |
-|--------|--------|------:|-----:|-----------:|------------:|-------|
-| MSLB | Microfinance | 1060.80 | -7.84% | 38.9% | 49.1% | Mid-Cap Balanced #6 |
-| PROFLP | Unknown | 204.00 | +0.00% | 44.2% | N/A | New / Unclustered |
-| DLBS | Microfinance | 930.00 | -1.69% | 44.0% | 43.9% | High-Volatility Movers |
-| GIBF1 | Mutual Fund | 10.20 | -1.64% | 30.6% | 46.4% | Low-Liquidity / Thinly Traded |
-| CREST | Life Insurance | 837.00 | -0.95% | 44.5% | 41.5% | High-Volatility Movers |
-| SLBBLP | Unknown | 443.00 | +0.00% | 41.0% | N/A | New / Unclustered |
-| USHL | Hydro Power | 459.60 | -2.19% | 37.6% | 41.3% | Mid-Cap Balanced #6 |
-| TVCL | Hydro Power | 238.00 | -0.42% | 43.4% | 38.0% | High-Volatility Movers |
-| PURE | Others | 642.90 | +0.16% | 39.3% | 38.7% | High-Volatility Movers |
-| JFL | Finance | 236.00 | -0.04% | 37.3% | 39.1% | Mid-Cap Balanced #6 |
-| AVYAN | Microfinance | 903.00 | -1.85% | 39.1% | 38.5% | Mid-Cap Balanced #6 |
-| SAPIL | Manufacturing And Processing | 799.90 | +0.13% | 46.3% | 36.0% | High-Volatility Movers |
-| UNLB | Microfinance | 1096.00 | -1.70% | 39.8% | 37.2% | Low-Liquidity / Thinly Traded |
-| IHL | Hydro Power | 288.00 | -1.67% | 39.5% | 37.2% | Mid-Cap Balanced #6 |
-| NMLBBL | Microfinance | 443.70 | -0.52% | 34.7% | 38.3% | Steady / Defensive |
+| Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Master Prob | Group |
+|--------|--------|------:|-----:|-----------:|------------:|------------:|-------|
+| DLBS | Microfinance | 930.00 | -1.69% | 44.0% | 43.9% | 45.7% | High-Volatility Movers |
+| MSLB | Microfinance | 1060.80 | -7.84% | 38.9% | 49.1% | 35.3% | Mid-Cap Balanced #6 |
+| PROFLP | Unknown | 204.00 | +0.00% | 44.2% | N/A | N/A | New / Unclustered |
+| SLBBLP | Unknown | 443.00 | +0.00% | 41.0% | N/A | N/A | New / Unclustered |
+| GIBF1 | Mutual Fund | 10.20 | -1.64% | 30.6% | 46.4% | 26.8% | Low-Liquidity / Thinly Traded |
+| USHL | Hydro Power | 459.60 | -2.19% | 37.6% | 41.3% | 35.0% | Mid-Cap Balanced #6 |
+| IHL | Hydro Power | 288.00 | -1.67% | 39.5% | 37.2% | 42.0% | Mid-Cap Balanced #6 |
+| TVCL | Hydro Power | 238.00 | -0.42% | 43.4% | 38.0% | 40.3% | High-Volatility Movers |
+| JFL | Finance | 236.00 | -0.04% | 37.3% | 39.1% | 37.1% | Mid-Cap Balanced #6 |
+| UNLB | Microfinance | 1096.00 | -1.70% | 39.8% | 37.2% | 40.2% | Low-Liquidity / Thinly Traded |
+| AVYAN | Microfinance | 903.00 | -1.85% | 39.1% | 38.5% | 37.7% | Mid-Cap Balanced #6 |
+| MATRI | Microfinance | 615.10 | -0.79% | 40.3% | 36.5% | 39.0% | Low-Liquidity / Thinly Traded |
+| PURE | Others | 642.90 | +0.16% | 39.3% | 38.7% | 34.2% | High-Volatility Movers |
+| CREST | Life Insurance | 837.00 | -0.95% | 44.5% | 41.5% | 28.6% | High-Volatility Movers |
+| KSBBLD87 | Development Banks | 1163.00 | -0.96% | 36.9% | N/A | N/A | Mid-Cap Balanced #5 |
 
 ## Unusual Volume and Activity Alerts (Model 2)
 
@@ -71,4 +71,4 @@ Educational research signals across 360 traded stocks. Not financial advice.
 | New / Unclustered | 18 |
 | High-Turnover Leaders | 3 |
 
-Models trained: `2026-12-18T13:07:04.207905Z`
+Models trained: `2026-12-18T13:50:08.130020Z`

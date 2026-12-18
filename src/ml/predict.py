@@ -95,13 +95,24 @@ def generate_daily_signals(
 
     # Model 4: Behavior cluster
     symbol_clusters: Dict[str, str] = bundle.get("symbol_clusters", {})
+    symbol_cluster_id: Dict[str, int] = bundle.get("symbol_cluster_id", {})
     day_df["behavior_group"] = day_df["symbol"].map(symbol_clusters).fillna("New / Unclustered")
 
-    # Combined score weights Model 3 (stronger 68% edge) 80/20 over Model 1 when broker data exists
+    # Model 5: Unified Master model (all 4 feature domains combined)
+    day_df["master_up_prob"] = np.nan
+    if "master_model" in bundle and has_fs.any():
+        m_df = day_df.loc[has_fs].copy()
+        m_df["m2_unusual_score"] = m_df["unusual_score"]
+        m_df["m2_is_unusual"] = m_df["is_unusual"].astype(int)
+        m_df["m4_cluster_id"] = m_df["symbol"].map(symbol_cluster_id).fillna(-1).astype(int)
+        m_probs = bundle["master_model"].predict_proba(m_df[bundle["master_features"]])[:, 1]
+        day_df.loc[has_fs, "master_up_prob"] = np.round(m_probs * 100.0, 1)
+
+    # Combined score blends Broker Prob (65%) + Master Prob (35%) when broker data exists
     day_df["combined_score"] = np.where(
-        day_df["broker_up_prob"].notna(),
-        np.round(0.20 * day_df["trend_up_prob"] + 0.80 * day_df["broker_up_prob"], 1),
-        day_df["trend_up_prob"],
+        day_df["broker_up_prob"].notna() & day_df["master_up_prob"].notna(),
+        np.round(0.65 * day_df["broker_up_prob"] + 0.35 * day_df["master_up_prob"], 1),
+        np.where(day_df["broker_up_prob"].notna(), day_df["broker_up_prob"], day_df["trend_up_prob"]),
     )
 
     out_cols = [
@@ -115,6 +126,7 @@ def generate_daily_signals(
         "vol_ratio_20d",
         "trend_up_prob",
         "broker_up_prob",
+        "master_up_prob",
         "combined_score",
         "fs_buyer_seller_imbalance",
         "is_unusual",
@@ -162,16 +174,17 @@ def _build_signals_markdown(report_date: str, df: pd.DataFrame, trained_at: str)
         "",
         f"Educational research signals across {len(df)} traded stocks. Not financial advice.",
         "",
-        "## Top Upward Trend Candidates (Model 1 + Model 3)",
+        "## Top Upward Trend Candidates (Master + Model 3)",
         "",
-        "| Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Group |",
-        "|--------|--------|------:|-----:|-----------:|------------:|-------|",
+        "| Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Master Prob | Group |",
+        "|--------|--------|------:|-----:|-----------:|------------:|------------:|-------|",
     ]
     for _, r in df.head(15).iterrows():
         b_str = f"{r['broker_up_prob']:.1f}%" if pd.notna(r["broker_up_prob"]) else "N/A"
+        m_str = f"{r['master_up_prob']:.1f}%" if pd.notna(r.get("master_up_prob")) else "N/A"
         lines.append(
             f"| {r['symbol']} | {r['sector']} | {r['close']:.2f} | "
-            f"{_fmt_pct(r['ret_1d_pct'])} | {r['trend_up_prob']:.1f}% | {b_str} | {r['behavior_group']} |"
+            f"{_fmt_pct(r['ret_1d_pct'])} | {r['trend_up_prob']:.1f}% | {b_str} | {m_str} | {r['behavior_group']} |"
         )
 
     unusual = df[df["is_unusual"]].sort_values("unusual_score", ascending=False).head(15)

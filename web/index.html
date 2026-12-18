@@ -512,6 +512,7 @@
               <th class="num"><button type="button" class="sort-btn" data-sort="vol_ratio_20d">Vol Ratio</button></th>
               <th class="num"><button type="button" class="sort-btn" data-sort="trend_up_prob">Trend Prob</button></th>
               <th class="num"><button type="button" class="sort-btn" data-sort="broker_up_prob">Broker Prob</button></th>
+              <th class="num"><button type="button" class="sort-btn" data-sort="master_up_prob">Master Prob</button></th>
               <th class="num"><button type="button" class="sort-btn" data-sort="fs_buyer_seller_imbalance">Broker Imb.</button></th>
               <th class="num"><button type="button" class="sort-btn" data-sort="combined_score">AI Score</button></th>
               <th>Behavior Group</th>
@@ -519,7 +520,7 @@
             </tr>
           </thead>
           <tbody id="signals-tbody">
-            <tr><td colspan="12" class="empty-state">Loading daily AI signals...</td></tr>
+            <tr><td colspan="13" class="empty-state">Loading daily AI signals...</td></tr>
           </tbody>
         </table>
       </div>
@@ -688,7 +689,7 @@
       note.textContent = `Showing ${filtered.length} of ${state.rows.length} traded symbols`;
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="12" class="empty-state">No stocks match the current tab or filters. Try clearing filters or turning off "Equities only".</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="13" class="empty-state">No stocks match the current tab or filters. Try clearing filters or turning off "Equities only".</td></tr>';
         return;
       }
 
@@ -699,6 +700,7 @@
         const vr = toNum(r.vol_ratio_20d);
         const tp = toNum(r.trend_up_prob);
         const bp = toNum(r.broker_up_prob);
+        const mp = toNum(r.master_up_prob);
         const imb = toNum(r.fs_buyer_seller_imbalance);
         const score = toNum(r.combined_score);
         const unusual = String(r.is_unusual).toLowerCase() === 'true';
@@ -718,6 +720,7 @@
             <td class="num mono">${vr !== null ? vr.toFixed(2) + 'x' : '--'}</td>
             <td class="num mono">${tp !== null ? tp.toFixed(1) + '%' : '--'}</td>
             <td class="num mono">${bp !== null ? bp.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
+            <td class="num mono">${mp !== null ? mp.toFixed(1) + '%' : '<span class="muted">N/A</span>'}</td>
             <td class="num mono ${imbCls}">${imb !== null ? (imb > 0 ? '+' : '') + imb.toFixed(3) : '<span class="muted">--</span>'}</td>
             <td class="num mono"><span class="${scoreBadge}">${score !== null ? score.toFixed(1) + '%' : '--'}</span></td>
             <td><span class="badge">${r.behavior_group || '--'}</span></td>
@@ -741,8 +744,16 @@
       const a = m.anomaly_model || {};
       const b = m.broker_model || {};
       const c = m.cluster_model || {};
+      const ms = m.master_model || {};
 
       const rows = [
+        {
+          name: 'Master Model (All 4 Combined)',
+          what: 'Combines all price, volume, anomaly, broker flow, behavior group, and market mood features together',
+          train: `${(ms.train_rows || 0).toLocaleString()} rows (${ms.train_date_range || ''})`,
+          test: `${(ms.test_rows || 0).toLocaleString()} rows (${ms.test_date_range || ''})`,
+          perf: `Accuracy ${((ms.accuracy || 0) * 100).toFixed(1)}% · AUC ${ms.roc_auc ?? '--'} · Top 500 precision ${((ms.top_500_precision || 0) * 100).toFixed(1)}% · >=60% conf: ${ms.high_conf_precision !== null && ms.high_conf_precision !== undefined ? (ms.high_conf_precision * 100).toFixed(1) + '%' : '--'} (${ms.high_conf_count || 0} picks)`
+        },
         {
           name: 'Model 1: 5-Day Trend Predictor',
           what: 'Chance stock closes > +2% higher in 5 trading days using price, moving averages, volume, and index trend',
@@ -888,7 +899,7 @@
         renderModels();
       } catch (err) {
         document.getElementById('signals-tbody').innerHTML =
-          '<tr><td colspan="12" class="empty-state">Could not load CSV feeds. Refresh the page or check the raw files below.</td></tr>';
+          '<tr><td colspan="13" class="empty-state">Could not load CSV feeds. Refresh the page or check the raw files below.</td></tr>';
       }
     }
 

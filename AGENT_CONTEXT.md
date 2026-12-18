@@ -16,7 +16,7 @@ Unofficial Nepal Stock Exchange (NEPSE) market data collector and ML signal gene
 - `src/nepse/models.py` & `src/nepse/storage.py` — Pydantic models and CSV/Markdown storage (`data/latest/`, dated archives).
 - `src/main.py` — Shared `fetch_all_data`, `fetch_historical_data`, `create_api_index` + CLI entry point.
 - `src/ml/features.py` — Historical loader (`.tmp/nepse-open-data` + `.tmp/cache/`) and leak-free price, volume, index, and broker-flow feature engineering.
-- `src/ml/train.py` — Time-split training (`< 2026-01-01` train, `>= 2026-01-01` test) for Trend, Anomaly, Broker Flow, and Clustering models; saves `models/nepse_models.joblib` and 75-day rolling tails (`models/*_tail.csv.gz`).
+- `src/ml/train.py` — Time-split training (`< 2026-01-01` train, `>= 2026-01-01` test) for Models 1–4 + Unified Master Model; saves `models/nepse_models.joblib` and 75-day rolling tails (`models/*_tail.csv.gz`).
 - `src/ml/predict.py` & `src/ml/evaluate.py` — Daily scoring (`data/latest/ai_signals.{csv,md}`) and automatic 5-day outcome grading (`data/latest/accuracy_log.csv`, `accuracy_summary.json`).
 - `scripts/` — CI wrappers (`check_market.py`, `fetch_data.py`, `fetch_historical.py`, `create_index.py`, `train_models.py`, `predict_daily.py`).
 - `.github/workflows/fetch-data.yml` & `pages.yml` — Scheduled collection (full compressed daily floorsheet `.csv.gz` when market closes), AI signal generation, and automatic `workflow_run`-chained Pages deployment.
