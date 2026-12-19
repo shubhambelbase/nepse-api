@@ -44,6 +44,7 @@ jobs:
           cp web/index.html data/index.html
           cp web/accuracy.html data/accuracy.html
           cp web/paper-trade.html data/paper-trade.html
+          cp web/quant.html data/quant.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

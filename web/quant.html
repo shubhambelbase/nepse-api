@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEPSE 9-Page Quant Paper Wallet — Fees, T+2 &amp; Break-Even Tracker</title>
+  <meta name="description" content="NEPSE paper trading simulator powered by the 9-page prediction-market quant strategy: log-odds blending, exact NEPSE fees and CGT, T+2 settlement, days to get money back, quarter-Kelly sizing, and sector caps." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --subtle: #efede6;
+      --ink: #111827;
+      --ink2: #374151;
+      --muted: #4b5563;
+      --line: #e2dfd7;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --pos: #047857;
+      --pos-bg: #ecfdf5;
+      --pos-line: #a7f3d0;
+      --neg: #b91c1c;
+      --neg-bg: #fef2f2;
+      --neg-line: #fecaca;
+      --warn: #92400e;
+      --warn-bg: #fffbeb;
+      --warn-line: #fde68a;
+      --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem; padding-bottom: 1.15rem; border-bottom: 1px solid var(--line); }
+    h1 { margin: 0 0 0.25rem; font-size: 1.75rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
+    .subtitle { margin: 0; color: var(--muted); font-size: 0.94rem; }
+    .top-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.65rem; }
+
+    .nav-links { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.95rem 0 1.4rem; font-size: 0.86rem; }
+    .nav-link { padding: 0.35rem 0.75rem; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink2); font-weight: 500; }
+    .nav-link:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+    .nav-link.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .mode-switch { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; background: var(--subtle); gap: 2px; }
+    .mode-btn { appearance: none; border: 0; background: transparent; color: var(--muted); font-family: var(--sans); font-size: 0.8rem; font-weight: 600; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+    .mode-btn[aria-selected="true"] { background: var(--ink); color: #fff; }
+    .mode-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .badge { display: inline-flex; align-items: center; padding: 0.2rem 0.58rem; border-radius: 4px; font-family: var(--mono); font-size: 0.72rem; font-weight: 600; border: 1px solid var(--line); background: var(--subtle); color: var(--ink2); white-space: nowrap; }
+    .badge.buy { background: var(--pos-bg); border-color: var(--pos-line); color: var(--pos); }
+    .badge.skip { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn); }
+    .badge.loss { background: var(--neg-bg); border-color: var(--neg-line); color: var(--neg); }
+
+    .view-panel[hidden] { display: none; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 1.25rem 1.35rem; margin-bottom: 1.25rem; min-width: 0; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 0.75rem; margin-bottom: 0.85rem; }
+    .panel h2 { margin: 0; font-size: 1.15rem; font-weight: 700; letter-spacing: -0.01em; }
+    .panel-note { font-family: var(--mono); font-size: 0.75rem; color: var(--muted); }
+
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.95fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+    .hero-grid .panel { margin-bottom: 0; }
+    .wallet-balance { font-family: var(--mono); font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 600; letter-spacing: -0.03em; margin: 0.35rem 0 0.25rem; }
+    .wallet-sub { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .pos { color: var(--pos); }
+    .neg { color: var(--neg); }
+    .muted { color: var(--muted); font-size: 0.88rem; margin: 0; }
+    .mono { font-family: var(--mono); font-size: 0.8rem; white-space: nowrap; }
+
+    .kpis { display: grid; grid-template-columns: 1.3fr repeat(4, minmax(0, 1fr)); gap: 0.85rem; margin-bottom: 1.25rem; }
+    .kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 0.95rem 1.05rem; min-width: 0; }
+    .kpi.primary { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .kpi .k { font-family: var(--mono); font-size: 0.7rem; color: var(--muted); margin: 0 0 0.3rem; }
+    .kpi.primary .k { color: #d1d5db; }
+    .kpi .v { font-family: var(--mono); font-size: 1.2rem; font-weight: 600; margin: 0; }
+    .kpi.primary .v { font-size: 1.5rem; }
+    .kpi .s { font-size: 0.76rem; color: var(--muted); margin: 0.35rem 0 0; }
+    .kpi.primary .s { color: #d1d5db; }
+
+    .rows { margin: 0; }
+    .row { display: flex; justify-content: space-between; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--line); font-size: 0.88rem; }
+    .row:last-child { border-bottom: 0; }
+    .row dt { color: var(--muted); }
+    .row dd { margin: 0; font-family: var(--mono); font-size: 0.82rem; text-align: right; }
+
+    .cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; color: var(--muted); text-align: left; padding: 0.55rem 0.65rem 0.55rem 0; border-bottom: 1px solid var(--line); white-space: nowrap; }
+    td { padding: 0.55rem 0.65rem 0.55rem 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tr:last-child td { border-bottom: 0; }
+
+    .explain-box { background: var(--accent-soft); border: 1px solid #99f6e4; border-radius: 6px; padding: 0.85rem 1rem; font-size: 0.9rem; color: #134e4a; margin-top: 0.75rem; }
+    .error-box { background: var(--neg-bg); border: 1px solid var(--neg-line); border-radius: 6px; padding: 0.85rem 1rem; color: var(--neg); font-size: 0.9rem; margin-bottom: 1rem; }
+
+    .switch-hint { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 0.95rem 1.15rem; background: var(--subtle); border: 1px solid var(--line); border-radius: 8px; font-size: 0.88rem; color: var(--ink2); }
+    .btn { appearance: none; cursor: pointer; padding: 0.45rem 0.95rem; border: 1px solid var(--ink); border-radius: 6px; background: var(--surface); color: var(--ink); font-family: var(--sans); font-size: 0.82rem; font-weight: 600; }
+    .btn:hover { background: var(--ink); color: #fff; }
+    .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    footer { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--line); font-family: var(--mono); font-size: 0.75rem; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; }
+    @media (max-width: 960px) { .hero-grid, .cols { grid-template-columns: 1fr; } .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .kpi.primary { grid-column: 1 / -1; } }
+    @media (max-width: 600px) { .container { padding: 1.1rem 0.9rem 2rem; } .kpis { grid-template-columns: 1fr 1fr; gap: 0.65rem; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>NEPSE 9-Page Quant Paper Wallet</h1>
+        <p class="subtitle">Real NEPSE rules (fees, CGT, 10-kitta lots, T+2 settlement) combined with the 9-page quant strategy.</p>
+      </div>
+      <div class="top-right">
+        <div class="mode-switch" role="tablist" aria-label="Dashboard view">
+          <button type="button" id="tab-simple" class="mode-btn" role="tab" aria-selected="true" aria-controls="view-simple" data-set-mode="simple">Simple</button>
+          <button type="button" id="tab-pro" class="mode-btn" role="tab" aria-selected="false" aria-controls="view-pro" data-set-mode="pro">Pro</button>
+        </div>
+        <span class="badge" id="last-date-badge">Loading...</span>
+      </div>
+    </header>
+
+    <nav class="nav-links" aria-label="Pages">
+      <a class="nav-link" href="index.html">AI Dashboard</a>
+      <a class="nav-link" href="accuracy.html">Accuracy Tracker</a>
+      <a class="nav-link" href="paper-trade.html">Original Paper Wallet</a>
+      <a class="nav-link active" href="quant.html">Quant Strategy Wallet</a>
+    </nav>
+
+    <div id="load-error" class="error-box" hidden role="alert"></div>
+
+    <div id="view-simple" class="view-panel" data-view="simple" role="tabpanel" aria-labelledby="tab-simple">
+      <div class="hero-grid">
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Paper Wallet Balance</h2>
+            <span class="badge" id="s-status-badge">Waiting</span>
+          </div>
+          <p class="wallet-balance" id="s-equity">Rs. 1,00,000.00</p>
+          <p class="wallet-sub" id="s-pnl-line">Started with Rs. 1,00,000.00 &middot; Play money only, no real orders.</p>
+          <div class="explain-box" id="s-why-box">Loading today's quant market scan...</div>
+        </section>
+
+        <section class="panel">
+          <div class="panel-head">
+            <h2>Days to get money back</h2>
+          </div>
+          <dl class="rows">
+            <div class="row"><dt>Demat share lock (NEPSE rule)</dt><dd>T+2 working days</dd></div>
+            <div class="row"><dt>Cash return after sale (NEPSE rule)</dt><dd>T+2 working days</dd></div>
+            <div class="row"><dt>Cash settling right now</dt><dd id="s-settling">Rs. 0.00</dd></div>
+            <div class="row"><dt>Avg total days to cash (closed)</dt><dd id="s-avg-days">-</dd></div>
+            <div class="row"><dt>Fees + CGT paid so far</dt><dd id="s-fees-total">Rs. 0.00</dd></div>
+          </dl>
+        </section>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Open stocks</h2>
+          <span class="panel-note" id="s-open-note">0 open</span>
+        </div>
+        <div id="s-open-wrap"><p class="muted">Loading...</p></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Top checked stocks today (Buy or Skip)</h2>
+          <span class="panel-note" id="s-scan-note">-</span>
+        </div>
+        <div id="s-decisions-wrap"><p class="muted">Loading...</p></div>
+      </article>
+
+      <div class="switch-hint">
+        <p>Want exact log-odds blends, round-trip fee breakdowns, Kelly sizing, KL growth, and sector caps?</p>
+        <button type="button" class="btn" data-set-mode="pro">Switch to Pro view</button>
+      </div>
+    </div>
+
+    <div id="view-pro" class="view-panel" data-view="pro" role="tabpanel" aria-labelledby="tab-pro" hidden>
+      <section class="kpis" aria-label="Quant wallet KPIs">
+        <div class="kpi primary"><p class="k">Total equity</p><p class="v" id="p-equity">Rs. 1,00,000</p><p class="s" id="p-return">Return 0.00%</p></div>
+        <div class="kpi"><p class="k">Cash / Settling (T+2)</p><p class="v" id="p-cash">-</p><p class="s" id="p-settling">-</p></div>
+        <div class="kpi"><p class="k">Market baseline (§03)</p><p class="v" id="p-baseline">-</p><p class="s">Median AI Up prob</p></div>
+        <div class="kpi"><p class="k">Buy / Skipped today</p><p class="v" id="p-counts">-</p><p class="s">Liquid equities checked</p></div>
+        <div class="kpi"><p class="k">Closed W / L</p><p class="v" id="p-wl">0 / 0</p><p class="s" id="p-avg-days">Avg days to cash: -</p></div>
+      </section>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Official NEPSE &amp; 9-Page Quant Rules Applied</h2>
+          <span class="panel-note">All charges deducted honestly</span>
+        </div>
+        <div class="cols">
+          <dl class="rows">
+            <div class="row"><dt>Brokerage slab (§11)</dt><dd>0.36% (&le;50k) &rarr; 0.24% (&gt;1Cr), min Rs. 10</dd></div>
+            <div class="row"><dt>SEBON + DP charge (§11)</dt><dd>0.015% + Rs. 25 per company/side</dd></div>
+            <div class="row"><dt>Capital Gains Tax (CGT)</dt><dd>5.0% (&le;365d) / 3.75% (&gt;365d) on profit</dd></div>
+            <div class="row"><dt>Board lot &amp; circuit guard</dt><dd>10 kitta multiples &middot; skip &ge; &plusmn;9% move</dd></div>
+          </dl>
+          <dl class="rows">
+            <div class="row"><dt>Log-odds blend (§01, §03)</dt><dd>30% AI model + 70% market baseline</dd></div>
+            <div class="row"><dt>Extremize &amp; shrink (§04, §07)</dt><dd>a = 1.25 across models; vol shrink 0.85x</dd></div>
+            <div class="row"><dt>Sizing &amp; ranking (§18)</dt><dd>Quarter-Kelly (0.25x), ranked by KL G*</dd></div>
+            <div class="row"><dt>Correlated sector cap (§19)</dt><dd>Max 30% equity per sector &middot; 25% per stock</dd></div>
+          </dl>
+        </div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Open Positions &amp; Break-Even Tracker</h2>
+          <span class="panel-note" id="p-open-note">-</span>
+        </div>
+        <div id="p-open-wrap"><p class="muted">No open positions.</p></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Today's Quant Scan (Top 40 Ranked by KL Growth)</h2>
+          <span class="panel-note">Includes exact skip reasons</span>
+        </div>
+        <div id="p-decisions-wrap"><p class="muted">Loading...</p></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Closed Trades &amp; Real Days to Cash</h2>
+          <span class="panel-note">Includes T+2 cash settlement</span>
+        </div>
+        <div id="p-trades-wrap"><p class="muted">No closed trades yet.</p></div>
+      </article>
+    </div>
+
+    <footer>
+      <span>NEPSE API &middot; 9-Page Quant Strategy Paper Simulation (educational only, no real orders)</span>
+      <span id="footer-updated">Updated: -</span>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = "nepse_quant_mode";
+      var tabs = document.querySelectorAll('[role="tab"][data-set-mode]');
+      var panels = document.querySelectorAll('.view-panel[data-view]');
+      function setMode(mode) {
+        var m = mode === "pro" ? "pro" : "simple";
+        tabs.forEach(function (t) {
+          var active = t.getAttribute("data-set-mode") === m;
+          t.setAttribute("aria-selected", active ? "true" : "false");
+          t.tabIndex = active ? 0 : -1;
+        });
+        panels.forEach(function (p) {
+          p.hidden = p.getAttribute("data-view") !== m;
+        });
+        try { localStorage.setItem(KEY, m); } catch (e) {}
+      }
+      document.addEventListener("click", function (ev) {
+        var btn = ev.target.closest("[data-set-mode]");
+        if (!btn) return;
+        setMode(btn.getAttribute("data-set-mode"));
+        if (btn.classList.contains("btn")) window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      var saved = null;
+      try { saved = localStorage.getItem(KEY); } catch (e) {}
+      if (saved === "pro" || saved === "simple") setMode(saved);
+      else if (location.hash === "#pro") setMode("pro");
+      else setMode("simple");
+
+      function esc(v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+      function rs(v, d) {
+        var n = Number(v);
+        if (!Number.isFinite(n)) return "-";
+        var digits = d == null ? 2 : d;
+        var sign = n < 0 ? "-" : "";
+        return sign + "Rs. " + Math.abs(n).toLocaleString("en-IN", { minimumFractionDigits: digits, maximumFractionDigits: digits });
+      }
+      function pct(v, sign) {
+        var n = Number(v);
+        if (!Number.isFinite(n)) return "-";
+        var s = sign && n > 0 ? "+" : "";
+        return s + n.toFixed(2) + "%";
+      }
+      function renderOpen(rows, simple) {
+        if (!rows || !rows.length) {
+          return '<p class="muted">No open stocks right now. The strategy is holding cash until a stock clears all NEPSE fees and quant rules.</p>';
+        }
+        var html = '<div class="table-wrap"><table><thead><tr>';
+        if (simple) {
+          html += '<th>Stock</th><th>Shares</th><th>Buy price</th><th>Break-even price</th><th>Est. days to cash</th><th>Status</th>';
+        } else {
+          html += '<th>Stock</th><th>Sector</th><th>Qty</th><th>Buy</th><th>Now</th><th>Break-even</th><th>Unrealized</th><th>Demat Unlock</th><th>Est. Cash Days</th>';
+        }
+        html += '</tr></thead><tbody>';
+        rows.forEach(function (r) {
+          var pnlCls = Number(r.unrealized_pnl_rs || 0) >= 0 ? "pos" : "neg";
+          var daysTxt = r.est_cash_return_days != null ? (r.est_cash_return_days + " trading days") : "Wait";
+          if (simple) {
+            html += '<tr><td class="mono"><strong>' + esc(r.symbol) + '</strong></td>' +
+              '<td class="mono">' + esc(r.qty) + ' kitta</td>' +
+              '<td class="mono">' + rs(r.buy_price) + '</td>' +
+              '<td class="mono">' + rs(r.breakeven_price) + ' (+' + Number(r.breakeven_pct || 0).toFixed(2) + '%)</td>' +
+              '<td class="mono">' + esc(daysTxt) + '</td>' +
+              '<td>' + esc(r.status) + '</td></tr>';
+          } else {
+            html += '<tr><td class="mono"><strong>' + esc(r.symbol) + '</strong></td>' +
+              '<td>' + esc(r.sector) + '</td>' +
+              '<td class="mono">' + esc(r.qty) + '</td>' +
+              '<td class="mono">' + rs(r.buy_price) + '</td>' +
+              '<td class="mono">' + rs(r.current_price) + '</td>' +
+              '<td class="mono">' + rs(r.breakeven_price) + ' (+' + Number(r.breakeven_pct || 0).toFixed(2) + '%)</td>' +
+              '<td class="mono ' + pnlCls + '">' + rs(r.unrealized_pnl_rs) + ' (' + pct(r.unrealized_pnl_pct, true) + ')</td>' +
+              '<td class="mono">' + esc(r.demat_unlock_date) + '</td>' +
+              '<td class="mono">' + esc(daysTxt) + '</td></tr>';
+          }
+        });
+        return html + '</tbody></table></div>';
+      }
+      function renderDecisions(rows, simple) {
+        if (!rows || !rows.length) return '<p class="muted">No decision scan available yet.</p>';
+        var list = simple ? rows.slice(0, 10) : rows;
+        var html = '<div class="table-wrap"><table><thead><tr>';
+        if (simple) {
+          html += '<th>Stock</th><th>Decision</th><th>Price</th><th>Break-even needed</th><th>Why</th>';
+        } else {
+          html += '<th>Stock</th><th>Decision</th><th>Model Ext</th><th>Blended</th><th>Fee %</th><th>BE Days</th><th>Cash Days</th><th>Q-Kelly</th><th>KL G*</th><th>Reason</th>';
+        }
+        html += '</tr></thead><tbody>';
+        list.forEach(function (d) {
+          var bcls = d.verdict === "BUY" ? "buy" : "skip";
+          var beDays = d.est_breakeven_days != null ? d.est_breakeven_days + "d" : "-";
+          var cDays = d.est_cash_return_days != null ? d.est_cash_return_days + "d" : "-";
+          if (simple) {
+            html += '<tr><td class="mono"><strong>' + esc(d.symbol) + '</strong></td>' +
+              '<td><span class="badge ' + bcls + '">' + esc(d.verdict) + '</span></td>' +
+              '<td class="mono">' + rs(d.close) + '</td>' +
+              '<td class="mono">+' + Number(d.breakeven_pct || 0).toFixed(2) + '%</td>' +
+              '<td>' + esc(d.reason) + '</td></tr>';
+          } else {
+            html += '<tr><td class="mono"><strong>' + esc(d.symbol) + '</strong></td>' +
+              '<td><span class="badge ' + bcls + '">' + esc(d.verdict) + '</span></td>' +
+              '<td class="mono">' + pct(d.model_ext_pct, false) + '</td>' +
+              '<td class="mono">' + pct(d.blended_prob_pct, false) + '</td>' +
+              '<td class="mono">' + pct(d.roundtrip_fee_pct, false) + '</td>' +
+              '<td class="mono">' + esc(beDays) + '</td>' +
+              '<td class="mono">' + esc(cDays) + '</td>' +
+              '<td class="mono">' + pct(d.quarter_kelly_pct, false) + '</td>' +
+              '<td class="mono">' + Number(d.kl_growth || 0).toFixed(4) + '</td>' +
+              '<td>' + esc(d.reason) + '</td></tr>';
+          }
+        });
+        return html + '</tbody></table></div>';
+      }
+      function renderTrades(rows) {
+        if (!rows || !rows.length) return '<p class="muted">No closed trades yet. Completed trades will show exact days held, T+2 return date, fees, and CGT.</p>';
+        var html = '<div class="table-wrap"><table><thead><tr>' +
+          '<th>Stock</th><th>Buy &rarr; Sell</th><th>Cash Returned</th><th>Held</th><th>Total Days</th><th>Fees + CGT</th><th>Net P&amp;L</th><th>Reason</th>' +
+          '</tr></thead><tbody>';
+        rows.slice().reverse().forEach(function (t) {
+          var cls = Number(t.net_pnl_rs || 0) >= 0 ? "pos" : "neg";
+          html += '<tr><td class="mono"><strong>' + esc(t.symbol) + '</strong></td>' +
+            '<td class="mono">' + esc(t.buy_date) + ' &rarr; ' + esc(t.sell_date) + '</td>' +
+            '<td class="mono">' + esc(t.cash_return_date) + '</td>' +
+            '<td class="mono">' + esc(t.trading_days_held) + 'd</td>' +
+            '<td class="mono">' + esc(t.total_days_to_cash) + 'd</td>' +
+            '<td class="mono">' + rs(t.total_fees_rs) + ' (CGT ' + rs(t.cgt_rs) + ')</td>' +
+            '<td class="mono ' + cls + '">' + rs(t.net_pnl_rs) + ' (' + pct(t.net_pnl_pct, true) + ')</td>' +
+            '<td>' + esc(t.exit_reason) + '</td></tr>';
+        });
+        return html + '</tbody></table></div>';
+      }
+
+      fetch("latest/quant_paper_summary.json", { cache: "no-store" })
+        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+        .then(function (d) {
+          document.getElementById("last-date-badge").textContent = "Signal date: " + (d.last_date || "-");
+          document.getElementById("footer-updated").textContent = "Updated: " + (d.updated_at || "-");
+          document.getElementById("s-equity").textContent = rs(d.total_equity);
+          var pnlCls = Number(d.pnl_rs || 0) >= 0 ? "pos" : "neg";
+          document.getElementById("s-pnl-line").innerHTML = 'Started with ' + rs(d.starting_capital) + ' &middot; <span class="' + pnlCls + '">' + rs(d.pnl_rs) + ' (' + pct(d.pnl_pct, true) + ')</span> &middot; Play money only.';
+          var hasOpen = Number(d.open_count || 0) > 0;
+          var sb = document.getElementById("s-status-badge");
+          sb.textContent = hasOpen ? (d.open_count + " open position(s)") : "Holding cash";
+          sb.className = "badge " + (hasOpen ? "buy" : "skip");
+          document.getElementById("s-why-box").textContent = Number(d.today_buy_candidates || 0) === 0
+            ? ("Market baseline today is " + pct(d.market_baseline_pct, false) + ". After applying log-odds blending and exact NEPSE round-trip fees, all " + (d.today_skipped_count || 0) + " liquid stocks were skipped to protect capital.")
+            : ("Found " + d.today_buy_candidates + " stock(s) clearing full NEPSE fees and quant rules today (skipped " + (d.today_skipped_count || 0) + ").");
+          document.getElementById("s-settling").textContent = rs(d.settling_cash);
+          document.getElementById("s-avg-days").textContent = d.avg_days_to_cash != null ? (d.avg_days_to_cash + " trading days") : "No closed trades yet";
+          document.getElementById("s-fees-total").textContent = rs(Number(d.total_fees_paid || 0) + Number(d.total_cgt_paid || 0));
+          document.getElementById("s-open-note").textContent = (d.open_count || 0) + " open";
+          document.getElementById("s-scan-note").textContent = (d.today_buy_candidates || 0) + " BUY / " + (d.today_skipped_count || 0) + " SKIP";
+          document.getElementById("s-open-wrap").innerHTML = renderOpen(d.positions || [], true);
+          document.getElementById("s-decisions-wrap").innerHTML = renderDecisions(d.top_decisions || [], true);
+
+          document.getElementById("p-equity").textContent = rs(d.total_equity, 0);
+          document.getElementById("p-return").textContent = "Return " + pct(d.pnl_pct, true) + " (" + rs(d.pnl_rs) + ")";
+          document.getElementById("p-cash").textContent = rs(d.cash, 0);
+          document.getElementById("p-settling").textContent = "Settling T+2: " + rs(d.settling_cash);
+          document.getElementById("p-baseline").textContent = pct(d.market_baseline_pct, false);
+          document.getElementById("p-counts").textContent = (d.today_buy_candidates || 0) + " / " + (d.today_skipped_count || 0);
+          document.getElementById("p-wl").textContent = (d.wins || 0) + " / " + (d.losses || 0);
+          document.getElementById("p-avg-days").textContent = "Avg days to cash: " + (d.avg_days_to_cash != null ? d.avg_days_to_cash + "d" : "-");
+          document.getElementById("p-open-note").textContent = (d.open_count || 0) + " open";
+          document.getElementById("p-open-wrap").innerHTML = renderOpen(d.positions || [], false);
+          document.getElementById("p-decisions-wrap").innerHTML = renderDecisions(d.top_decisions || [], false);
+          document.getElementById("p-trades-wrap").innerHTML = renderTrades(d.trades || []);
+        })
+        .catch(function (err) {
+          var el = document.getElementById("load-error");
+          el.textContent = "Could not load latest/quant_paper_summary.json (" + err.message + "). Run scripts/predict_daily.py or wait for the next scheduled workflow run.";
+          el.hidden = false;
+        });
+    })();
+  </script>
+</body>
+</html>

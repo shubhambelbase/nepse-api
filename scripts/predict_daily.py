@@ -10,6 +10,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from ml.evaluate import evaluate_predictions
 from ml.paper_trade import run_paper_trading
 from ml.predict import generate_daily_signals
+from ml.quant_paper import run_quant_paper_trading
 
 logging.basicConfig(
     level=logging.INFO,
@@ -29,6 +30,14 @@ def main():
         f"Paper trading updated: live_equity=Rs.{live_p.get('total_equity', 0):,.2f} ({live_p.get('total_trades', 0)} trades), "
         f"replay_equity=Rs.{rep_p.get('total_equity', 0):,.2f} ({rep_p.get('total_trades', 0)} trades)"
     )
+    try:
+        qp = run_quant_paper_trading()
+        print(
+            f"Quant paper trading updated: equity=Rs.{qp.get('total_equity', 0):,.2f}, "
+            f"open={qp.get('open_count', 0)}, buys={qp.get('today_buy_candidates', 0)}, skipped={qp.get('today_skipped_count', 0)}"
+        )
+    except Exception as exc:
+        print(f"Quant paper trading warning: {exc}")
 
 
 if __name__ == "__main__":
