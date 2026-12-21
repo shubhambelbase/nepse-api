@@ -18,15 +18,15 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,KAHL,Hydro Power,414.9,34082,2.05,22.8,41.3,27.1,36.3,0.014,False,-0.184,,Mid-Cap Balanced #6,0.83,4.54
 2026-12-21,LLBS,Microfinance,767.5,277,0.57,23.9,37.5,33.9,36.2,0.397,False,-0.127,,Low-Liquidity / Thinly Traded,-2.76,-2.6
 2026-12-21,UNLB,Microfinance,1095.0,243,0.52,32.6,35.3,36.4,35.7,0.082,False,-0.149,,Low-Liquidity / Thinly Traded,-0.09,-4.2
-2026-12-21,HFIN,Hotels And Tourism,468.0,16806,1.51,22.0,39.3,28.8,35.6,0.119,False,-0.122,,High-Turnover Leaders,2.93,4.23
 2026-12-21,KPCL,Hydro Power,441.0,11402,1.93,29.1,38.3,30.5,35.6,-0.197,False,-0.128,,Steady / Defensive,-2.63,-4.32
+2026-12-21,HFIN,Hotels And Tourism,468.0,16806,1.51,22.0,39.3,28.8,35.6,0.119,False,-0.122,,High-Turnover Leaders,2.93,4.23
 2026-12-21,SIPD,Hydro Power,565.0,76515,2.01,30.8,34.6,36.3,35.2,0.263,False,-0.053,,High-Volatility Movers,6.5,7.91
-2026-12-21,APHL,Hydro Power,544.0,7792,1.48,20.0,38.9,27.9,35.0,0.069,False,-0.104,,Mid-Cap Balanced #6,1.49,4.62
 2026-12-21,NWCL,Others,373.0,8112,1.35,36.0,35.4,34.3,35.0,-0.406,False,-0.084,,Mid-Cap Balanced #6,-1.82,2.19
+2026-12-21,APHL,Hydro Power,544.0,7792,1.48,20.0,38.9,27.9,35.0,0.069,False,-0.104,,Mid-Cap Balanced #6,1.49,4.62
 2026-12-21,ACLBSL,Microfinance,705.0,178,0.12,32.6,34.5,35.4,34.8,0.365,False,-0.153,,Low-Liquidity / Thinly Traded,-0.7,-3.24
 2026-12-21,GMFIL,Finance,369.1,9344,1.29,33.7,36.3,32.1,34.8,-0.301,False,-0.138,,Mid-Cap Balanced #6,-1.73,-3.88
-2026-12-21,GIBF1,Mutual Fund,10.04,3200,2.93,26.2,36.7,30.9,34.7,0.156,False,-0.088,,Low-Liquidity / Thinly Traded,-1.57,-3.28
 2026-12-21,SMB,Microfinance,1700.0,6031,8.49,23.4,37.7,29.0,34.7,-0.246,True,0.048,Volume 8.5x avg,Low-Liquidity / Thinly Traded,-2.41,-1.73
+2026-12-21,GIBF1,Mutual Fund,10.04,3200,2.93,26.2,36.7,30.9,34.7,0.156,False,-0.088,,Low-Liquidity / Thinly Traded,-1.57,-3.28
 2026-12-21,CKHL,Hydro Power,461.0,41948,1.09,27.3,35.4,32.5,34.4,0.081,False,-0.173,,High-Volatility Movers,-0.22,7.53
 2026-12-21,SAHAS,Hydro Power,771.4,138399,1.68,24.0,37.3,28.6,34.3,0.167,False,-0.189,,Steady / Defensive,0.94,3.68
 2026-12-21,NADEP,Microfinance,580.0,1010,0.87,31.5,34.2,34.6,34.3,-0.045,False,-0.122,,Low-Liquidity / Thinly Traded,-1.86,-2.83
@@ -35,41 +35,41 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,NFS,Finance,471.0,7604,0.47,30.0,37.5,27.6,34.0,0.082,False,-0.171,,Mid-Cap Balanced #6,-1.63,-3.88
 2026-12-21,SIFC,Finance,434.0,3069,0.46,27.7,38.3,25.7,33.9,-0.17,False,-0.203,,Mid-Cap Balanced #6,-1.36,-5.01
 2026-12-21,SGHL,Hydro Power,458.0,60966,2.15,22.1,34.6,32.2,33.8,0.06,False,-0.145,,Mid-Cap Balanced #6,-1.51,1.33
-2026-12-21,TSHL,Hydro Power,313.3,2447,0.86,28.1,32.1,36.8,33.7,-0.176,False,-0.187,,Mid-Cap Balanced #6,-0.92,-2.4
 2026-12-21,NMLBBL,Microfinance,439.0,3964,0.71,27.8,34.2,32.7,33.7,-0.049,False,-0.196,,Steady / Defensive,-1.06,-4.09
-2026-12-21,GILB,Microfinance,973.1,102,0.09,36.2,32.7,35.3,33.6,-0.216,False,-0.119,,Low-Liquidity / Thinly Traded,-2.58,-2.45
+2026-12-21,TSHL,Hydro Power,313.3,2447,0.86,28.1,32.1,36.8,33.7,-0.176,False,-0.187,,Mid-Cap Balanced #6,-0.92,-2.4
 2026-12-21,GLBSL,Microfinance,1290.0,192,0.36,32.7,31.2,38.0,33.6,0.167,False,-0.181,,Low-Liquidity / Thinly Traded,-0.85,-2.57
+2026-12-21,GILB,Microfinance,973.1,102,0.09,36.2,32.7,35.3,33.6,-0.216,False,-0.119,,Low-Liquidity / Thinly Traded,-2.58,-2.45
 2026-12-21,USLB,Microfinance,800.0,2399,1.12,35.8,33.1,33.9,33.4,-0.558,False,-0.158,,Mid-Cap Balanced #6,-2.44,-3.38
 2026-12-21,KBSH,Hydro Power,740.0,2807,0.37,31.6,32.7,33.7,33.1,-0.041,False,-0.178,,Mid-Cap Balanced #6,-0.67,-2.63
 2026-12-21,CBLD88,Commercial Banks,1230.0,100,9.05,21.5,39.6,20.8,33.0,0.0,True,0.063,Volume 9.0x avg,Mid-Cap Balanced #5,-1.76,0.24
 2026-12-21,MATRI,Microfinance,617.0,1547,2.57,32.2,31.8,35.0,32.9,-0.136,False,-0.085,,Low-Liquidity / Thinly Traded,0.31,-2.27
 2026-12-21,SANVI,Hydro Power,491.0,5861,1.01,14.9,36.3,26.5,32.9,0.015,False,-0.148,,High-Volatility Movers,1.47,2.29
-2026-12-21,FOWAD,Microfinance,738.0,2868,0.55,31.7,33.4,32.0,32.9,-0.169,False,-0.188,,Mid-Cap Balanced #6,-1.34,-3.72
 2026-12-21,SLBBL,Microfinance,828.1,8513,2.13,21.9,36.0,27.1,32.9,0.368,False,-0.148,,Steady / Defensive,0.25,2.61
+2026-12-21,FOWAD,Microfinance,738.0,2868,0.55,31.7,33.4,32.0,32.9,-0.169,False,-0.188,,Mid-Cap Balanced #6,-1.34,-3.72
 2026-12-21,MEPDL,Hydro Power,575.0,10732,1.12,19.8,35.9,27.1,32.8,0.131,False,-0.204,,Mid-Cap Balanced #6,0.17,1.95
-2026-12-21,SIKLES,Hydro Power,506.0,6060,0.74,29.5,31.4,35.0,32.7,0.36,False,-0.196,,Steady / Defensive,-0.2,0.16
 2026-12-21,MFIL,Finance,686.1,17365,1.24,17.4,31.9,34.3,32.7,0.464,False,-0.148,,Mid-Cap Balanced #6,2.4,1.49
+2026-12-21,SIKLES,Hydro Power,506.0,6060,0.74,29.5,31.4,35.0,32.7,0.36,False,-0.196,,Steady / Defensive,-0.2,0.16
 2026-12-21,TPKHL,Hydro Power,428.1,29519,1.66,20.5,36.8,25.0,32.7,-0.163,False,-0.169,,Mid-Cap Balanced #6,1.21,5.97
 2026-12-21,SLBSL,Microfinance,712.0,824,0.7,31.6,31.7,34.0,32.5,-0.178,False,-0.134,,Mid-Cap Balanced #6,-0.28,-2.33
-2026-12-21,SMPDA,Microfinance,668.1,4525,3.53,28.3,33.5,30.5,32.4,-0.282,False,-0.002,,Steady / Defensive,-2.61,-2.47
 2026-12-21,SKHL,Hydro Power,600.0,5103,0.98,24.6,33.1,31.0,32.4,0.228,False,-0.164,,High-Volatility Movers,2.21,1.69
-2026-12-21,ANLB,Microfinance,4850.1,980,1.89,28.5,34.6,28.2,32.4,-0.023,False,-0.124,,Mid-Cap Balanced #6,0.69,10.23
-2026-12-21,SYPNL,Manufacturing And Processing,1104.0,26166,0.92,30.4,34.3,28.8,32.4,0.068,False,-0.204,,High-Volatility Movers,-0.45,6.98
-2026-12-21,BGWT,Hydro Power,443.0,6057,0.48,29.9,32.1,32.9,32.4,-0.29,False,-0.187,,Mid-Cap Balanced #6,-1.84,-2.85
-2026-12-21,JHAPA,Others,783.0,2174,1.08,33.0,33.6,30.2,32.4,-0.007,False,-0.204,,High-Volatility Movers,1.03,1.69
 2026-12-21,RSDC,Microfinance,555.5,853,0.19,27.5,34.1,29.3,32.4,-0.414,False,-0.171,,Steady / Defensive,-2.2,-3.37
+2026-12-21,BGWT,Hydro Power,443.0,6057,0.48,29.9,32.1,32.9,32.4,-0.29,False,-0.187,,Mid-Cap Balanced #6,-1.84,-2.85
+2026-12-21,ANLB,Microfinance,4850.1,980,1.89,28.5,34.6,28.2,32.4,-0.023,False,-0.124,,Mid-Cap Balanced #6,0.69,10.23
+2026-12-21,SMPDA,Microfinance,668.1,4525,3.53,28.3,33.5,30.5,32.4,-0.282,False,-0.002,,Steady / Defensive,-2.61,-2.47
+2026-12-21,SYPNL,Manufacturing And Processing,1104.0,26166,0.92,30.4,34.3,28.8,32.4,0.068,False,-0.204,,High-Volatility Movers,-0.45,6.98
+2026-12-21,JHAPA,Others,783.0,2174,1.08,33.0,33.6,30.2,32.4,-0.007,False,-0.204,,High-Volatility Movers,1.03,1.69
 2026-12-21,NABBC,Development Banks,545.0,2322,0.14,31.5,27.2,41.2,32.1,-0.133,False,-0.057,,High-Volatility Movers,-0.55,-0.91
-2026-12-21,SPHL,Hydro Power,414.7,3280,1.05,30.4,30.3,34.8,31.9,-0.224,False,-0.154,,Mid-Cap Balanced #6,-0.02,-0.07
-2026-12-21,UMRH,Hydro Power,459.0,6036,1.67,27.0,32.3,31.1,31.9,-0.141,False,-0.161,,Steady / Defensive,-0.82,-1.96
 2026-12-21,SKHEL,Hydro Power,675.1,1938,1.32,28.7,32.5,30.9,31.9,0.175,False,-0.173,,High-Volatility Movers,-0.75,-2.02
+2026-12-21,UMRH,Hydro Power,459.0,6036,1.67,27.0,32.3,31.1,31.9,-0.141,False,-0.161,,Steady / Defensive,-0.82,-1.96
+2026-12-21,SPHL,Hydro Power,414.7,3280,1.05,30.4,30.3,34.8,31.9,-0.224,False,-0.154,,Mid-Cap Balanced #6,-0.02,-0.07
 2026-12-21,JBLB,Microfinance,1117.0,9931,1.94,34.2,30.9,33.8,31.9,-0.006,False,-0.134,,Steady / Defensive,-2.36,-7.16
 2026-12-21,GMLI,Life Insurance,762.9,372,0.37,31.8,31.8,32.0,31.9,-0.108,False,-0.16,,Mid-Cap Balanced #6,-1.13,-2.82
 2026-12-21,CYCL,Microfinance,1002.5,1169,0.42,35.1,31.0,33.2,31.8,-0.216,False,-0.213,,Mid-Cap Balanced #6,-1.52,-3.09
 2026-12-21,SABBL,Development Banks,720.0,1480,0.26,30.2,33.6,28.6,31.8,0.174,False,-0.21,,High-Volatility Movers,-1.1,-3.2
-2026-12-21,LVF2,Commercial Banks,9.05,500,2.06,20.2,34.5,26.6,31.7,0.2,False,-0.175,,Low-Liquidity / Thinly Traded,-1.52,-1.63
 2026-12-21,NMIC,Non Life Insurance,664.8,2505,1.28,30.5,33.1,29.0,31.7,-0.329,False,-0.191,,Mid-Cap Balanced #6,0.73,1.93
-2026-12-21,SPC,Hydro Power,425.4,10621,0.91,23.3,33.7,27.8,31.6,-0.266,False,-0.199,,Mid-Cap Balanced #6,-1.62,-3.1
+2026-12-21,LVF2,Commercial Banks,9.05,500,2.06,20.2,34.5,26.6,31.7,0.2,False,-0.175,,Low-Liquidity / Thinly Traded,-1.52,-1.63
 2026-12-21,YMHL,Hydro Power,440.0,31767,2.4,18.9,35.4,24.4,31.6,-0.018,False,-0.106,,Mid-Cap Balanced #6,2.8,7.87
+2026-12-21,SPC,Hydro Power,425.4,10621,0.91,23.3,33.7,27.8,31.6,-0.266,False,-0.199,,Mid-Cap Balanced #6,-1.62,-3.1
 2026-12-21,SMH,Hydro Power,586.0,22050,0.97,19.7,32.0,30.8,31.6,0.183,False,-0.174,,Mid-Cap Balanced #6,0.17,2.81
 2026-12-21,BBC,Tradings,3571.0,327,1.21,29.8,31.7,31.1,31.5,-0.162,False,-0.192,,Low-Liquidity / Thinly Traded,-0.94,-2.16
 2026-12-21,CGH,Hotels And Tourism,677.0,32320,2.09,19.8,33.3,28.0,31.4,-0.049,False,-0.101,,Steady / Defensive,-0.43,-2.31
@@ -79,80 +79,80 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,BNHC,Hydro Power,253.9,9368,0.68,24.6,33.8,26.4,31.2,-0.01,False,-0.179,,Mid-Cap Balanced #6,-1.82,-0.43
 2026-12-21,MLBBL,Microfinance,903.0,2672,2.01,21.2,31.9,29.9,31.2,-0.126,False,-0.175,,Mid-Cap Balanced #6,-0.68,-0.66
 2026-12-21,MNBBL,Development Banks,330.0,47931,1.64,20.5,34.4,25.0,31.1,0.506,False,-0.147,,Steady / Defensive,1.48,1.23
-2026-12-21,SONA,Manufacturing And Processing,409.9,18214,0.37,22.4,32.5,28.3,31.0,-0.002,False,-0.142,,Steady / Defensive,-0.02,-3.1
-2026-12-21,GBLBS,Microfinance,599.0,3825,1.88,21.8,32.2,28.7,31.0,0.084,False,-0.064,,Steady / Defensive,-0.37,-2.43
 2026-12-21,NICFC,Commercial Banks,8.98,3800,8.13,21.6,34.4,24.7,31.0,0.132,True,0.041,Volume 8.1x avg,Low-Liquidity / Thinly Traded,-2.39,-0.11
-2026-12-21,SWBBL,Microfinance,669.0,2044,0.39,18.8,33.0,27.2,31.0,0.083,False,-0.2,,Steady / Defensive,-1.91,-2.48
 2026-12-21,DLBS,Microfinance,930.0,757,1.79,32.1,28.0,36.7,31.0,0.185,False,-0.16,,High-Volatility Movers,0.0,-3.12
+2026-12-21,SWBBL,Microfinance,669.0,2044,0.39,18.8,33.0,27.2,31.0,0.083,False,-0.2,,Steady / Defensive,-1.91,-2.48
+2026-12-21,GBLBS,Microfinance,599.0,3825,1.88,21.8,32.2,28.7,31.0,0.084,False,-0.064,,Steady / Defensive,-0.37,-2.43
+2026-12-21,SONA,Manufacturing And Processing,409.9,18214,0.37,22.4,32.5,28.3,31.0,-0.002,False,-0.142,,Steady / Defensive,-0.02,-3.1
 2026-12-21,SNORL,Hydro Power,723.0,5247,0.34,26.7,34.1,25.1,31.0,0.249,False,-0.165,,High-Volatility Movers,-1.63,0.96
-2026-12-21,OMPL,Manufacturing And Processing,595.0,1277,0.33,32.6,31.6,29.5,30.9,0.023,False,-0.202,,Mid-Cap Balanced #6,-0.83,-2.3
 2026-12-21,ALBSL,Microfinance,1015.9,3219,0.33,28.5,34.0,25.2,30.9,-0.051,True,0.058,"Price drop -5.9%, Wide swing 12.8%",Mid-Cap Balanced #6,-5.94,-1.27
+2026-12-21,OMPL,Manufacturing And Processing,595.0,1277,0.33,32.6,31.6,29.5,30.9,0.023,False,-0.202,,Mid-Cap Balanced #6,-0.83,-2.3
 2026-12-21,TTL,Others,494.9,3581,0.44,31.0,31.1,30.2,30.8,0.027,False,-0.195,,Mid-Cap Balanced #6,0.79,-2.17
-2026-12-21,MKJC,Hydro Power,280.0,4910,0.75,23.8,32.0,28.2,30.7,0.016,False,-0.193,,Mid-Cap Balanced #6,0.36,0.86
-2026-12-21,IHL,Hydro Power,288.0,5267,0.61,28.1,31.0,30.2,30.7,-0.093,False,-0.123,,Mid-Cap Balanced #6,0.0,-3.06
 2026-12-21,KHPL,Hydro Power,545.0,4742,1.33,31.3,32.9,26.7,30.7,-0.225,False,-0.141,,High-Volatility Movers,0.37,1.85
-2026-12-21,MERO,Microfinance,545.0,1873,0.41,26.3,31.6,28.8,30.6,0.19,False,-0.185,,Mid-Cap Balanced #6,-1.29,-2.0
+2026-12-21,IHL,Hydro Power,288.0,5267,0.61,28.1,31.0,30.2,30.7,-0.093,False,-0.123,,Mid-Cap Balanced #6,0.0,-3.06
+2026-12-21,MKJC,Hydro Power,280.0,4910,0.75,23.8,32.0,28.2,30.7,0.016,False,-0.193,,Mid-Cap Balanced #6,0.36,0.86
 2026-12-21,EHPL,Hydro Power,304.5,8776,1.67,21.0,32.1,27.9,30.6,-0.273,False,-0.052,,Mid-Cap Balanced #6,-1.07,-2.4
+2026-12-21,MERO,Microfinance,545.0,1873,0.41,26.3,31.6,28.8,30.6,0.19,False,-0.185,,Mid-Cap Balanced #6,-1.29,-2.0
 2026-12-21,HLICF,Life Insurance,8.2,700,0.08,17.8,33.6,24.7,30.5,0.286,False,-0.109,,Low-Liquidity / Thinly Traded,-0.73,-3.53
 2026-12-21,MLBSL,Microfinance,999.0,828,0.85,22.0,32.3,26.8,30.4,-0.332,False,-0.173,,Low-Liquidity / Thinly Traded,-1.48,-1.85
 2026-12-21,SWMF,Microfinance,583.6,1501,0.54,20.0,33.9,23.9,30.4,0.286,False,-0.154,,Steady / Defensive,-1.49,-1.92
 2026-12-21,NICLBSL,Microfinance,474.0,6569,1.73,19.6,31.5,28.2,30.3,-0.373,False,-0.184,,Steady / Defensive,-1.25,-2.27
 2026-12-21,PPCL,Hydro Power,350.7,21590,1.32,20.1,32.1,26.8,30.2,-0.445,False,-0.17,,Mid-Cap Balanced #6,-1.16,2.84
 2026-12-21,BJHL,Hydro Power,494.7,4764,1.37,24.5,32.0,26.8,30.2,0.002,False,-0.071,,High-Volatility Movers,2.42,3.71
-2026-12-21,SJCL,Hydro Power,233.0,9338,0.93,21.7,31.6,27.3,30.1,-0.321,False,-0.21,,Mid-Cap Balanced #6,-0.55,-2.1
 2026-12-21,ULHC,Hydro Power,315.8,5170,0.65,22.4,32.3,25.9,30.1,-0.394,False,-0.161,,High-Volatility Movers,-0.38,2.27
-2026-12-21,PCIL,Manufacturing And Processing,500.0,19162,0.89,31.6,30.0,30.0,30.0,-0.208,False,-0.183,,Mid-Cap Balanced #6,-1.48,-3.38
+2026-12-21,SJCL,Hydro Power,233.0,9338,0.93,21.7,31.6,27.3,30.1,-0.321,False,-0.21,,Mid-Cap Balanced #6,-0.55,-2.1
 2026-12-21,PMHPL,Hydro Power,303.0,14855,1.52,21.4,30.3,29.4,30.0,0.015,False,-0.154,,Mid-Cap Balanced #6,-1.3,-1.91
+2026-12-21,PCIL,Manufacturing And Processing,500.0,19162,0.89,31.6,30.0,30.0,30.0,-0.208,False,-0.183,,Mid-Cap Balanced #6,-1.48,-3.38
 2026-12-21,VLBS,Microfinance,571.1,1915,0.91,24.9,29.7,30.5,30.0,-0.213,False,-0.188,,Low-Liquidity / Thinly Traded,-0.85,-1.87
-2026-12-21,EDBL,Development Banks,538.8,4269,0.98,19.7,31.1,28.0,30.0,-0.121,False,-0.178,,Steady / Defensive,0.17,-1.7
 2026-12-21,CSY,Commercial Banks,8.6,29700,12.95,21.2,33.6,23.2,30.0,-0.232,True,0.073,Volume 12.9x avg,Low-Liquidity / Thinly Traded,0.58,-0.92
+2026-12-21,EDBL,Development Banks,538.8,4269,0.98,19.7,31.1,28.0,30.0,-0.121,False,-0.178,,Steady / Defensive,0.17,-1.7
 2026-12-21,HHL,Hydro Power,329.0,10001,0.78,20.1,32.1,25.8,29.9,-0.065,False,-0.208,,Mid-Cap Balanced #6,-0.78,-2.08
 2026-12-21,MMKJL,Hydro Power,399.9,8236,0.85,23.7,29.6,30.4,29.9,0.085,False,-0.116,,Mid-Cap Balanced #6,0.05,1.76
+2026-12-21,JOSHI,Hydro Power,246.9,9340,1.25,17.5,31.1,27.3,29.8,-0.086,False,-0.185,,Mid-Cap Balanced #6,0.04,-0.4
 2026-12-21,NHDL,Hydro Power,647.0,3947,1.31,10.7,32.7,24.5,29.8,0.092,False,-0.189,,Steady / Defensive,0.17,0.15
 2026-12-21,NLICL,Life Insurance,549.0,17313,1.85,15.8,32.5,24.9,29.8,-0.422,False,-0.159,,Steady / Defensive,-1.61,-1.96
 2026-12-21,NLG,Non Life Insurance,471.0,3473,0.64,18.5,31.0,27.5,29.8,-0.093,False,-0.138,,Mid-Cap Balanced #6,0.0,-1.77
-2026-12-21,JOSHI,Hydro Power,246.9,9340,1.25,17.5,31.1,27.3,29.8,-0.086,False,-0.185,,Mid-Cap Balanced #6,0.04,-0.4
 2026-12-21,CORBL,Development Banks,624.8,23597,1.28,33.7,29.8,29.8,29.8,-0.097,False,-0.025,,High-Volatility Movers,-3.92,1.94
-2026-12-21,VLUCL,Hydro Power,300.0,43408,0.79,30.0,29.7,29.8,29.7,-0.377,False,-0.18,,Mid-Cap Balanced #6,-0.07,0.91
 2026-12-21,NYADI,Hydro Power,315.8,1815,0.48,22.8,31.7,26.0,29.7,0.005,False,-0.206,,Mid-Cap Balanced #6,1.22,1.19
+2026-12-21,VLUCL,Hydro Power,300.0,43408,0.79,30.0,29.7,29.8,29.7,-0.377,False,-0.18,,Mid-Cap Balanced #6,-0.07,0.91
 2026-12-21,AHL,Hydro Power,392.0,1939,0.77,14.4,31.5,26.2,29.6,0.003,False,-0.207,,Mid-Cap Balanced #6,-0.96,-0.78
-2026-12-21,UHEWA,Hydro Power,587.0,7767,0.88,11.7,31.4,26.1,29.5,-0.014,False,-0.196,,Mid-Cap Balanced #6,-0.81,-0.84
-2026-12-21,NICL,Non Life Insurance,404.0,4668,0.78,20.2,30.9,27.0,29.5,-0.133,False,-0.196,,Steady / Defensive,-0.98,-1.46
-2026-12-21,SARBTM,Manufacturing And Processing,665.0,6481,0.4,28.6,30.0,28.5,29.5,-0.196,False,-0.183,,Steady / Defensive,-0.46,0.45
-2026-12-21,CLI,Life Insurance,420.0,7580,1.0,11.8,32.3,24.2,29.5,0.012,False,-0.177,,Steady / Defensive,0.36,-0.05
 2026-12-21,DHPL,Hydro Power,262.0,5070,1.71,19.6,31.6,25.7,29.5,-0.372,False,-0.173,,Mid-Cap Balanced #6,-1.13,-1.13
-2026-12-21,ECL,Manufacturing And Processing,910.0,7366,0.86,35.3,28.6,31.3,29.5,-0.363,False,-0.211,,High-Volatility Movers,-0.82,-1.83
+2026-12-21,NICL,Non Life Insurance,404.0,4668,0.78,20.2,30.9,27.0,29.5,-0.133,False,-0.196,,Steady / Defensive,-0.98,-1.46
+2026-12-21,UHEWA,Hydro Power,587.0,7767,0.88,11.7,31.4,26.1,29.5,-0.014,False,-0.196,,Mid-Cap Balanced #6,-0.81,-0.84
+2026-12-21,SARBTM,Manufacturing And Processing,665.0,6481,0.4,28.6,30.0,28.5,29.5,-0.196,False,-0.183,,Steady / Defensive,-0.46,0.45
 2026-12-21,GRDBL,Development Banks,813.9,2858,0.46,27.5,30.7,27.4,29.5,0.108,False,-0.2,,Mid-Cap Balanced #6,-1.23,-3.11
-2026-12-21,MHNL,Hydro Power,267.0,20009,0.72,20.4,30.8,26.9,29.4,-0.281,False,-0.184,,Mid-Cap Balanced #6,-2.2,-2.2
-2026-12-21,SINDU,Development Banks,382.0,3575,0.22,25.7,29.1,29.9,29.4,-0.099,False,-0.175,,High-Volatility Movers,-0.78,-1.55
-2026-12-21,DOLTI,Hydro Power,325.0,14680,0.6,18.4,31.1,26.1,29.4,-0.155,False,-0.193,,Mid-Cap Balanced #6,-0.73,-0.31
+2026-12-21,CLI,Life Insurance,420.0,7580,1.0,11.8,32.3,24.2,29.5,0.012,False,-0.177,,Steady / Defensive,0.36,-0.05
+2026-12-21,ECL,Manufacturing And Processing,910.0,7366,0.86,35.3,28.6,31.3,29.5,-0.363,False,-0.211,,High-Volatility Movers,-0.82,-1.83
 2026-12-21,FMDBL,Microfinance,620.9,4535,0.45,30.4,30.0,28.3,29.4,-0.146,False,-0.185,,Mid-Cap Balanced #6,-1.76,-2.37
+2026-12-21,SINDU,Development Banks,382.0,3575,0.22,25.7,29.1,29.9,29.4,-0.099,False,-0.175,,High-Volatility Movers,-0.78,-1.55
 2026-12-21,ULBSL,Microfinance,2640.0,1322,1.97,25.0,31.5,25.4,29.4,0.238,True,0.021,"Price surge +5.6%, Wide swing 12.0%",High-Volatility Movers,5.6,-3.12
-2026-12-21,MAKAR,Hydro Power,387.9,23019,0.59,31.7,31.1,25.9,29.3,-0.109,False,-0.199,,Mid-Cap Balanced #6,-1.05,-15.31
+2026-12-21,MHNL,Hydro Power,267.0,20009,0.72,20.4,30.8,26.9,29.4,-0.281,False,-0.184,,Mid-Cap Balanced #6,-2.2,-2.2
+2026-12-21,DOLTI,Hydro Power,325.0,14680,0.6,18.4,31.1,26.1,29.4,-0.155,False,-0.193,,Mid-Cap Balanced #6,-0.73,-0.31
 2026-12-21,SMFBS,Microfinance,1300.0,241,0.73,26.0,25.9,35.7,29.3,-0.207,False,-0.057,,Mid-Cap Balanced #6,-0.38,0.1
-2026-12-21,SOPL,Manufacturing And Processing,511.0,25561,1.32,33.3,29.2,29.1,29.2,-0.01,False,-0.168,,Mid-Cap Balanced #6,1.79,1.39
-2026-12-21,ICFC,Finance,600.0,8706,0.99,11.9,31.8,24.3,29.2,0.149,False,-0.188,,Steady / Defensive,-0.35,-1.96
-2026-12-21,UNHPL,Hydro Power,386.0,28538,0.52,26.1,27.2,32.9,29.2,-0.167,False,-0.194,,Mid-Cap Balanced #6,-1.53,-0.77
+2026-12-21,MAKAR,Hydro Power,387.9,23019,0.59,31.7,31.1,25.9,29.3,-0.109,False,-0.199,,Mid-Cap Balanced #6,-1.05,-15.31
 2026-12-21,RHGCL,Hydro Power,241.8,14923,0.91,23.5,29.6,28.6,29.2,-0.246,False,-0.181,,Mid-Cap Balanced #6,-0.58,-1.31
+2026-12-21,SOPL,Manufacturing And Processing,511.0,25561,1.32,33.3,29.2,29.1,29.2,-0.01,False,-0.168,,Mid-Cap Balanced #6,1.79,1.39
+2026-12-21,UNHPL,Hydro Power,386.0,28538,0.52,26.1,27.2,32.9,29.2,-0.167,False,-0.194,,Mid-Cap Balanced #6,-1.53,-0.77
+2026-12-21,ICFC,Finance,600.0,8706,0.99,11.9,31.8,24.3,29.2,0.149,False,-0.188,,Steady / Defensive,-0.35,-1.96
 2026-12-21,EBLD91,Commercial Banks,1181.0,25,0.77,29.2,,,29.2,0.0,False,-0.086,,Mid-Cap Balanced #5,-2.64,-5.52
 2026-12-21,SSHL,Hydro Power,192.1,52509,0.85,18.4,26.8,33.5,29.1,-0.094,False,-0.076,,Mid-Cap Balanced #6,-0.52,-1.59
-2026-12-21,MDB,Development Banks,516.9,3868,0.52,21.9,30.1,27.3,29.1,-0.082,False,-0.176,,Steady / Defensive,0.17,-0.4
-2026-12-21,HIDCL,Investment,241.9,73878,1.67,16.3,31.9,23.9,29.1,0.25,False,-0.055,,Steady / Defensive,0.0,1.21
 2026-12-21,MKHC,Hydro Power,264.0,7533,0.81,14.6,32.5,22.8,29.1,-0.088,False,-0.175,,Mid-Cap Balanced #6,0.76,1.93
 2026-12-21,KDL,Hotels And Tourism,437.0,7653,0.61,24.1,29.8,27.9,29.1,-0.267,False,-0.214,,Mid-Cap Balanced #6,-0.43,-2.19
-2026-12-21,MEHL,Hydro Power,237.1,29509,1.04,23.7,29.2,28.3,28.9,-0.077,False,-0.189,,Mid-Cap Balanced #6,-1.17,-1.62
+2026-12-21,HIDCL,Investment,241.9,73878,1.67,16.3,31.9,23.9,29.1,0.25,False,-0.055,,Steady / Defensive,0.0,1.21
+2026-12-21,MDB,Development Banks,516.9,3868,0.52,21.9,30.1,27.3,29.1,-0.082,False,-0.176,,Steady / Defensive,0.17,-0.4
 2026-12-21,SKBBL,Microfinance,707.0,11278,0.95,22.9,28.9,28.9,28.9,-0.401,False,-0.113,,Steady / Defensive,-1.26,-2.88
 2026-12-21,PMLI,Life Insurance,362.0,14459,0.49,28.4,28.3,30.1,28.9,0.25,False,-0.178,,Steady / Defensive,-0.03,-0.3
-2026-12-21,SPL,Hydro Power,523.9,1430,0.5,22.9,29.7,27.2,28.8,-0.388,False,-0.179,,Mid-Cap Balanced #6,-0.51,0.0
-2026-12-21,SGHC,Hydro Power,360.0,80199,0.67,21.1,30.9,24.9,28.8,0.205,False,-0.202,,High-Volatility Movers,0.06,2.65
-2026-12-21,RLFL,Finance,371.8,7360,0.6,28.2,29.9,26.8,28.8,-0.358,False,-0.213,,Mid-Cap Balanced #6,-0.83,-3.43
-2026-12-21,SHL,Hotels And Tourism,461.9,40886,0.38,29.5,29.4,27.8,28.8,0.097,False,-0.211,,Steady / Defensive,-0.56,-17.22
+2026-12-21,MEHL,Hydro Power,237.1,29509,1.04,23.7,29.2,28.3,28.9,-0.077,False,-0.189,,Mid-Cap Balanced #6,-1.17,-1.62
 2026-12-21,IGI,Non Life Insurance,366.0,4295,0.5,21.6,32.4,22.2,28.8,-0.197,False,-0.174,,Steady / Defensive,-1.61,-0.81
-2026-12-21,NBF2,Commercial Banks,9.01,60050,7.68,15.9,33.2,20.7,28.8,-0.042,True,0.058,Volume 7.7x avg,Low-Liquidity / Thinly Traded,-0.99,0.11
-2026-12-21,NMFBS,Microfinance,1080.0,20022,2.94,35.6,23.3,39.1,28.8,-0.315,False,-0.104,,Steady / Defensive,-0.55,-4.02
 2026-12-21,SAPDBL,Development Banks,549.0,10007,0.76,19.3,29.7,27.2,28.8,0.018,False,-0.205,,High-Volatility Movers,-0.9,0.73
-2026-12-21,KKHC,Hydro Power,244.0,31740,0.81,23.8,29.1,28.3,28.8,0.039,False,-0.154,,High-Volatility Movers,0.0,-0.85
+2026-12-21,SGHC,Hydro Power,360.0,80199,0.67,21.1,30.9,24.9,28.8,0.205,False,-0.202,,High-Volatility Movers,0.06,2.65
+2026-12-21,SHL,Hotels And Tourism,461.9,40886,0.38,29.5,29.4,27.8,28.8,0.097,False,-0.211,,Steady / Defensive,-0.56,-17.22
+2026-12-21,RLFL,Finance,371.8,7360,0.6,28.2,29.9,26.8,28.8,-0.358,False,-0.213,,Mid-Cap Balanced #6,-0.83,-3.43
 2026-12-21,UPCL,Hydro Power,325.0,49963,1.05,15.6,30.1,26.5,28.8,0.356,False,-0.179,,Mid-Cap Balanced #6,0.93,-0.12
+2026-12-21,NBF2,Commercial Banks,9.01,60050,7.68,15.9,33.2,20.7,28.8,-0.042,True,0.058,Volume 7.7x avg,Low-Liquidity / Thinly Traded,-0.99,0.11
+2026-12-21,KKHC,Hydro Power,244.0,31740,0.81,23.8,29.1,28.3,28.8,0.039,False,-0.154,,High-Volatility Movers,0.0,-0.85
+2026-12-21,NMFBS,Microfinance,1080.0,20022,2.94,35.6,23.3,39.1,28.8,-0.315,False,-0.104,,Steady / Defensive,-0.55,-4.02
+2026-12-21,SPL,Hydro Power,523.9,1430,0.5,22.9,29.7,27.2,28.8,-0.388,False,-0.179,,Mid-Cap Balanced #6,-0.51,0.0
 2026-12-21,GFCL,Finance,539.0,6636,1.15,19.5,31.3,23.9,28.7,0.149,False,-0.174,,Steady / Defensive,-0.19,-0.19
 2026-12-21,SAIL,Manufacturing And Processing,810.0,27538,2.46,28.9,28.0,30.0,28.7,0.003,False,-0.131,,High-Volatility Movers,3.17,1.5
 2026-12-21,AKPL,Hydro Power,243.3,32115,0.56,12.8,31.7,23.2,28.7,0.175,False,-0.179,,Steady / Defensive,0.16,0.41
@@ -163,24 +163,24 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,DHEL,Hydro Power,458.8,6411,0.75,22.0,29.9,26.3,28.6,-0.096,False,-0.182,,High-Volatility Movers,0.11,-0.04
 2026-12-21,PPL,Hydro Power,308.0,8275,0.41,20.8,31.5,22.9,28.5,-0.115,False,-0.097,,Mid-Cap Balanced #6,-1.88,-1.28
 2026-12-21,RLEL,Hydro Power,579.1,3225,0.63,25.5,29.4,26.9,28.5,0.146,False,-0.193,,High-Volatility Movers,-0.16,0.19
-2026-12-21,TPC,Hydro Power,377.4,16283,0.51,14.6,32.3,21.2,28.4,-0.013,False,-0.194,,Steady / Defensive,-1.05,1.21
 2026-12-21,GUFL,Finance,486.1,4577,0.57,20.0,30.8,23.8,28.4,0.067,False,-0.191,,Mid-Cap Balanced #6,-0.76,-2.0
 2026-12-21,SRLI,Life Insurance,365.0,7956,0.63,12.8,31.5,22.5,28.4,-0.026,False,-0.18,,Steady / Defensive,-0.08,-0.82
+2026-12-21,TPC,Hydro Power,377.4,16283,0.51,14.6,32.3,21.2,28.4,-0.013,False,-0.194,,Steady / Defensive,-1.05,1.21
 2026-12-21,MABEL,Hydro Power,471.0,12054,2.45,24.9,28.4,28.1,28.3,-0.267,False,-0.074,,High-Volatility Movers,2.61,1.07
 2026-12-21,GBIMESY2,Commercial Banks,9.1,908,2.5,23.1,28.4,28.2,28.3,0.22,False,-0.053,,Low-Liquidity / Thinly Traded,-0.33,-2.26
-2026-12-21,PROFL,Finance,342.9,3520,0.77,21.9,28.4,27.7,28.2,-0.108,False,-0.137,,Mid-Cap Balanced #6,-0.61,-0.61
 2026-12-21,PFL,Finance,291.0,3498,0.39,25.5,30.1,24.8,28.2,0.102,False,-0.189,,Mid-Cap Balanced #6,0.0,-1.02
-2026-12-21,BARUN,Hydro Power,311.5,8974,0.54,12.7,30.2,24.1,28.1,0.1,False,-0.199,,Steady / Defensive,-0.48,-0.16
-2026-12-21,SHINE,Development Banks,406.9,26420,1.75,13.6,30.2,24.1,28.1,0.092,False,-0.093,,Steady / Defensive,-0.02,-0.12
-2026-12-21,BHPL,Hydro Power,413.0,4040,0.86,14.7,32.5,19.9,28.1,-0.343,False,-0.18,,Mid-Cap Balanced #6,1.7,-0.24
+2026-12-21,PROFL,Finance,342.9,3520,0.77,21.9,28.4,27.7,28.2,-0.108,False,-0.137,,Mid-Cap Balanced #6,-0.61,-0.61
 2026-12-21,MEL,Hydro Power,204.2,9773,1.09,16.2,29.8,25.0,28.1,-0.053,False,-0.2,,Mid-Cap Balanced #6,-0.87,-1.3
+2026-12-21,BHPL,Hydro Power,413.0,4040,0.86,14.7,32.5,19.9,28.1,-0.343,False,-0.18,,Mid-Cap Balanced #6,1.7,-0.24
 2026-12-21,DORDI,Hydro Power,262.3,17509,0.33,15.7,31.3,22.2,28.1,-0.258,False,-0.184,,Mid-Cap Balanced #6,-1.02,-1.94
+2026-12-21,SHINE,Development Banks,406.9,26420,1.75,13.6,30.2,24.1,28.1,0.092,False,-0.093,,Steady / Defensive,-0.02,-0.12
+2026-12-21,BARUN,Hydro Power,311.5,8974,0.54,12.7,30.2,24.1,28.1,0.1,False,-0.199,,Steady / Defensive,-0.48,-0.16
 2026-12-21,MLBL,Development Banks,342.0,6709,0.27,23.8,29.2,25.8,28.0,-0.248,False,-0.07,,Steady / Defensive,-1.13,-1.01
 2026-12-21,BENH,Hydro Power,710.9,28583,0.82,22.2,29.5,25.0,27.9,-0.02,False,-0.175,,New / Unclustered,0.27,0.57
 2026-12-21,NGPL,Hydro Power,391.0,75262,0.88,12.8,30.1,23.6,27.8,0.023,False,-0.19,,Steady / Defensive,0.26,0.28
-2026-12-21,NRM,Others,274.5,8722,1.88,24.5,30.1,23.3,27.7,0.035,False,-0.131,,Mid-Cap Balanced #6,-0.18,-2.66
-2026-12-21,RURU,Hydro Power,602.0,13775,1.32,17.8,31.4,20.7,27.7,0.181,False,-0.17,,Steady / Defensive,-0.45,1.18
 2026-12-21,BEDC,Hydro Power,289.9,3464,0.37,15.2,31.0,21.5,27.7,-0.078,False,-0.19,,Mid-Cap Balanced #6,0.66,1.01
+2026-12-21,RURU,Hydro Power,602.0,13775,1.32,17.8,31.4,20.7,27.7,0.181,False,-0.17,,Steady / Defensive,-0.45,1.18
+2026-12-21,NRM,Others,274.5,8722,1.88,24.5,30.1,23.3,27.7,0.035,False,-0.131,,Mid-Cap Balanced #6,-0.18,-2.66
 2026-12-21,BHDC,Hydro Power,417.0,3427,0.35,15.3,31.3,21.1,27.7,-0.227,False,-0.16,,Steady / Defensive,0.1,-1.88
 2026-12-21,SMJC,Hydro Power,415.6,10828,0.73,18.6,28.7,25.5,27.6,-0.257,False,-0.191,,Mid-Cap Balanced #6,-0.57,-0.57
 2026-12-21,CHL,Hydro Power,245.2,14037,0.54,21.0,28.1,26.7,27.6,0.111,False,-0.172,,Mid-Cap Balanced #6,0.41,-0.33
@@ -191,92 +191,92 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,GHL,Hydro Power,304.1,514371,1.94,24.1,28.4,25.3,27.3,0.015,False,-0.133,,High-Volatility Movers,-1.87,-0.91
 2026-12-21,RAWA,Hydro Power,414.8,5182,0.32,18.3,30.1,22.1,27.3,-0.056,False,-0.191,,Mid-Cap Balanced #6,-0.05,-0.05
 2026-12-21,BUNGAL,Hydro Power,462.0,4632,0.43,14.4,32.1,18.4,27.3,0.051,False,-0.184,,High-Volatility Movers,0.87,0.43
-2026-12-21,NESDO,Microfinance,1207.0,177,0.22,23.1,28.8,24.1,27.2,0.119,False,-0.126,,Low-Liquidity / Thinly Traded,-0.25,-0.89
 2026-12-21,UMHL,Hydro Power,519.4,9260,0.33,15.9,31.6,19.1,27.2,0.224,False,-0.151,,Steady / Defensive,-0.38,4.82
+2026-12-21,NESDO,Microfinance,1207.0,177,0.22,23.1,28.8,24.1,27.2,0.119,False,-0.126,,Low-Liquidity / Thinly Traded,-0.25,-0.89
 2026-12-21,SADBL,Development Banks,370.0,6037,0.33,20.6,29.8,22.4,27.2,-0.212,False,-0.191,,Steady / Defensive,-0.7,-0.35
-2026-12-21,MBJC,Hydro Power,327.8,34589,0.5,10.3,29.2,23.0,27.0,-0.08,False,-0.162,,Steady / Defensive,-0.67,-1.06
 2026-12-21,SPIL,Non Life Insurance,563.9,1776,0.31,20.3,28.6,24.1,27.0,-0.017,False,-0.163,,Steady / Defensive,1.6,-0.72
 2026-12-21,GLH,Hydro Power,251.4,9185,0.34,21.1,28.6,24.1,27.0,-0.144,False,-0.205,,Mid-Cap Balanced #6,-0.63,-0.63
 2026-12-21,AKJCL,Hydro Power,302.0,130761,1.07,28.4,25.5,29.9,27.0,0.021,False,-0.212,,High-Volatility Movers,-0.63,-1.95
+2026-12-21,MBJC,Hydro Power,327.8,34589,0.5,10.3,29.2,23.0,27.0,-0.08,False,-0.162,,Steady / Defensive,-0.67,-1.06
+2026-12-21,NIL,Non Life Insurance,516.0,2126,0.32,13.7,30.9,19.4,26.9,-0.252,False,-0.177,,Steady / Defensive,-0.77,-1.53
 2026-12-21,RSY,Life Insurance,9.58,300,0.31,27.4,28.3,24.2,26.9,0.0,False,-0.071,,Low-Liquidity / Thinly Traded,-2.94,-1.24
 2026-12-21,UAIL,Non Life Insurance,349.7,4182,0.53,16.0,30.2,20.8,26.9,-0.201,False,-0.213,,Mid-Cap Balanced #6,0.49,-1.21
-2026-12-21,NIL,Non Life Insurance,516.0,2126,0.32,13.7,30.9,19.4,26.9,-0.252,False,-0.177,,Steady / Defensive,-0.77,-1.53
-2026-12-21,SJLIC,Life Insurance,419.0,13108,0.68,7.8,29.3,22.2,26.8,0.453,False,-0.183,,Steady / Defensive,-0.26,-0.59
 2026-12-21,ALICL,Life Insurance,413.0,10852,0.71,14.7,29.8,21.3,26.8,-0.448,False,-0.169,,Steady / Defensive,-1.55,-0.89
+2026-12-21,SJLIC,Life Insurance,419.0,13108,0.68,7.8,29.3,22.2,26.8,0.453,False,-0.183,,Steady / Defensive,-0.26,-0.59
 2026-12-21,BFC,Finance,478.0,9267,0.15,18.9,29.4,21.9,26.8,0.017,False,-0.191,,Mid-Cap Balanced #6,-0.48,1.06
-2026-12-21,NHPC,Hydro Power,243.0,66514,0.9,22.0,26.5,27.0,26.7,-0.079,False,-0.188,,High-Volatility Movers,0.29,-1.18
 2026-12-21,MKCL,Others,512.0,23480,0.53,38.1,23.1,33.3,26.7,-0.213,False,-0.167,,Mid-Cap Balanced #6,-1.16,-0.58
 2026-12-21,CIT,Investment,1699.0,5706,1.41,10.3,28.2,23.9,26.7,0.113,False,-0.148,,Steady / Defensive,-0.29,0.0
-2026-12-21,MSHL,Hydro Power,551.0,7024,0.36,14.9,29.5,21.2,26.6,-0.117,False,-0.189,,Mid-Cap Balanced #6,-0.52,0.6
-2026-12-21,KSBBL,Development Banks,466.3,5503,0.42,14.2,30.0,20.4,26.6,0.154,False,-0.196,,Steady / Defensive,-0.47,-1.83
+2026-12-21,NHPC,Hydro Power,243.0,66514,0.9,22.0,26.5,27.0,26.7,-0.079,False,-0.188,,High-Volatility Movers,0.29,-1.18
 2026-12-21,RIDI,Hydro Power,304.0,78624,0.77,26.4,26.4,27.0,26.6,-0.065,False,-0.203,,High-Volatility Movers,-1.2,-3.8
 2026-12-21,LUK,Mutual Fund,9.6,14820,8.71,20.7,26.8,26.3,26.6,0.0,True,0.036,Volume 8.7x avg,Low-Liquidity / Thinly Traded,-1.03,-1.03
+2026-12-21,MSHL,Hydro Power,551.0,7024,0.36,14.9,29.5,21.2,26.6,-0.117,False,-0.189,,Mid-Cap Balanced #6,-0.52,0.6
 2026-12-21,MHL,Hydro Power,493.0,36204,1.24,19.5,27.8,24.3,26.6,-0.001,False,-0.181,,Steady / Defensive,-0.8,-2.74
+2026-12-21,KSBBL,Development Banks,466.3,5503,0.42,14.2,30.0,20.4,26.6,0.154,False,-0.196,,Steady / Defensive,-0.47,-1.83
 2026-12-21,GVL,Hydro Power,434.9,47819,0.22,32.5,26.3,26.6,26.4,-0.097,False,-0.151,,Steady / Defensive,-0.02,-19.46
 2026-12-21,MLBS,Microfinance,871.0,20,0.04,26.4,,,26.4,0.0,False,-0.075,,Low-Liquidity / Thinly Traded,-2.13,1.04
 2026-12-21,NABIL,Commercial Banks,552.0,45202,0.95,14.2,28.2,22.8,26.3,0.254,False,-0.182,,Steady / Defensive,0.0,0.36
-2026-12-21,SWASTIK,Microfinance,1395.0,263,0.51,30.1,24.9,28.9,26.3,0.163,False,-0.128,,High-Turnover Leaders,1.08,5.68
 2026-12-21,ILI,Life Insurance,420.9,9745,1.21,13.1,27.6,23.8,26.3,-0.293,False,-0.194,,Steady / Defensive,-0.68,-0.33
-2026-12-21,RADHI,Hydro Power,642.0,9253,0.21,17.2,27.3,24.3,26.2,-0.171,False,-0.185,,Steady / Defensive,-0.47,-1.38
+2026-12-21,SWASTIK,Microfinance,1395.0,263,0.51,30.1,24.9,28.9,26.3,0.163,False,-0.128,,High-Turnover Leaders,1.08,5.68
 2026-12-21,NRIC,Others,778.0,9099,0.67,19.2,28.3,22.2,26.2,-0.106,False,-0.193,,Mid-Cap Balanced #6,0.01,-2.51
 2026-12-21,SBLD89,Commercial Banks,1310.0,25,1.43,26.2,,,26.2,0.0,False,-0.166,,New / Unclustered,-0.98,-0.68
-2026-12-21,CHDC,Investment,2165.0,4242,0.37,15.5,27.6,23.5,26.2,0.217,False,-0.184,,Steady / Defensive,0.28,-1.36
+2026-12-21,RADHI,Hydro Power,642.0,9253,0.21,17.2,27.3,24.3,26.2,-0.171,False,-0.185,,Steady / Defensive,-0.47,-1.38
 2026-12-21,HDHPC,Hydro Power,201.5,74241,0.79,17.4,25.4,27.8,26.2,-0.255,False,-0.202,,High-Volatility Movers,-0.69,-0.74
+2026-12-21,CHDC,Investment,2165.0,4242,0.37,15.5,27.6,23.5,26.2,0.217,False,-0.184,,Steady / Defensive,0.28,-1.36
 2026-12-21,JBBL,Development Banks,346.8,7903,0.19,15.1,28.7,21.3,26.1,-0.015,False,-0.146,,Steady / Defensive,-0.69,-1.2
 2026-12-21,NBL,Commercial Banks,308.0,303932,1.71,18.7,28.4,21.5,26.0,0.055,False,-0.137,,Steady / Defensive,-2.28,-0.96
 2026-12-21,LEC,Hydro Power,219.3,77210,0.68,22.5,25.4,27.2,26.0,-0.109,False,-0.196,,High-Volatility Movers,-0.9,-1.22
 2026-12-21,CHCL,Hydro Power,330.9,17490,0.63,14.5,27.4,23.5,26.0,-0.097,False,-0.188,,Steady / Defensive,-1.02,-2.68
+2026-12-21,SBLD2091,Commercial Banks,1198.0,142843,19.94,25.6,26.9,24.1,25.9,0.012,True,0.085,Volume 19.9x avg,Mid-Cap Balanced #5,-3.0,3.1
 2026-12-21,GBIME,Commercial Banks,284.9,323307,0.79,18.6,28.2,21.5,25.9,0.057,False,-0.168,,Steady / Defensive,0.49,0.81
 2026-12-21,SMHL,Hydro Power,481.7,12083,0.24,11.9,28.4,21.3,25.9,0.115,False,-0.156,,Mid-Cap Balanced #6,-0.25,-0.68
-2026-12-21,SBLD2091,Commercial Banks,1198.0,142843,19.94,25.6,26.9,24.1,25.9,0.012,True,0.085,Volume 19.9x avg,Mid-Cap Balanced #5,-3.0,3.1
-2026-12-21,ILBS,Microfinance,859.7,1168,0.72,23.0,24.7,27.7,25.8,0.051,False,-0.129,,Mid-Cap Balanced #6,0.03,0.23
-2026-12-21,SNLI,Life Insurance,411.4,9399,0.86,13.1,27.6,22.6,25.8,-0.135,False,-0.18,,Steady / Defensive,-0.41,0.0
 2026-12-21,NIFRA,Investment,238.2,79750,1.37,14.9,27.0,23.6,25.8,0.223,False,-0.076,,Steady / Defensive,-0.33,-0.33
+2026-12-21,SNLI,Life Insurance,411.4,9399,0.86,13.1,27.6,22.6,25.8,-0.135,False,-0.18,,Steady / Defensive,-0.41,0.0
+2026-12-21,ILBS,Microfinance,859.7,1168,0.72,23.0,24.7,27.7,25.8,0.051,False,-0.129,,Mid-Cap Balanced #6,0.03,0.23
+2026-12-21,SCB,Commercial Banks,642.9,12952,0.59,16.6,28.7,20.1,25.7,0.188,False,-0.156,,Steady / Defensive,0.45,-0.48
 2026-12-21,NRN,Investment,1354.0,9528,0.4,12.4,29.3,18.9,25.7,0.078,False,-0.19,,Mid-Cap Balanced #6,-0.59,0.67
 2026-12-21,SBI,Commercial Banks,417.0,9957,0.13,17.4,29.4,18.9,25.7,0.064,False,-0.187,,Steady / Defensive,-0.43,0.58
-2026-12-21,SCB,Commercial Banks,642.9,12952,0.59,16.6,28.7,20.1,25.7,0.188,False,-0.156,,Steady / Defensive,0.45,-0.48
 2026-12-21,SHPC,Hydro Power,504.7,28090,0.25,28.6,26.3,24.4,25.6,-0.26,False,-0.191,,Steady / Defensive,-0.08,-11.16
 2026-12-21,SGIC,Non Life Insurance,369.1,2022,0.36,15.6,29.9,17.6,25.6,0.351,False,-0.19,,Steady / Defensive,0.16,-0.51
-2026-12-21,RFPL,Hydro Power,369.0,63239,0.65,24.9,23.2,29.8,25.5,-0.16,False,-0.188,,Mid-Cap Balanced #6,-2.38,-3.66
 2026-12-21,CBBL,Microfinance,869.9,8060,0.39,27.3,22.9,30.2,25.5,-0.098,False,-0.174,,Steady / Defensive,0.21,-0.92
+2026-12-21,RFPL,Hydro Power,369.0,63239,0.65,24.9,23.2,29.8,25.5,-0.16,False,-0.188,,Mid-Cap Balanced #6,-2.38,-3.66
 2026-12-21,PBD88,Commercial Banks,1240.1,25,0.32,25.5,,,25.5,0.0,False,-0.154,,Mid-Cap Balanced #5,-1.58,-4.97
 2026-12-21,HIDCLP,Unknown,181.7,75241,0.88,16.8,26.7,23.1,25.4,-0.245,False,-0.196,,Steady / Defensive,-0.71,-0.44
 2026-12-21,KBLD86,Commercial Banks,1154.0,35,0.96,25.3,,,25.3,0.0,False,-0.03,,New / Unclustered,-3.83,-2.62
-2026-12-21,AHPC,Hydro Power,244.1,20318,0.41,10.9,27.2,21.9,25.3,-0.044,False,-0.171,,Steady / Defensive,-0.49,-0.57
 2026-12-21,NMB,Commercial Banks,281.8,83874,0.49,17.2,28.5,19.4,25.3,0.092,False,-0.201,,Steady / Defensive,-0.32,0.46
-2026-12-21,PRVU,Commercial Banks,188.6,62096,0.44,17.5,28.5,19.0,25.2,0.181,False,-0.103,,Steady / Defensive,-0.74,0.86
+2026-12-21,AHPC,Hydro Power,244.1,20318,0.41,10.9,27.2,21.9,25.3,-0.044,False,-0.171,,Steady / Defensive,-0.49,-0.57
 2026-12-21,HPPL,Hydro Power,397.2,105513,1.06,21.7,25.1,25.5,25.2,-0.322,False,-0.18,,Mid-Cap Balanced #6,-2.36,-3.0
-2026-12-21,LICN,Life Insurance,771.0,1501,0.23,14.0,29.2,17.7,25.2,-0.154,False,-0.181,,Steady / Defensive,-0.4,-1.01
 2026-12-21,RNLI,Life Insurance,434.0,61426,3.82,13.2,26.1,23.6,25.2,-0.158,False,-0.046,,Steady / Defensive,-1.36,-1.56
-2026-12-21,JBBD87,Development Banks,1180.0,40,4.57,25.1,,,25.1,0.0,True,0.03,Volume 4.6x avg,Mid-Cap Balanced #5,1.72,3.96
-2026-12-21,SICL,Non Life Insurance,520.0,4221,0.44,17.6,29.9,16.1,25.1,0.2,False,-0.148,,Steady / Defensive,0.0,0.0
+2026-12-21,PRVU,Commercial Banks,188.6,62096,0.44,17.5,28.5,19.0,25.2,0.181,False,-0.103,,Steady / Defensive,-0.74,0.86
+2026-12-21,LICN,Life Insurance,771.0,1501,0.23,14.0,29.2,17.7,25.2,-0.154,False,-0.181,,Steady / Defensive,-0.4,-1.01
 2026-12-21,PHCL,Hydro Power,366.2,142047,0.6,19.6,26.0,23.5,25.1,-0.074,False,-0.194,,Mid-Cap Balanced #6,-1.82,-2.48
-2026-12-21,NIMBD90,Commercial Banks,1311.1,25,6.67,25.1,,,25.1,0.0,True,0.058,Volume 6.7x avg,Mid-Cap Balanced #5,0.08,-4.16
 2026-12-21,API,Hydro Power,311.8,112053,0.84,19.5,25.4,24.6,25.1,0.205,False,-0.193,,Steady / Defensive,-0.38,0.26
 2026-12-21,UPPER,Hydro Power,186.0,64817,1.12,13.7,25.8,23.9,25.1,-0.224,False,-0.195,,Steady / Defensive,0.0,-0.69
+2026-12-21,SICL,Non Life Insurance,520.0,4221,0.44,17.6,29.9,16.1,25.1,0.2,False,-0.148,,Steady / Defensive,0.0,0.0
+2026-12-21,NIMBD90,Commercial Banks,1311.1,25,6.67,25.1,,,25.1,0.0,True,0.058,Volume 6.7x avg,Mid-Cap Balanced #5,0.08,-4.16
+2026-12-21,JBBD87,Development Banks,1180.0,40,4.57,25.1,,,25.1,0.0,True,0.03,Volume 4.6x avg,Mid-Cap Balanced #5,1.72,3.96
 2026-12-21,USHEC,Hydro Power,529.9,2710,0.15,18.9,28.1,19.2,25.0,-0.129,False,-0.14,,Steady / Defensive,-0.9,-0.02
 2026-12-21,TAMOR,Hydro Power,589.9,55566,0.78,20.6,25.9,23.1,24.9,-0.149,False,-0.203,,Steady / Defensive,-1.5,-1.85
-2026-12-21,RHPL,Hydro Power,157.6,16535,0.5,13.2,24.8,25.0,24.9,-0.111,False,-0.188,,Mid-Cap Balanced #6,-0.19,-0.82
-2026-12-21,CFCL,Finance,512.0,32400,0.27,33.8,23.1,28.2,24.9,0.099,False,-0.147,,High-Volatility Movers,0.39,-8.9
 2026-12-21,MBL,Commercial Banks,278.0,66210,0.68,17.2,27.3,20.5,24.9,0.139,False,-0.079,,Steady / Defensive,0.0,0.0
-2026-12-21,MHCL,Hydro Power,279.0,2434,0.38,14.5,28.6,17.6,24.8,0.121,False,-0.178,,Mid-Cap Balanced #6,1.27,0.65
+2026-12-21,CFCL,Finance,512.0,32400,0.27,33.8,23.1,28.2,24.9,0.099,False,-0.147,,High-Volatility Movers,0.39,-8.9
+2026-12-21,RHPL,Hydro Power,157.6,16535,0.5,13.2,24.8,25.0,24.9,-0.111,False,-0.188,,Mid-Cap Balanced #6,-0.19,-0.82
 2026-12-21,GCIL,Manufacturing And Processing,335.0,18558,0.43,22.0,24.9,24.5,24.8,-0.026,False,-0.201,,Mid-Cap Balanced #6,0.09,0.6
+2026-12-21,MHCL,Hydro Power,279.0,2434,0.38,14.5,28.6,17.6,24.8,0.121,False,-0.178,,Mid-Cap Balanced #6,1.27,0.65
 2026-12-21,SEF2,Commercial Banks,9.58,2900,1.39,19.3,23.5,26.9,24.7,0.276,False,-0.143,,New / Unclustered,0.0,-1.24
 2026-12-21,SOHL,Hydro Power,582.2,13751,0.28,23.2,24.3,25.3,24.7,0.132,False,-0.19,,High-Volatility Movers,0.19,-2.15
-2026-12-21,NLIC,Life Insurance,707.8,16250,1.07,14.5,25.1,23.6,24.6,0.078,False,-0.201,,Steady / Defensive,-1.01,-1.01
-2026-12-21,MANDU,Hydro Power,830.0,2831,0.47,15.9,24.7,24.4,24.6,0.075,False,-0.159,,Low-Liquidity / Thinly Traded,0.0,-0.6
 2026-12-21,HDL,Manufacturing And Processing,1303.2,33879,0.52,18.3,26.5,21.1,24.6,-0.194,False,-0.193,,Steady / Defensive,0.32,0.63
-2026-12-21,GBBL,Development Banks,409.9,14207,0.44,12.3,28.3,17.7,24.6,0.139,False,-0.157,,Steady / Defensive,0.47,0.24
 2026-12-21,NMBMF,Microfinance,575.0,602,0.36,17.3,23.8,26.0,24.6,-0.032,False,-0.136,,Low-Liquidity / Thinly Traded,0.0,-1.37
+2026-12-21,NLIC,Life Insurance,707.8,16250,1.07,14.5,25.1,23.6,24.6,0.078,False,-0.201,,Steady / Defensive,-1.01,-1.01
+2026-12-21,GBBL,Development Banks,409.9,14207,0.44,12.3,28.3,17.7,24.6,0.139,False,-0.157,,Steady / Defensive,0.47,0.24
+2026-12-21,MANDU,Hydro Power,830.0,2831,0.47,15.9,24.7,24.4,24.6,0.075,False,-0.159,,Low-Liquidity / Thinly Traded,0.0,-0.6
 2026-12-21,SALICO,Non Life Insurance,484.9,1720,0.24,19.1,27.5,18.8,24.5,0.163,False,-0.186,,Steady / Defensive,0.39,-0.64
 2026-12-21,EBL,Commercial Banks,714.0,7058,0.48,11.3,26.6,20.4,24.4,0.144,False,-0.173,,Steady / Defensive,0.0,0.08
-2026-12-21,SHIVM,Manufacturing And Processing,648.0,101419,0.96,18.4,24.2,24.4,24.3,0.015,False,-0.189,,Steady / Defensive,0.62,-2.2
 2026-12-21,SHEL,Hydro Power,304.4,58356,0.72,18.7,25.4,22.2,24.3,-0.21,False,-0.185,,Steady / Defensive,-0.33,-0.16
+2026-12-21,SHIVM,Manufacturing And Processing,648.0,101419,0.96,18.4,24.2,24.4,24.3,0.015,False,-0.189,,Steady / Defensive,0.62,-2.2
 2026-12-21,MNMF2,Development Banks,9.0,12300,,28.6,25.4,22.0,24.2,0.118,False,-0.173,,New / Unclustered,-0.11,
 2026-12-21,C30MF,Commercial Banks,9.2,2500,0.67,19.6,25.3,22.2,24.2,0.0,False,-0.143,,Low-Liquidity / Thinly Traded,-1.08,0.0
 2026-12-21,CCBD88,Commercial Banks,1253.0,25,1.72,24.1,,,24.1,0.0,True,0.003,Unusual volume/price pattern,Mid-Cap Balanced #5,-2.68,-2.68
-2026-12-21,HATHY,Investment,411.9,84679,0.55,19.4,23.2,25.7,24.1,-0.145,False,-0.21,,Mid-Cap Balanced #6,-0.91,-0.75
 2026-12-21,KSBBLD87,Development Banks,1163.0,25,3.2,24.1,,,24.1,0.0,False,-0.064,,Mid-Cap Balanced #5,0.0,2.47
+2026-12-21,HATHY,Investment,411.9,84679,0.55,19.4,23.2,25.7,24.1,-0.145,False,-0.21,,Mid-Cap Balanced #6,-0.91,-0.75
 2026-12-21,HBL,Commercial Banks,204.8,64708,0.57,17.1,25.7,20.9,24.0,-0.072,False,-0.206,,Steady / Defensive,-0.49,-0.05
 2026-12-21,PRIN,Non Life Insurance,574.0,48833,2.27,22.5,25.1,21.8,23.9,-0.169,False,-0.142,,Steady / Defensive,1.06,-3.53
 2026-12-21,PCBL,Commercial Banks,273.0,122989,0.66,17.6,25.5,21.0,23.9,-0.022,False,-0.133,,Steady / Defensive,0.07,-2.15
@@ -284,8 +284,8 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,CITY,Hotels And Tourism,302.6,21703,0.31,23.5,21.9,26.8,23.6,-0.175,False,-0.208,,Mid-Cap Balanced #6,-0.2,-1.72
 2026-12-21,SANIMA,Commercial Banks,406.2,68345,0.55,12.9,26.1,18.9,23.6,0.226,False,-0.182,,Steady / Defensive,-0.12,0.37
 2026-12-21,LBBL,Development Banks,519.0,14306,0.15,17.0,26.2,18.6,23.5,-0.082,False,-0.182,,Steady / Defensive,-0.95,-0.59
-2026-12-21,BHL,Hydro Power,212.5,54529,0.49,15.5,23.5,22.7,23.2,0.194,False,-0.188,,Steady / Defensive,-0.28,-0.65
 2026-12-21,SBL,Commercial Banks,434.9,59516,0.77,13.7,25.3,19.4,23.2,0.001,False,-0.085,,Steady / Defensive,-0.14,0.09
+2026-12-21,BHL,Hydro Power,212.5,54529,0.49,15.5,23.5,22.7,23.2,0.194,False,-0.188,,Steady / Defensive,-0.28,-0.65
 2026-12-21,MNMF1,Development Banks,9.01,1000,0.1,14.3,23.6,21.4,22.8,0.3,False,-0.13,,Low-Liquidity / Thinly Traded,0.11,-0.66
 2026-12-21,GBBD85,Development Banks,1130.0,25,0.23,22.8,,,22.8,0.0,False,-0.146,,Mid-Cap Balanced #5,0.09,3.2
 2026-12-21,RSML,Manufacturing And Processing,2695.0,17654,0.44,19.1,23.5,21.6,22.8,0.075,False,-0.202,,High-Turnover Leaders,0.86,-1.64
@@ -295,41 +295,41 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,HEI,Non Life Insurance,416.8,4277,0.25,16.9,26.2,15.2,22.4,0.108,False,-0.157,,Steady / Defensive,0.41,0.92
 2026-12-21,NTC,Others,934.0,7936,0.51,12.2,24.5,18.6,22.4,0.074,False,-0.208,,Steady / Defensive,-0.23,0.11
 2026-12-21,RSY2,Life Insurance,9.03,1400,,29.2,25.7,16.0,22.3,0.357,False,-0.143,,New / Unclustered,-0.77,
-2026-12-21,RMF2,Mutual Fund,9.5,100,1.2,22.0,,,22.0,0.0,False,-0.11,,Mid-Cap Balanced #5,2.04,1.82
 2026-12-21,MEN,Hydro Power,569.0,12530,0.21,13.2,22.1,21.9,22.0,-0.206,False,-0.177,,Steady / Defensive,-0.18,0.34
+2026-12-21,RMF2,Mutual Fund,9.5,100,1.2,22.0,,,22.0,0.0,False,-0.11,,Mid-Cap Balanced #5,2.04,1.82
 2026-12-21,NIBD84,Commercial Banks,1080.0,25,3.45,21.9,,,21.9,0.0,False,-0.059,,Mid-Cap Balanced #5,0.0,2.75
 2026-12-21,CZBIL,Commercial Banks,222.0,20717,0.17,16.9,23.5,18.7,21.8,-0.131,False,-0.186,,Steady / Defensive,-1.11,-0.67
 2026-12-21,SFEF,Commercial Banks,9.1,29836,16.99,18.8,24.7,15.8,21.6,0.01,True,0.073,Volume 17.0x avg,Mid-Cap Balanced #5,0.0,-2.05
 2026-12-21,SAEF2,Commercial Banks,9.1,1700,,22.4,24.8,15.6,21.6,0.235,False,-0.09,,New / Unclustered,-0.22,
 2026-12-21,ADBL,Commercial Banks,352.7,78986,0.34,18.1,23.0,18.8,21.5,0.146,False,-0.193,,Steady / Defensive,-0.93,-1.73
 2026-12-21,NBLD87,Commercial Banks,1150.0,25,2.49,21.5,,,21.5,0.0,False,-0.123,,Mid-Cap Balanced #5,0.0,3.39
-2026-12-21,HURJA,Hydro Power,267.4,89913,0.41,22.1,20.7,22.3,21.3,-0.016,False,-0.065,,Mid-Cap Balanced #6,-1.55,-2.41
 2026-12-21,NICGF2,Commercial Banks,8.65,600,1.38,21.3,,,21.3,0.0,False,-0.094,,Low-Liquidity / Thinly Traded,-1.93,-2.81
+2026-12-21,HURJA,Hydro Power,267.4,89913,0.41,22.1,20.7,22.3,21.3,-0.016,False,-0.065,,Mid-Cap Balanced #6,-1.55,-2.41
 2026-12-21,NBF3,Commercial Banks,9.18,3575,1.62,16.9,24.2,15.6,21.2,-0.062,False,-0.106,,Low-Liquidity / Thinly Traded,-0.11,1.44
 2026-12-21,SBID2090,Commercial Banks,1210.0,60417,19.44,25.4,25.0,13.8,21.1,0.0,True,0.065,Volume 19.4x avg,Mid-Cap Balanced #5,-2.1,4.8
 2026-12-21,OHL,Hotels And Tourism,638.8,1020,0.59,12.8,23.4,16.8,21.1,-0.176,False,-0.118,,Low-Liquidity / Thinly Traded,0.13,0.76
 2026-12-21,KBL,Commercial Banks,233.5,128458,0.38,14.7,22.1,18.5,20.8,0.01,False,-0.193,,Steady / Defensive,-0.47,0.13
 2026-12-21,TRH,Hotels And Tourism,853.7,2464,1.27,12.4,22.7,16.8,20.6,0.405,False,-0.141,,Steady / Defensive,0.02,0.44
 2026-12-21,NICEF,Commercial Banks,9.0,9240,,23.4,21.8,18.3,20.6,0.0,False,-0.188,,New / Unclustered,0.11,
-2026-12-21,NICSF,Mutual Fund,8.8,500,0.31,20.5,,,20.5,0.0,False,-0.151,,Low-Liquidity / Thinly Traded,0.0,2.33
 2026-12-21,SBCF,Commercial Banks,9.08,500,0.26,20.5,,,20.5,0.0,False,-0.165,,Low-Liquidity / Thinly Traded,0.33,-3.4
+2026-12-21,NICSF,Mutual Fund,8.8,500,0.31,20.5,,,20.5,0.0,False,-0.151,,Low-Liquidity / Thinly Traded,0.0,2.33
 2026-12-21,KDBY,Commercial Banks,10.31,3600,4.21,14.9,22.4,16.4,20.3,0.056,False,-0.047,,Low-Liquidity / Thinly Traded,0.1,0.1
 2026-12-21,DDBL,Microfinance,847.7,18935,1.4,16.0,20.7,19.3,20.2,-0.285,False,-0.175,,Steady / Defensive,-0.27,-0.74
 2026-12-21,PBLD84,Commercial Banks,1060.1,186,0.37,19.7,21.2,18.2,20.2,-0.134,False,-0.132,,Mid-Cap Balanced #5,0.17,0.01
 2026-12-21,NIBSF2,Commercial Banks,8.76,800,2.12,20.1,,,20.1,0.0,False,-0.144,,Low-Liquidity / Thinly Traded,-1.02,-1.02
-2026-12-21,UNL,Manufacturing And Processing,47000.0,10,0.11,19.8,,,19.8,0.0,False,-0.112,,Mid-Cap Balanced #5,-1.88,-1.05
 2026-12-21,KSY,Commercial Banks,8.9,200,0.03,19.8,,,19.8,0.0,False,-0.101,,Low-Liquidity / Thinly Traded,0.0,-1.11
+2026-12-21,UNL,Manufacturing And Processing,47000.0,10,0.11,19.8,,,19.8,0.0,False,-0.112,,Mid-Cap Balanced #5,-1.88,-1.05
 2026-12-21,NICBF,Mutual Fund,9.15,1000,0.7,19.5,,,19.5,0.0,False,-0.065,,Low-Liquidity / Thinly Traded,0.44,0.22
 2026-12-21,LSH12,Commercial Banks,9.08,900,,23.2,19.9,18.6,19.4,0.333,False,-0.075,,New / Unclustered,0.67,
-2026-12-21,RBCL,Non Life Insurance,14334.0,60,0.24,21.3,21.3,15.8,19.4,-0.167,False,-0.142,,Steady / Defensive,-1.55,-0.25
 2026-12-21,EBLD85,Commercial Banks,1135.0,247,5.7,19.4,,,19.4,0.0,True,0.03,Volume 5.7x avg,Mid-Cap Balanced #5,0.0,1.25
+2026-12-21,RBCL,Non Life Insurance,14334.0,60,0.24,21.3,21.3,15.8,19.4,-0.167,False,-0.142,,Steady / Defensive,-1.55,-0.25
 2026-12-21,MMF1,Commercial Banks,9.37,8150,1.74,20.9,21.4,15.7,19.4,0.147,False,-0.144,,Low-Liquidity / Thinly Traded,0.86,1.96
 2026-12-21,LSD92,Commercial Banks,1200.0,3239,,22.6,19.5,19.0,19.3,0.303,False,-0.185,,New / Unclustered,0.08,
 2026-12-21,MBLEF,Commercial Banks,9.6,800,0.48,14.2,21.4,15.5,19.3,0.375,False,-0.186,,Low-Liquidity / Thinly Traded,0.52,1.05
 2026-12-21,KEF,Commercial Banks,9.65,4000,1.51,17.9,17.6,21.6,19.0,0.175,False,-0.188,,Low-Liquidity / Thinly Traded,1.37,-0.52
 2026-12-21,SIGS3,Commercial Banks,10.85,6180,3.21,18.7,,,18.7,0.0,False,-0.037,,Low-Liquidity / Thinly Traded,2.36,3.33
-2026-12-21,NMBUR93/94,Commercial Banks,960.0,25,0.57,18.6,,,18.6,0.0,False,-0.173,,New / Unclustered,0.0,-2.55
 2026-12-21,NABILD87,Commercial Banks,1200.0,65,5.09,21.7,21.9,12.6,18.6,0.0,False,-0.015,,New / Unclustered,0.42,3.0
+2026-12-21,NMBUR93/94,Commercial Banks,960.0,25,0.57,18.6,,,18.6,0.0,False,-0.173,,New / Unclustered,0.0,-2.55
 2026-12-21,GBILD84/85,Commercial Banks,1109.0,50,0.7,18.4,,,18.4,0.0,False,-0.163,,Mid-Cap Balanced #5,0.0,0.0
 2026-12-21,GSY,Development Banks,9.06,100,0.18,18.2,,,18.2,0.0,False,-0.155,,Low-Liquidity / Thinly Traded,-0.33,-0.44
 2026-12-21,PRSF,Mutual Fund,12.75,180700,15.29,12.7,17.4,18.2,17.7,0.0,True,0.066,Volume 15.3x avg,Low-Liquidity / Thinly Traded,1.19,-0.86
@@ -340,8 +340,8 @@ date,symbol,sector,close,volume,vol_ratio_20d,trend_up_prob,broker_up_prob,maste
 2026-12-21,NIFRAGED,Investment,1130.0,42,1.54,27.6,19.6,11.3,16.7,0.0,False,-0.139,,Mid-Cap Balanced #5,0.44,4.53
 2026-12-21,SEF,Commercial Banks,10.13,101500,3.65,18.8,16.5,16.7,16.6,0.198,False,-0.096,,Low-Liquidity / Thinly Traded,0.0,-0.78
 2026-12-21,SAND2085,Commercial Banks,1160.0,627,9.73,20.2,18.0,13.7,16.5,0.0,True,0.087,Volume 9.7x avg,New / Unclustered,0.0,5.73
-2026-12-21,PBD93,Commercial Banks,1155.0,13184,,22.6,14.4,18.4,15.8,0.034,False,-0.188,,New / Unclustered,0.0,
 2026-12-21,H8020,Commercial Banks,11.5,300,0.23,14.1,18.6,10.5,15.8,0.0,False,-0.124,,Low-Liquidity / Thinly Traded,0.0,0.35
+2026-12-21,PBD93,Commercial Banks,1155.0,13184,,22.6,14.4,18.4,15.8,0.034,False,-0.188,,New / Unclustered,0.0,
 2026-12-21,MBLD87,Commercial Banks,1145.0,60,9.16,21.2,13.6,17.7,15.0,0.0,True,0.066,Volume 9.2x avg,New / Unclustered,1.76,2.22
 2026-12-21,NSIF2,Mutual Fund,10.3,21400,6.7,16.2,16.2,12.5,14.9,0.0,True,0.002,Volume 6.7x avg,Low-Liquidity / Thinly Traded,0.98,0.98
 2026-12-21,SLCF,Commercial Banks,9.2,700,0.51,14.8,,,14.8,0.0,False,-0.114,,Low-Liquidity / Thinly Traded,-2.13,-0.43
