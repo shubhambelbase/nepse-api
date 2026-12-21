@@ -1,6 +1,6 @@
 mode,trade_id,action,trade_date,symbol,sector,kitta,price,gross_amount,broker_fee,sebon_fee,dp_fee,cgt_tax,total_charges,net_cash_flow,settlement_date,settlement_days,settlement_status,ai_score,reason,realized_pnl,realized_pnl_pct
-Live,L-002,BUY,2026-12-18,MSLB,Microfinance,20,1060.8,21216.0,76.38,3.18,25.0,0.0,104.56,-21320.56,T+2 trading days,2,Demat Lock (0/2d),44.3,AI 44.3% (Broker 49.1% / Master 35.3%),,
-Live,L-001,BUY,2026-12-18,DLBS,Microfinance,20,930.0,18600.0,66.96,2.79,25.0,0.0,94.75,-18694.75,T+2 trading days,2,Demat Lock (0/2d),44.5,AI 44.5% (Broker 43.9% / Master 45.7%),,
+Live,L-002,BUY,2026-12-18,MSLB,Microfinance,20,1060.8,21216.0,76.38,3.18,25.0,0.0,104.56,-21320.56,T+2 trading days,2,Demat Lock (1/2d),44.3,AI 44.3% (Broker 49.1% / Master 35.3%),,
+Live,L-001,BUY,2026-12-18,DLBS,Microfinance,20,930.0,18600.0,66.96,2.79,25.0,0.0,94.75,-18694.75,T+2 trading days,2,Demat Lock (1/2d),44.5,AI 44.5% (Broker 43.9% / Master 45.7%),,
 2026 Replay,2-016,BUY,2026-12-15,JFL,Finance,100,243.1,24310.0,87.52,3.65,25.0,0.0,116.17,-24426.17,2026-12-17,2,Settled in Demat,44.9,AI 44.9% (Broker 42.3% / Master 49.6%),,
 2026 Replay,2-015,SELL,2026-12-15,HLBSL,Microfinance,30,766.0,22980.0,82.73,3.45,25.0,0.0,111.18,22868.82,2026-12-17,2,Settled Cash,44.9,Stop-loss triggered (-4.3% net after fees),-1035.39,-4.33
 2026 Replay,2-014,BUY,2026-12-11,KBSH,Hydro Power,30,755.1,22653.0,81.55,3.4,25.0,0.0,109.95,-22762.95,2026-12-15,2,Settled in Demat,40.5,AI 40.5% (Broker 43.7% / Master 34.6%),,
