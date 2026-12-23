@@ -1,5 +1,5 @@
 mode,symbol,sector,buy_date,demat_settle_date,kitta,buy_price,cost_basis_incl_fees,current_price,market_value,unrealized_pnl,unrealized_pnl_pct,holding_days,share_status,ai_score_then
-Live,DLBS,Microfinance,2026-12-18,2026-12-22,20,930.0,18694.75,930.0,18600.0,-94.75,-0.51,2,Settled in Demat (Ready to Sell),44.5
-Live,MSLB,Microfinance,2026-12-18,2026-12-22,20,1060.8,21320.56,1030.0,20600.0,-720.56,-3.38,2,Settled in Demat (Ready to Sell),44.3
+Live,DLBS,Microfinance,2026-12-18,2026-12-22,20,930.0,18694.75,910.0,18200.0,-494.75,-2.65,3,Settled in Demat (Ready to Sell),44.5
+Live,MSLB,Microfinance,2026-12-18,2026-12-22,20,1060.8,21320.56,1033.3,20666.0,-654.56,-3.07,3,Settled in Demat (Ready to Sell),44.3
 2026 Replay,KBSH,Hydro Power,2026-12-11,2026-12-15,30,755.1,22762.95,745.4,22362.0,-400.95,-1.76,4,Settled in Demat (Ready to Sell),40.5
 2026 Replay,JFL,Finance,2026-12-15,2026-12-17,100,243.1,24426.17,236.1,23610.0,-816.17,-3.34,2,Settled in Demat (Ready to Sell),44.9

@@ -1,81 +1,116 @@
 tracking_mode,pred_date,eval_date,days_elapsed,symbol,sector,picked_by,price_then,price_later,actual_return_pct,trend_up_prob,broker_up_prob,master_up_prob,combined_score,behavior_group,status,failure_reason
-Live,2026-12-22,2026-12-22,0,SAPIL,Manufacturing And Processing,"Combined, Broker",839.4,839.4,0.0,38.9,51.5,38.9,47.1,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,SGHL,Hydro Power,"Combined, Broker",461.0,461.0,0.0,25.6,51.6,35.5,46.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,SMATA,Microfinance,"Combined, Broker",540.0,540.0,0.0,36.6,47.6,42.7,45.9,Steady / Defensive,Pending,
-Live,2026-12-22,2026-12-22,0,CKHL,Hydro Power,"Combined, Broker",457.9,457.9,0.0,37.0,47.9,41.9,45.8,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,ANLB,Microfinance,"Combined, Master",5049.0,5049.0,0.0,37.8,44.6,47.1,45.5,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,SIPD,Hydro Power,"Combined, Trend",582.9,582.9,0.0,40.2,45.9,44.6,45.4,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,UNHPL,Hydro Power,Combined,388.0,388.0,0.0,37.3,45.8,44.3,45.3,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,BFC,Finance,"Combined, Broker",482.0,482.0,0.0,28.7,48.3,38.9,45.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,SABBL,Development Banks,"Combined, Master",704.0,704.0,0.0,36.5,44.2,46.4,45.0,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,MEPDL,Hydro Power,"Combined, Broker",588.0,588.0,0.0,28.1,48.6,37.9,44.9,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,NHDL,Hydro Power,Master,585.0,585.0,0.0,36.8,43.4,46.4,44.4,Steady / Defensive,Pending,
-Live,2026-12-22,2026-12-22,0,MBLEF,Commercial Banks,Broker,9.47,9.47,0.0,28.0,47.5,38.2,44.2,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-22,2026-12-22,0,GLBSL,Microfinance,Master,1270.0,1270.0,0.0,37.7,42.1,47.7,44.1,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-22,2026-12-22,0,RLEL,Hydro Power,Broker,594.9,594.9,0.0,27.9,48.1,34.4,43.3,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,JFL,Finance,Master,232.0,232.0,0.0,36.0,37.1,53.2,42.7,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,GILB,Microfinance,"Master, Trend",965.0,965.0,0.0,41.4,37.8,50.7,42.3,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-22,2026-12-22,0,SNLI,Life Insurance,Broker,417.0,417.0,0.0,24.0,48.9,30.1,42.3,Steady / Defensive,Pending,
-Live,2026-12-22,2026-12-22,0,MPFL,Finance,Master,517.0,517.0,0.0,37.8,37.8,50.5,42.2,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,NWCL,Others,"Master, Trend",368.0,368.0,0.0,40.9,36.8,51.1,41.8,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,LSL,Commercial Banks,Broker,284.0,284.0,0.0,22.7,47.8,29.6,41.4,Steady / Defensive,Pending,
-Live,2026-12-22,2026-12-22,0,SINDU,Development Banks,Master,392.0,392.0,0.0,31.6,37.2,47.7,40.9,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,USLB,Microfinance,Trend,787.0,787.0,0.0,40.4,38.4,42.9,40.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,ECL,Manufacturing And Processing,Trend,908.0,908.0,0.0,41.3,36.8,44.4,39.5,High-Volatility Movers,Pending,
-Live,2026-12-22,2026-12-22,0,MKCL,Others,Trend,516.0,516.0,0.0,40.7,39.8,37.4,39.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,JSLBB,Microfinance,Trend,757.0,757.0,0.0,42.0,35.2,44.9,38.6,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-22,2026-12-22,0,NICA,Commercial Banks,"Master, Trend",246.1,246.1,0.0,42.3,30.4,50.2,37.3,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,CYCL,Microfinance,Trend,1002.0,1002.0,0.0,39.6,30.2,37.8,32.9,Mid-Cap Balanced #6,Pending,
-Live,2026-12-22,2026-12-22,0,CREST,Life Insurance,Trend,794.0,794.0,0.0,43.0,27.5,33.1,29.5,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,MSLB,Microfinance,"Combined, Broker",1027.0,1030.0,0.29,34.6,48.1,33.6,43.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,KMCDB,Microfinance,"Combined, Master, Trend",701.4,703.0,0.23,37.8,38.5,43.4,40.2,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,AVYAN,Microfinance,"Combined, Broker, Master, Trend",881.0,885.0,0.45,36.2,41.2,37.6,39.9,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,HLBSL,Microfinance,"Combined, Broker",755.0,759.0,0.53,32.1,41.6,36.5,39.8,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-21,2026-12-22,1,JFL,Finance,"Combined, Master",233.0,232.0,-0.43,33.4,38.1,42.6,39.7,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,SMATA,Microfinance,"Combined, Broker",554.0,540.0,-2.53,35.6,41.1,36.2,39.4,Steady / Defensive,Pending,
-Live,2026-12-21,2026-12-22,1,BHCL,Hydro Power,"Combined, Broker",586.0,584.0,-0.34,31.8,40.4,37.0,39.2,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,HIMSTAR,Hydro Power,"Combined, Broker",570.2,568.1,-0.37,28.8,44.3,28.6,38.8,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,PURE,Others,"Combined, Broker, Trend",629.0,629.9,0.14,36.7,39.0,36.2,38.0,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,TVCL,Hydro Power,"Combined, Master",235.2,235.0,-0.09,34.1,38.1,37.4,37.9,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,MCHL,Hydro Power,Master,240.0,241.0,0.42,31.1,37.5,38.1,37.7,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,NUBL,Microfinance,Broker,552.3,550.7,-0.29,28.1,41.1,30.7,37.5,Steady / Defensive,Pending,
-Live,2026-12-21,2026-12-22,1,CREST,Life Insurance,Trend,817.0,794.0,-2.82,38.1,38.2,33.6,36.6,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,MPFL,Finance,Master,525.0,517.0,-1.52,32.9,35.7,38.1,36.5,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,SAPIL,Manufacturing And Processing,Trend,787.8,839.4,6.55,43.3,37.0,35.3,36.4,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,KAHL,Hydro Power,Broker,414.9,409.9,-1.21,22.8,41.3,27.1,36.3,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,HFIN,Hotels And Tourism,Broker,468.0,465.0,-0.64,22.0,39.3,28.8,35.6,High-Turnover Leaders,Pending,
-Live,2026-12-21,2026-12-22,1,NWCL,Others,Trend,373.0,368.0,-1.34,36.0,35.4,34.3,35.0,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,GLBSL,Microfinance,Master,1290.0,1270.0,-1.55,32.7,31.2,38.0,33.6,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-21,2026-12-22,1,GILB,Microfinance,Trend,973.1,965.0,-0.83,36.2,32.7,35.3,33.6,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-21,2026-12-22,1,USLB,Microfinance,Trend,800.0,787.0,-1.62,35.8,33.1,33.9,33.4,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,NABBC,Development Banks,Master,545.0,540.0,-0.92,31.5,27.2,41.2,32.1,High-Volatility Movers,Pending,
-Live,2026-12-21,2026-12-22,1,NMFBS,Microfinance,Master,1080.0,1082.2,0.2,35.6,23.3,39.1,28.8,Steady / Defensive,Pending,
-Live,2026-12-21,2026-12-22,1,NICA,Commercial Banks,"Master, Trend",244.0,246.1,0.86,36.0,23.8,37.5,28.6,Mid-Cap Balanced #6,Pending,
-Live,2026-12-21,2026-12-22,1,MKCL,Others,Trend,512.0,516.0,0.78,38.1,23.1,33.3,26.7,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,DLBS,Microfinance,"Combined, Broker, Master, Trend",930.0,930.0,0.0,44.0,43.9,45.7,44.5,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,MSLB,Microfinance,"Combined, Broker",1060.8,1030.0,-2.9,38.9,49.1,35.3,44.3,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,PROFLP,Unknown,"Combined, Trend",204.0,,,44.2,,,44.2,New / Unclustered,Pending,
-Live,2026-12-18,2026-12-22,2,SLBBLP,Unknown,Combined,443.0,,,41.0,,,41.0,New / Unclustered,Pending,
-Live,2026-12-18,2026-12-22,2,USHL,Hydro Power,"Combined, Broker",459.6,463.0,0.74,37.6,41.3,35.0,39.1,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,IHL,Hydro Power,"Combined, Master",288.0,290.0,0.69,39.5,37.2,42.0,38.9,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,TVCL,Hydro Power,"Combined, Broker, Master, Trend",238.0,235.0,-1.26,43.4,38.0,40.3,38.8,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,JFL,Finance,"Combined, Broker, Master",236.0,232.0,-1.69,37.3,39.1,37.1,38.4,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,UNLB,Microfinance,"Combined, Master",1096.0,1088.9,-0.65,39.8,37.2,40.2,38.2,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-18,2026-12-22,2,AVYAN,Microfinance,"Combined, Broker, Master",903.0,885.0,-1.99,39.1,38.5,37.7,38.2,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,MATRI,Microfinance,Master,615.1,620.0,0.8,40.3,36.5,39.0,37.4,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-18,2026-12-22,2,PURE,Others,Broker,642.9,629.9,-2.02,39.3,38.7,34.2,37.1,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,CREST,Life Insurance,"Broker, Trend",837.0,794.0,-5.14,44.5,41.5,28.6,37.0,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,SLBSL,Microfinance,Trend,714.0,690.0,-3.36,41.5,36.4,36.3,36.4,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,NMFBS,Microfinance,Master,1086.0,1082.2,-0.35,40.7,33.8,40.8,36.2,Steady / Defensive,Pending,
-Live,2026-12-18,2026-12-22,2,NMLBBL,Microfinance,Broker,443.7,435.0,-1.96,34.7,38.3,31.6,36.0,Steady / Defensive,Pending,
-Live,2026-12-18,2026-12-22,2,SAPIL,Manufacturing And Processing,Trend,799.9,839.4,4.94,46.3,36.0,28.3,33.3,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,NIMB,Commercial Banks,Broker,218.7,220.0,0.59,27.6,37.8,24.6,33.2,Steady / Defensive,Pending,
-Live,2026-12-18,2026-12-22,2,ECL,Manufacturing And Processing,Trend,917.5,908.0,-1.04,45.6,35.4,28.0,32.8,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,TTL,Others,Trend,491.0,502.0,2.24,41.8,31.3,32.3,31.6,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,NABBC,Development Banks,Master,548.0,540.0,-1.46,39.5,24.8,40.1,30.2,High-Volatility Movers,Pending,
-Live,2026-12-18,2026-12-22,2,HLBSL,Microfinance,Master,766.0,759.0,-0.91,39.6,25.3,37.4,29.5,Low-Liquidity / Thinly Traded,Pending,
-Live,2026-12-18,2026-12-22,2,MKCL,Others,Trend,518.0,516.0,-0.39,41.5,23.1,27.9,24.8,Mid-Cap Balanced #6,Pending,
-Live,2026-12-18,2026-12-22,2,NICA,Commercial Banks,Trend,246.5,246.1,-0.16,42.4,20.8,29.1,23.7,Mid-Cap Balanced #6,Pending,
+Live,2026-12-23,2026-12-23,0,KBLPO,Unknown,"Combined, Trend",100.0,100.0,0.0,44.8,,,44.8,New / Unclustered,Pending,
+Live,2026-12-23,2026-12-23,0,CREST,Life Insurance,"Combined, Trend",768.0,768.0,0.0,43.1,,,43.1,High-Volatility Movers,Pending,
+Live,2026-12-23,2026-12-23,0,NICA,Commercial Banks,"Combined, Trend",250.5,250.5,0.0,41.6,,,41.6,Mid-Cap Balanced #6,Pending,
+Live,2026-12-23,2026-12-23,0,CORBL,Development Banks,"Combined, Trend",619.9,619.9,0.0,41.4,,,41.4,High-Volatility Movers,Pending,
+Live,2026-12-23,2026-12-23,0,USLB,Microfinance,"Combined, Trend",776.0,776.0,0.0,40.5,,,40.5,Mid-Cap Balanced #6,Pending,
+Live,2026-12-23,2026-12-23,0,PURE,Others,"Combined, Trend",620.3,620.3,0.0,39.9,,,39.9,High-Volatility Movers,Pending,
+Live,2026-12-23,2026-12-23,0,ECL,Manufacturing And Processing,"Combined, Trend",924.0,924.0,0.0,39.7,,,39.7,High-Volatility Movers,Pending,
+Live,2026-12-23,2026-12-23,0,NWCL,Others,"Combined, Trend",366.0,366.0,0.0,39.2,,,39.2,Mid-Cap Balanced #6,Pending,
+Live,2026-12-23,2026-12-23,0,GLBSL,Microfinance,"Combined, Trend",1256.0,1256.0,0.0,38.8,,,38.8,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-23,2026-12-23,0,JFL,Finance,"Combined, Trend",206.5,206.5,0.0,38.8,,,38.8,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,SAPIL,Manufacturing And Processing,"Combined, Broker",839.4,838.0,-0.17,38.9,51.5,38.9,47.1,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,SGHL,Hydro Power,"Combined, Broker",461.0,455.0,-1.3,25.6,51.6,35.5,46.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,SMATA,Microfinance,"Combined, Broker",540.0,540.0,0.0,36.6,47.6,42.7,45.9,Steady / Defensive,Pending,
+Live,2026-12-22,2026-12-23,1,CKHL,Hydro Power,"Combined, Broker",457.9,444.1,-3.01,37.0,47.9,41.9,45.8,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,ANLB,Microfinance,"Combined, Master",5049.0,4843.1,-4.08,37.8,44.6,47.1,45.5,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,SIPD,Hydro Power,"Combined, Trend",582.9,577.1,-1.0,40.2,45.9,44.6,45.4,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,UNHPL,Hydro Power,Combined,388.0,394.7,1.73,37.3,45.8,44.3,45.3,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,BFC,Finance,"Combined, Broker",482.0,476.5,-1.14,28.7,48.3,38.9,45.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,SABBL,Development Banks,"Combined, Master",704.0,707.9,0.55,36.5,44.2,46.4,45.0,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,MEPDL,Hydro Power,"Combined, Broker",588.0,574.0,-2.38,28.1,48.6,37.9,44.9,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,NHDL,Hydro Power,Master,585.0,580.0,-0.85,36.8,43.4,46.4,44.4,Steady / Defensive,Pending,
+Live,2026-12-22,2026-12-23,1,MBLEF,Commercial Banks,Broker,9.47,9.43,-0.42,28.0,47.5,38.2,44.2,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-22,2026-12-23,1,GLBSL,Microfinance,Master,1270.0,1256.0,-1.1,37.7,42.1,47.7,44.1,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-22,2026-12-23,1,RLEL,Hydro Power,Broker,594.9,605.0,1.7,27.9,48.1,34.4,43.3,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,JFL,Finance,Master,232.0,206.5,-10.99,36.0,37.1,53.2,42.7,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,GILB,Microfinance,"Master, Trend",965.0,983.0,1.87,41.4,37.8,50.7,42.3,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-22,2026-12-23,1,SNLI,Life Insurance,Broker,417.0,417.0,0.0,24.0,48.9,30.1,42.3,Steady / Defensive,Pending,
+Live,2026-12-22,2026-12-23,1,MPFL,Finance,Master,517.0,524.0,1.35,37.8,37.8,50.5,42.2,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,NWCL,Others,"Master, Trend",368.0,366.0,-0.54,40.9,36.8,51.1,41.8,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,LSL,Commercial Banks,Broker,284.0,291.9,2.78,22.7,47.8,29.6,41.4,Steady / Defensive,Pending,
+Live,2026-12-22,2026-12-23,1,SINDU,Development Banks,Master,392.0,333.2,-15.0,31.6,37.2,47.7,40.9,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,USLB,Microfinance,Trend,787.0,776.0,-1.4,40.4,38.4,42.9,40.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,ECL,Manufacturing And Processing,Trend,908.0,924.0,1.76,41.3,36.8,44.4,39.5,High-Volatility Movers,Pending,
+Live,2026-12-22,2026-12-23,1,MKCL,Others,Trend,516.0,509.9,-1.18,40.7,39.8,37.4,39.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,JSLBB,Microfinance,Trend,757.0,779.0,2.91,42.0,35.2,44.9,38.6,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-22,2026-12-23,1,NICA,Commercial Banks,"Master, Trend",246.1,250.5,1.79,42.3,30.4,50.2,37.3,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,CYCL,Microfinance,Trend,1002.0,1000.0,-0.2,39.6,30.2,37.8,32.9,Mid-Cap Balanced #6,Pending,
+Live,2026-12-22,2026-12-23,1,CREST,Life Insurance,Trend,794.0,768.0,-3.27,43.0,27.5,33.1,29.5,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,MSLB,Microfinance,"Combined, Broker",1027.0,1033.3,0.61,34.6,48.1,33.6,43.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,KMCDB,Microfinance,"Combined, Master, Trend",701.4,709.9,1.21,37.8,38.5,43.4,40.2,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,AVYAN,Microfinance,"Combined, Broker, Master, Trend",881.0,879.0,-0.23,36.2,41.2,37.6,39.9,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,HLBSL,Microfinance,"Combined, Broker",755.0,760.0,0.66,32.1,41.6,36.5,39.8,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-21,2026-12-23,2,JFL,Finance,"Combined, Master",233.0,206.5,-11.37,33.4,38.1,42.6,39.7,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,SMATA,Microfinance,"Combined, Broker",554.0,540.0,-2.53,35.6,41.1,36.2,39.4,Steady / Defensive,Pending,
+Live,2026-12-21,2026-12-23,2,BHCL,Hydro Power,"Combined, Broker",586.0,583.0,-0.51,31.8,40.4,37.0,39.2,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,HIMSTAR,Hydro Power,"Combined, Broker",570.2,565.0,-0.91,28.8,44.3,28.6,38.8,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,PURE,Others,"Combined, Broker, Trend",629.0,620.3,-1.38,36.7,39.0,36.2,38.0,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,TVCL,Hydro Power,"Combined, Master",235.2,233.0,-0.94,34.1,38.1,37.4,37.9,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,MCHL,Hydro Power,Master,240.0,244.7,1.96,31.1,37.5,38.1,37.7,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,NUBL,Microfinance,Broker,552.3,543.0,-1.68,28.1,41.1,30.7,37.5,Steady / Defensive,Pending,
+Live,2026-12-21,2026-12-23,2,CREST,Life Insurance,Trend,817.0,768.0,-6.0,38.1,38.2,33.6,36.6,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,MPFL,Finance,Master,525.0,524.0,-0.19,32.9,35.7,38.1,36.5,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,SAPIL,Manufacturing And Processing,Trend,787.8,838.0,6.37,43.3,37.0,35.3,36.4,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,KAHL,Hydro Power,Broker,414.9,403.6,-2.72,22.8,41.3,27.1,36.3,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,HFIN,Hotels And Tourism,Broker,468.0,461.0,-1.5,22.0,39.3,28.8,35.6,High-Turnover Leaders,Pending,
+Live,2026-12-21,2026-12-23,2,NWCL,Others,Trend,373.0,366.0,-1.88,36.0,35.4,34.3,35.0,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,GLBSL,Microfinance,Master,1290.0,1256.0,-2.64,32.7,31.2,38.0,33.6,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-21,2026-12-23,2,GILB,Microfinance,Trend,973.1,983.0,1.02,36.2,32.7,35.3,33.6,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-21,2026-12-23,2,USLB,Microfinance,Trend,800.0,776.0,-3.0,35.8,33.1,33.9,33.4,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,NABBC,Development Banks,Master,545.0,533.0,-2.2,31.5,27.2,41.2,32.1,High-Volatility Movers,Pending,
+Live,2026-12-21,2026-12-23,2,NMFBS,Microfinance,Master,1080.0,1070.6,-0.87,35.6,23.3,39.1,28.8,Steady / Defensive,Pending,
+Live,2026-12-21,2026-12-23,2,NICA,Commercial Banks,"Master, Trend",244.0,250.5,2.66,36.0,23.8,37.5,28.6,Mid-Cap Balanced #6,Pending,
+Live,2026-12-21,2026-12-23,2,MKCL,Others,Trend,512.0,509.9,-0.41,38.1,23.1,33.3,26.7,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,DLBS,Microfinance,"Combined, Broker, Master, Trend",930.0,910.0,-2.15,44.0,43.9,45.7,44.5,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,MSLB,Microfinance,"Combined, Broker",1060.8,1033.3,-2.59,38.9,49.1,35.3,44.3,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,PROFLP,Unknown,"Combined, Trend",204.0,,,44.2,,,44.2,New / Unclustered,Pending,
+Live,2026-12-18,2026-12-23,3,SLBBLP,Unknown,Combined,443.0,,,41.0,,,41.0,New / Unclustered,Pending,
+Live,2026-12-18,2026-12-23,3,USHL,Hydro Power,"Combined, Broker",459.6,465.0,1.17,37.6,41.3,35.0,39.1,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,IHL,Hydro Power,"Combined, Master",288.0,289.5,0.52,39.5,37.2,42.0,38.9,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,TVCL,Hydro Power,"Combined, Broker, Master, Trend",238.0,233.0,-2.1,43.4,38.0,40.3,38.8,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,JFL,Finance,"Combined, Broker, Master",236.0,206.5,-12.5,37.3,39.1,37.1,38.4,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,UNLB,Microfinance,"Combined, Master",1096.0,1056.0,-3.65,39.8,37.2,40.2,38.2,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-18,2026-12-23,3,AVYAN,Microfinance,"Combined, Broker, Master",903.0,879.0,-2.66,39.1,38.5,37.7,38.2,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,MATRI,Microfinance,Master,615.1,625.0,1.61,40.3,36.5,39.0,37.4,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-18,2026-12-23,3,PURE,Others,Broker,642.9,620.3,-3.52,39.3,38.7,34.2,37.1,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,CREST,Life Insurance,"Broker, Trend",837.0,768.0,-8.24,44.5,41.5,28.6,37.0,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,SLBSL,Microfinance,Trend,714.0,692.7,-2.98,41.5,36.4,36.3,36.4,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,NMFBS,Microfinance,Master,1086.0,1070.6,-1.42,40.7,33.8,40.8,36.2,Steady / Defensive,Pending,
+Live,2026-12-18,2026-12-23,3,NMLBBL,Microfinance,Broker,443.7,434.9,-1.98,34.7,38.3,31.6,36.0,Steady / Defensive,Pending,
+Live,2026-12-18,2026-12-23,3,SAPIL,Manufacturing And Processing,Trend,799.9,838.0,4.76,46.3,36.0,28.3,33.3,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,NIMB,Commercial Banks,Broker,218.7,222.7,1.83,27.6,37.8,24.6,33.2,Steady / Defensive,Pending,
+Live,2026-12-18,2026-12-23,3,ECL,Manufacturing And Processing,Trend,917.5,924.0,0.71,45.6,35.4,28.0,32.8,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,TTL,Others,Trend,491.0,506.5,3.16,41.8,31.3,32.3,31.6,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,NABBC,Development Banks,Master,548.0,533.0,-2.74,39.5,24.8,40.1,30.2,High-Volatility Movers,Pending,
+Live,2026-12-18,2026-12-23,3,HLBSL,Microfinance,Master,766.0,760.0,-0.78,39.6,25.3,37.4,29.5,Low-Liquidity / Thinly Traded,Pending,
+Live,2026-12-18,2026-12-23,3,MKCL,Others,Trend,518.0,509.9,-1.56,41.5,23.1,27.9,24.8,Mid-Cap Balanced #6,Pending,
+Live,2026-12-18,2026-12-23,3,NICA,Commercial Banks,Trend,246.5,250.5,1.62,42.4,20.8,29.1,23.7,Mid-Cap Balanced #6,Pending,
+2026 Validation,2026-12-16,2026-12-23,5,PURE,Others,"Combined, Broker, Master, Trend",635.0,620.3,-2.31,43.8,40.3,51.0,44.0,High-Volatility Movers,Wrong,Low AI score (44%)
+2026 Validation,2026-12-16,2026-12-23,5,ULBSL,Microfinance,"Combined, Broker, Master",2448.0,2544.1,3.93,31.9,38.0,45.9,40.8,High-Volatility Movers,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,KBLPO,Unknown,"Combined, Trend",99.0,100.0,1.01,38.0,,,38.0,New / Unclustered,Wrong,No broker data (Model 1 only); Low AI score (38%); Flat/small gain (+1.0%)
+2026 Validation,2026-12-16,2026-12-23,5,UNLB,Microfinance,"Combined, Broker",1119.9,1056.0,-5.71,33.4,37.9,37.5,37.8,Low-Liquidity / Thinly Traded,Wrong,Low AI score (38%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,USHL,Hydro Power,"Combined, Broker",458.0,465.0,1.53,36.9,35.8,37.8,36.5,Mid-Cap Balanced #6,Wrong,Low AI score (36%); Volume dried up; Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,GMFIL,Finance,"Combined, Broker",378.7,367.0,-3.09,30.2,36.0,36.7,36.2,Mid-Cap Balanced #6,Wrong,Low AI score (36%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,JFL,Finance,"Combined, Broker, Master",243.0,206.5,-15.02,35.9,34.6,38.9,36.1,Mid-Cap Balanced #6,Wrong,Low AI score (36%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,SWASTIK,Microfinance,Combined,1359.0,1360.0,0.07,35.8,,,35.8,High-Turnover Leaders,Wrong,No broker data (Model 1 only); Low AI score (36%); Flat/small gain (+0.1%)
+2026 Validation,2026-12-16,2026-12-23,5,MCHL,Hydro Power,"Combined, Master",242.0,244.7,1.12,34.1,30.6,44.1,35.3,Mid-Cap Balanced #6,Wrong,Low AI score (35%); Flat/small gain (+1.1%)
+2026 Validation,2026-12-16,2026-12-23,5,SPC,Hydro Power,"Combined, Broker, Master",432.0,420.0,-2.78,33.1,32.3,38.9,34.6,Mid-Cap Balanced #6,Wrong,Low AI score (35%); Volume dried up; Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,UMRH,Hydro Power,Broker,456.0,452.1,-0.86,35.3,33.1,36.0,34.1,Steady / Defensive,Wrong,Low AI score (34%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,NABBC,Development Banks,Master,548.9,533.0,-2.9,36.2,30.1,40.8,33.8,High-Volatility Movers,Wrong,Low AI score (34%); Volume dried up
+2026 Validation,2026-12-16,2026-12-23,5,TPKHL,Hydro Power,Broker,412.0,411.1,-0.22,27.6,34.4,31.9,33.5,Mid-Cap Balanced #6,Wrong,Low AI score (34%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,MPFL,Finance,Broker,536.0,524.0,-2.24,33.0,32.7,34.2,33.2,Mid-Cap Balanced #6,Wrong,Low AI score (33%); Volume dried up; Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,NADEP,Microfinance,Master,588.0,576.0,-2.04,37.2,28.5,41.8,33.2,Low-Liquidity / Thinly Traded,Wrong,Low AI score (33%)
+2026 Validation,2026-12-16,2026-12-23,5,OMPL,Manufacturing And Processing,Trend,582.0,595.0,2.23,37.8,31.3,35.2,32.7,Mid-Cap Balanced #6,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,SAPIL,Manufacturing And Processing,Trend,810.0,838.0,3.46,47.0,30.2,33.1,31.2,High-Volatility Movers,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,NWCL,Others,Trend,375.0,366.0,-2.4,39.9,28.7,35.6,31.1,Mid-Cap Balanced #6,Wrong,Low AI score (31%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,CYCL,Microfinance,Trend,1019.0,1000.0,-1.86,37.9,28.2,35.3,30.7,Mid-Cap Balanced #6,Wrong,Low AI score (31%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,JHAPA,Others,"Master, Trend",761.7,780.0,2.4,38.6,24.8,41.6,30.7,High-Volatility Movers,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,BJHL,Hydro Power,Master,476.5,498.0,4.51,33.2,25.8,38.7,30.3,High-Volatility Movers,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,CREST,Life Insurance,Trend,864.0,768.0,-11.11,39.9,27.4,35.2,30.1,High-Volatility Movers,Wrong,Low AI score (30%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,MKCL,Others,Trend,522.0,509.9,-2.32,41.0,24.7,34.1,28.0,Mid-Cap Balanced #6,Wrong,Low AI score (28%); Broker selling pressure
+2026 Validation,2026-12-16,2026-12-23,5,NICA,Commercial Banks,Master,244.2,250.5,2.58,36.9,18.8,40.9,26.5,Mid-Cap Balanced #6,Correct,
+2026 Validation,2026-12-16,2026-12-23,5,CFCL,Finance,Trend,510.5,509.8,-0.14,38.5,16.9,30.8,21.8,High-Volatility Movers,Wrong,Low AI score (22%); Volume dried up; Broker selling pressure
 2026 Validation,2026-12-15,2026-12-22,5,HLBSL,Microfinance,"Combined, Broker, Master",766.0,759.0,-0.91,36.1,43.8,46.9,44.9,Low-Liquidity / Thinly Traded,Wrong,Low AI score (45%)
 2026 Validation,2026-12-15,2026-12-22,5,JFL,Finance,"Combined, Broker, Master, Trend",243.1,232.0,-4.57,37.3,42.3,49.6,44.9,Mid-Cap Balanced #6,Wrong,Low AI score (45%); Broker selling pressure
 2026 Validation,2026-12-15,2026-12-22,5,KBSH,Hydro Power,"Combined, Broker",750.0,738.6,-1.52,33.8,41.3,42.3,41.6,Mid-Cap Balanced #6,Wrong,Low AI score (42%)
@@ -284,30 +319,3 @@ Live,2026-12-18,2026-12-22,2,NICA,Commercial Banks,Trend,246.5,246.1,-0.16,42.4,
 2026 Validation,2026-12-03,2026-12-10,5,JSLBB,Microfinance,Master,818.7,778.1,-4.96,35.0,26.1,44.5,32.5,Low-Liquidity / Thinly Traded,Wrong,Low AI score (32%); Broker selling pressure
 2026 Validation,2026-12-03,2026-12-10,5,SOPL,Manufacturing And Processing,Trend,540.5,510.3,-5.59,38.6,31.0,31.2,31.1,Mid-Cap Balanced #6,Wrong,Low AI score (31%); Broker selling pressure
 2026 Validation,2026-12-03,2026-12-10,5,ECL,Manufacturing And Processing,Trend,994.8,972.5,-2.24,36.5,30.4,30.7,30.5,High-Volatility Movers,Wrong,Low AI score (30%)
-2026 Validation,2026-12-02,2026-12-09,5,SNORL,Hydro Power,"Combined, Broker",668.0,686.0,2.69,34.5,41.2,37.6,39.9,High-Volatility Movers,Correct,
-2026 Validation,2026-12-02,2026-12-09,5,CZBILP,Unknown,"Combined, Trend",123.0,,,39.8,,,39.8,New / Unclustered,No Trade,
-2026 Validation,2026-12-02,2026-12-09,5,GMFBS,Microfinance,"Combined, Broker",915.0,913.7,-0.14,35.7,38.7,41.0,39.5,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (40%); Volume dried up
-2026 Validation,2026-12-02,2026-12-09,5,JHAPA,Others,"Combined, Broker, Master",782.0,771.0,-1.41,35.2,36.2,45.3,39.4,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (39%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,CYCL,Microfinance,"Combined, Broker",1044.0,1057.2,1.26,35.7,39.6,38.0,39.0,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (39%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,SHLB,Microfinance,"Combined, Broker",1169.0,1230.0,5.22,35.0,36.8,41.4,38.4,Low-Liquidity / Thinly Traded,Correct,
-2026 Validation,2026-12-02,2026-12-09,5,MMKJL,Hydro Power,"Combined, Broker, Master",395.0,394.0,-0.25,28.0,35.0,43.4,37.9,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (38%)
-2026 Validation,2026-12-02,2026-12-09,5,NMIC,Non Life Insurance,"Combined, Master, Trend",665.7,655.9,-1.47,36.9,31.8,48.4,37.6,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (38%)
-2026 Validation,2026-12-02,2026-12-09,5,SLBSL,Microfinance,"Combined, Broker",748.9,756.0,0.95,35.0,37.2,38.0,37.5,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (38%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,SWASTIK,Microfinance,"Combined, Broker",1327.0,1370.0,3.24,35.3,35.4,41.0,37.4,High-Turnover Leaders,Correct,
-2026 Validation,2026-12-02,2026-12-09,5,DLBS,Microfinance,Master,970.0,975.0,0.52,34.9,33.3,43.8,37.0,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (37%); Flat/small gain (+0.5%)
-2026 Validation,2026-12-02,2026-12-09,5,SAPIL,Manufacturing And Processing,Broker,865.0,977.4,12.99,36.5,36.4,37.5,36.8,High-Volatility Movers,Correct,
-2026 Validation,2026-12-02,2026-12-09,5,MHL,Hydro Power,Master,525.7,527.0,0.25,34.7,32.8,43.9,36.7,Steady / Defensive,Wrong,Market fell (-1.2%); Low AI score (37%); Flat/small gain (+0.2%)
-2026 Validation,2026-12-02,2026-12-09,5,PURE,Others,Master,678.0,680.0,0.29,36.7,33.4,42.7,36.7,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (37%); Flat/small gain (+0.3%)
-2026 Validation,2026-12-02,2026-12-09,5,JSLBB,Microfinance,Trend,820.0,782.0,-4.63,37.6,34.3,41.0,36.6,Low-Liquidity / Thinly Traded,Wrong,Market fell (-1.2%); Low AI score (37%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,MKCL,Others,Trend,625.0,542.1,-13.26,42.8,34.6,38.8,36.1,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (36%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,UMRH,Hydro Power,Broker,496.2,475.5,-4.17,22.7,37.0,33.2,35.7,Steady / Defensive,Wrong,Market fell (-1.2%); Low AI score (36%); Volume dried up
-2026 Validation,2026-12-02,2026-12-09,5,BJHL,Hydro Power,Trend,500.0,474.0,-5.2,37.4,33.8,37.2,35.0,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (35%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,NWCL,Others,Master,425.0,387.9,-8.73,36.4,31.2,42.0,35.0,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (35%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,ECL,Manufacturing And Processing,Trend,1020.0,928.0,-9.02,39.3,34.1,32.9,33.7,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (34%); Volume dried up
-2026 Validation,2026-12-02,2026-12-09,5,SAPDBL,Development Banks,Master,551.1,545.0,-1.11,29.4,28.9,42.0,33.5,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (34%)
-2026 Validation,2026-12-02,2026-12-09,5,CORBL,Development Banks,Master,659.0,593.0,-10.02,33.9,27.6,42.7,32.9,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (33%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,MLBS,Microfinance,Master,899.9,885.0,-1.66,32.9,26.7,41.9,32.0,Low-Liquidity / Thinly Traded,Wrong,Market fell (-1.2%); Low AI score (32%)
-2026 Validation,2026-12-02,2026-12-09,5,SOPL,Manufacturing And Processing,Trend,553.5,501.0,-9.49,36.7,26.1,28.1,26.8,Mid-Cap Balanced #6,Wrong,Market fell (-1.2%); Low AI score (27%); Broker selling pressure
-2026 Validation,2026-12-02,2026-12-09,5,CKHL,Hydro Power,Trend,400.0,396.8,-0.8,37.3,19.7,32.9,24.3,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (24%); Volume dried up
-2026 Validation,2026-12-02,2026-12-09,5,SGHC,Hydro Power,Trend,360.1,358.0,-0.58,37.0,19.9,32.5,24.3,High-Volatility Movers,Wrong,Market fell (-1.2%); Low AI score (24%)
-2026 Validation,2026-12-02,2026-12-09,5,BENH,Hydro Power,Trend,710.0,698.0,-1.69,39.1,19.5,24.4,21.2,New / Unclustered,Wrong,Market fell (-1.2%); Low AI score (21%); Broker selling pressure

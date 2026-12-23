@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-22T17:01:05.059824Z",
-  "latest_market_date": "2026-12-22",
+  "updated_at": "2026-12-23T11:53:42.199146Z",
+  "latest_market_date": "2026-12-23",
   "rules": {
     "starting_capital": 100000.0,
     "lot_size": 10,
@@ -13,13 +13,13 @@
   "live": {
     "starting_capital": 100000.0,
     "start_date": "2026-12-18",
-    "latest_date": "2026-12-22",
-    "total_equity": 99184.69,
+    "latest_date": "2026-12-23",
+    "total_equity": 98850.69,
     "available_cash": 59984.69,
     "pending_cash": 0,
-    "holdings_value": 39200.0,
-    "net_pnl": -815.31,
-    "net_return_pct": -0.82,
+    "holdings_value": 38866.0,
+    "net_pnl": -1149.31,
+    "net_return_pct": -1.15,
     "total_fees_paid": 199.31,
     "total_cgt_paid": 0.0,
     "total_trades": 2,
@@ -54,6 +54,13 @@
         "available_cash": 59984.69,
         "pending_cash": 0,
         "holdings_value": 39200.0
+      },
+      {
+        "date": "2026-12-23",
+        "total_equity": 98850.69,
+        "available_cash": 59984.69,
+        "pending_cash": 0,
+        "holdings_value": 38866.0
       }
     ]
   },

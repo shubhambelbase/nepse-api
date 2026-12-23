@@ -1,4 +1,4 @@
-# NEPSE Daily Market Summary (2026-12-22)
+# NEPSE Daily Market Summary (2026-12-23)
 
 Market status: **CLOSE**
 
@@ -6,74 +6,74 @@ Market status: **CLOSE**
 
 | Index | Value | Change | Change % | High | Low |
 |-------|------:|-------:|---------:|-----:|----:|
-| Sensitive Index | 472.13 | 2.08 | 0.44% | 474.23 | 470.42 |
-| NEPSE Index | 2,561.23 | 7.52 | 0.29% | 2,568.76 | 2,550.72 |
-| Float Index | 179.26 | 0.57 | 0.31% | 179.83 | 178.51 |
-| Sensitive Float Index | 160.54 | 0.70 | 0.44% | 161.25 | 159.95 |
+| Sensitive Index | 474.21 | 2.44 | 0.51% | 476.72 | 473.95 |
+| NEPSE Index | 2,568.76 | 4.82 | 0.18% | 2,579.54 | 2,564.76 |
+| Float Index | 179.83 | 0.63 | 0.35% | 180.66 | 179.58 |
+| Sensitive Float Index | 161.25 | 1.03 | 0.63% | 162.28 | 161.13 |
 
 ## Market Overview
 
 | Metric | Value |
 |--------|------:|
-| Total Turnover (Rs.) | 3,534,627,460.84 |
-| Total Traded Shares | 9,853,977 |
-| Total Transactions | 37,707 |
-| Total Scrips Traded | 362 |
-| Total Market Cap (Rs.) | 4,429,628,202,555.50 |
-| Float Market Cap (Rs.) | 1,525,532,532,826.40 |
-| Advancing Stocks | 166 |
-| Declining Stocks | 175 |
-| Unchanged Stocks | 21 |
+| Total Turnover (Rs.) | 4,313,789,305.02 |
+| Total Traded Shares | 12,607,420 |
+| Total Transactions | 42,339 |
+| Total Scrips Traded | 358 |
+| Total Market Cap (Rs.) | 4,437,952,610,139.80 |
+| Float Market Cap (Rs.) | 1,530,958,657,271.30 |
+| Advancing Stocks | 142 |
+| Declining Stocks | 188 |
+| Unchanged Stocks | 28 |
 
 ## Top Gainers
 
 | Symbol | LTP | Change | Change % | Volume |
 |--------|----:|-------:|---------:|-------:|
-| SAPIL | 839.40 | 51.60 | 6.55% | 14,633 |
-| EBLD91 | 1,250.00 | 69.00 | 5.84% | 240 |
-| RBBF40 | 9.46 | 0.45 | 4.99% | 8,428 |
-| ANLB | 5,049.00 | 198.90 | 4.10% | 1,952 |
-| VLUCL | 311.00 | 11.00 | 3.67% | 227,348 |
-| NMBUR93/94 | 995.00 | 35.00 | 3.65% | 199 |
+| BGWT | 467.00 | 27.10 | 6.16% | 8,688 |
+| LSH12 | 9.38 | 0.33 | 3.65% | 2,400 |
+| GBILD86/87 | 1,184.50 | 34.50 | 3.00% | 190 |
+| LBBLD89 | 1,344.00 | 39.00 | 2.99% | 175 |
+| NICBF | 9.34 | 0.27 | 2.98% | 200 |
+| JSLBB | 779.00 | 22.00 | 2.91% | 813 |
 
 ## Top Losers
 
 | Symbol | LTP | Change | Change % | Volume |
 |--------|----:|-------:|---------:|-------:|
-| SLBSL | 690.00 | -22.00 | -3.09% | 858 |
-| RMF2 | 9.23 | -0.27 | -2.84% | 100 |
-| CREST | 794.00 | -23.00 | -2.82% | 13,684 |
-| LBBLD89 | 1,305.00 | -37.70 | -2.81% | 25 |
-| NIBLSTF | 8.65 | -0.25 | -2.81% | 3,300 |
-| NIFRAUR85/86 | 1,070.00 | -30.00 | -2.73% | 25 |
+| SINDU | 333.20 | -58.80 | -15.00% | 154,110 |
+| JFL | 206.50 | -25.50 | -10.99% | 112,357 |
+| SMB | 1,601.00 | -97.40 | -5.73% | 2,524 |
+| EBLD91 | 1,185.00 | -65.00 | -5.20% | 175 |
+| ANLB | 4,843.10 | -205.90 | -4.08% | 3,986 |
+| JBLB | 1,065.00 | -38.00 | -3.45% | 13,899 |
 
 ## Top Turnover
 
 | Symbol | Close | Turnover (Rs.) | Volume | Change % |
 |--------|------:|---------------:|-------:|---------:|
-| SAHAS | 768.00 | 310,391,730.30 | 399,259 | -0.44% |
-| NIMB | 220.00 | 159,580,597.60 | 733,007 | 1.38% |
-| GBIME | 289.90 | 140,480,832.01 | 489,754 | 1.76% |
-| LSL | 284.00 | 93,737,767.70 | 333,396 | 2.56% |
-| ADBL | 359.80 | 84,428,482.50 | 236,910 | 2.01% |
-| VLUCL | 311.00 | 69,639,228.00 | 227,348 | 3.67% |
+| NIMB | 222.70 | 271,223,426.80 | 1,216,975 | 1.23% |
+| SAHAS | 752.10 | 245,894,126.30 | 324,122 | -2.07% |
+| GBIME | 297.00 | 224,173,035.10 | 762,173 | 2.45% |
+| KBL | 240.80 | 169,770,123.40 | 708,279 | 2.03% |
+| LSL | 291.90 | 152,562,636.00 | 527,526 | 2.78% |
+| ADBL | 362.00 | 133,674,404.80 | 373,123 | 0.61% |
 
 ## Sector Performance
 
 | Sector | Turnover (Rs.) | Volume | Trades | Companies | Top Gainer | Top Loser |
 |--------|---------------:|-------:|-------:|----------:|------------|-----------|
-| Hydro Power | 1,459,468,199.60 | 3,529,062 | 17,383 | 113 | VLUCL | YMHL |
-| Commercial Banks | 962,709,560.11 | 3,392,169 | 5,942 | 156 | EBLD91 | NIBLSTF |
-| Manufacturing And Processing | 222,196,721.60 | 252,221 | 2,921 | 34 | SAPIL | SAIL |
-| Investment | 151,123,588.80 | 311,908 | 1,526 | 9 | CHDC | NIFRAUR85/86 |
-| Finance | 141,601,156.30 | 292,409 | 1,226 | 81 | NFS | RLFL |
-| Development Banks | 136,449,211.50 | 292,418 | 1,263 | 109 | SHINED | LBBLD89 |
-| Microfinance | 123,655,565.69 | 145,029 | 1,899 | 71 | ANLB | SLBSL |
-| Life Insurance | 94,180,910.60 | 197,436 | 1,636 | 22 | RSY | CREST |
-| Others | 81,941,592.40 | 159,392 | 1,397 | 11 | TTL | NWCL |
-| Promoter Share | 53,308,713.10 | 298,881 | 434 | N/A | N/A | N/A |
-| Hotels And Tourism | 40,232,331.80 | 89,389 | 725 | 10 | KDL | CGH |
-| Non Life Insurance | 32,460,101.40 | 69,343 | 624 | 19 | SICL | PRIN |
-| Corporate Debenture | 24,880,003.00 | 22,439 | 163 | N/A | N/A | N/A |
-| Mutual Fund | 7,424,490.34 | 780,086 | 438 | 13 | RBBF40 | RMF2 |
-| Tradings | 2,805,674.70 | 555 | 22 | 5 | BBC | STC |
+| Commercial Banks | 1,542,230,970.70 | 5,691,594 | 9,806 | 156 | LSH12 | EBLD91 |
+| Hydro Power | 1,499,850,229.30 | 3,837,987 | 16,567 | 113 | BGWT | CKHL |
+| Development Banks | 223,847,500.30 | 506,487 | 2,194 | 109 | LBBLD89 | SINDU |
+| Investment | 222,075,761.10 | 415,153 | 1,996 | 9 | NIFRA | ENL |
+| Manufacturing And Processing | 211,597,917.60 | 255,234 | 2,889 | 34 | BNL | OMPL |
+| Life Insurance | 147,168,955.90 | 323,375 | 2,077 | 22 | RNLI | CREST |
+| Microfinance | 137,025,243.50 | 142,437 | 2,160 | 71 | JSLBB | SMB |
+| Finance | 85,828,376.30 | 236,718 | 1,277 | 81 | MPFL | JFL |
+| Others | 69,163,963.80 | 133,725 | 1,255 | 11 | TTL | PURE |
+| Hotels And Tourism | 57,556,469.30 | 124,639 | 723 | 10 | CGH | BANDIPUR |
+| Non Life Insurance | 41,575,979.00 | 80,129 | 646 | 19 | HEI | SICL |
+| Corporate Debenture | 33,601,069.60 | 28,124 | 115 | N/A | N/A | N/A |
+| Promoter Share | 24,755,770.40 | 172,311 | 185 | N/A | N/A | N/A |
+| Tradings | 10,978,904.60 | 1,928 | 23 | 5 | STC | BBC |
+| Mutual Fund | 6,421,555.62 | 645,269 | 322 | 13 | NICBF | RBBF40 |
