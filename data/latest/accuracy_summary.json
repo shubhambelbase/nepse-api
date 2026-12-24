@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-24T16:03:29.306370Z",
+  "updated_at": "2026-12-24T16:40:11.984748Z",
   "latest_market_date": "2026-12-23",
   "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
   "live": {
@@ -71,12 +71,12 @@
     "correct": 39,
     "wrong": 187,
     "win_rate_pct": 17.3,
-    "avg_return_pct": -1.01,
+    "avg_return_pct": -1.02,
     "mistake_breakdown": {
       "Low AI score (<50%)": 187,
-      "Broker selling pressure": 104,
+      "Broker selling pressure": 105,
       "Volume dried up": 52,
-      "Flat (<+2% target)": 44,
+      "Flat (<+2% target)": 43,
       "Market fell >=1%": 22,
       "Overbought pullback": 6,
       "No broker data": 3
@@ -96,10 +96,10 @@
         "total": 100,
         "resolved": 100,
         "pending": 0,
-        "correct": 13,
-        "wrong": 87,
-        "win_rate_pct": 13.0,
-        "avg_return_pct": -1.06,
+        "correct": 12,
+        "wrong": 88,
+        "win_rate_pct": 12.0,
+        "avg_return_pct": -1.17,
         "mistake_breakdown": {}
       },
       "master_model": {

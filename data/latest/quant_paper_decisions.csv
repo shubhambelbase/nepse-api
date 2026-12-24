@@ -50,8 +50,8 @@ SABBL,Development Banks,707.9,4504,0.55,-4.84,,1,50.0,34.65,45.26,51.1,715.74,1.
 SIFC,Finance,432.0,3121,-0.69,-3.79,,1,50.0,32.76,44.63,50.4,436.51,1.04,180.29,1.04,0.46,-0.58,,,0.0,0.0,40,SKIP,Expected 5d return (+0.46%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 HFIN,Hotels And Tourism,461.0,18683,-0.86,1.54,,1,50.0,32.45,44.52,50.3,465.73,1.03,189.02,1.03,0.45,-0.58,8.0,10.0,0.0,0.0,40,SKIP,Expected 5d return (+0.45%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 NYADI,Hydro Power,311.0,2798,-1.58,-0.96,,1,50.0,32.13,44.42,50.2,314.18,1.02,190.68,1.02,0.44,-0.58,,,0.0,0.0,60,SKIP,Expected 5d return (+0.44%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
-SHL,Hotels And Tourism,463.0,64491,-0.22,-1.07,,1,50.0,32.03,44.38,50.2,467.74,1.02,189.61,1.02,0.44,-0.58,,,0.0,0.0,40,SKIP,Expected 5d return (+0.44%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
 VLUCL,Hydro Power,309.8,64094,-0.39,2.92,,1,50.0,32.03,44.38,50.2,312.97,1.02,190.13,1.02,0.44,-0.58,5.0,7.0,0.0,0.0,60,SKIP,Expected 5d return (+0.44%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
+SHL,Hotels And Tourism,463.0,64491,-0.22,-1.07,,1,50.0,32.03,44.38,50.2,467.74,1.02,189.61,1.02,0.44,-0.58,,,0.0,0.0,40,SKIP,Expected 5d return (+0.44%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
 JBLB,Microfinance,1065.0,13899,-3.45,-10.28,,1,50.0,38.02,46.34,52.2,1078.04,1.22,130.37,1.22,0.63,-0.59,,,0.0,0.0,10,SKIP,Expected 5d return (+0.63%) does not beat 1.22% round-trip NEPSE fees + 0.30% buffer.
 CBBL,Microfinance,860.0,17425,-0.9,-1.51,,1,50.0,32.34,44.49,50.4,868.98,1.04,179.68,1.04,0.45,-0.59,,,0.0,0.0,20,SKIP,Expected 5d return (+0.45%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 SARBTM,Manufacturing And Processing,660.0,11463,-0.75,0.0,,1,50.0,31.51,44.2,50.1,666.64,1.01,199.25,1.01,0.42,-0.59,17.0,19.0,0.0,0.0,30,SKIP,Expected 5d return (+0.42%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
@@ -72,8 +72,8 @@ NADEP,Microfinance,576.0,535,-0.69,-2.04,,1,50.0,31.19,44.09,50.4,582.01,1.04,18
 FMDBL,Microfinance,614.0,5056,-0.84,-2.23,,1,50.0,30.98,44.02,50.3,620.3,1.03,188.86,1.03,0.4,-0.63,,,0.0,0.0,30,SKIP,Expected 5d return (+0.40%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 MPFL,Finance,524.0,5397,1.35,-2.24,,1,50.0,31.72,44.27,50.7,529.62,1.07,168.53,1.07,0.43,-0.64,,,0.0,0.0,30,SKIP,Expected 5d return (+0.43%) does not beat 1.07% round-trip NEPSE fees + 0.30% buffer.
 JSLBB,Microfinance,779.0,813,2.91,-0.14,,1,50.0,31.72,44.27,50.7,787.37,1.07,167.48,1.07,0.43,-0.64,19.0,21.0,0.0,0.0,20,SKIP,Expected 5d return (+0.43%) does not beat 1.07% round-trip NEPSE fees + 0.30% buffer.
-GHL,Hydro Power,295.0,304759,-1.01,-3.59,,1,50.0,30.98,44.02,50.4,298.06,1.04,183.44,1.04,0.4,-0.64,,,0.0,0.0,60,SKIP,Expected 5d return (+0.40%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 GBLBS,Microfinance,592.0,546,-1.33,-2.63,,1,50.0,30.98,44.02,50.4,598.13,1.04,183.89,1.04,0.4,-0.64,,,0.0,0.0,30,SKIP,Expected 5d return (+0.40%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
+GHL,Hydro Power,295.0,304759,-1.01,-3.59,,1,50.0,30.98,44.02,50.4,298.06,1.04,183.44,1.04,0.4,-0.64,,,0.0,0.0,60,SKIP,Expected 5d return (+0.40%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 ILBS,Microfinance,860.0,966,1.18,1.18,,1,50.0,30.88,43.99,50.4,868.98,1.04,179.68,1.04,0.4,-0.64,9.0,11.0,0.0,0.0,20,SKIP,Expected 5d return (+0.40%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 MSLB,Microfinance,1033.3,1006,0.32,-10.07,,1,50.0,36.75,45.94,52.4,1046.1,1.24,127.98,1.24,0.59,-0.65,,,0.0,0.0,10,SKIP,Expected 5d return (+0.59%) does not beat 1.24% round-trip NEPSE fees + 0.30% buffer.
 PCIL,Manufacturing And Processing,514.6,17560,1.5,0.21,,1,50.0,31.82,44.31,50.8,520.15,1.08,166.42,1.08,0.43,-0.65,15.0,17.0,0.0,0.0,30,SKIP,Expected 5d return (+0.43%) does not beat 1.08% round-trip NEPSE fees + 0.30% buffer.
@@ -95,8 +95,8 @@ KAHL,Hydro Power,403.6,22825,-1.54,4.18,,1,50.0,30.25,43.77,50.6,407.89,1.06,171
 YMHL,Hydro Power,421.3,19622,-1.82,3.51,,1,50.0,30.15,43.73,50.5,425.73,1.05,177.07,1.05,0.37,-0.68,5.0,7.0,0.0,0.0,40,SKIP,Expected 5d return (+0.37%) does not beat 1.05% round-trip NEPSE fees + 0.30% buffer.
 BNHC,Hydro Power,255.0,49331,-0.39,-2.56,,1,50.0,29.42,43.47,50.3,257.64,1.04,184.59,1.03,0.35,-0.68,,,0.0,0.0,70,SKIP,Expected 5d return (+0.35%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 TSHL,Hydro Power,315.0,1035,0.16,-2.78,,1,50.0,29.32,43.44,50.2,318.21,1.02,192.47,1.02,0.34,-0.68,,,0.0,0.0,60,SKIP,Expected 5d return (+0.34%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
-NLG,Non Life Insurance,462.8,4560,-1.3,-2.67,,1,50.0,29.11,43.36,50.2,467.54,1.02,189.56,1.02,0.34,-0.68,,,0.0,0.0,40,SKIP,Expected 5d return (+0.34%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
 MABEL,Hydro Power,463.0,1951,-0.22,2.87,,1,50.0,29.11,43.36,50.2,467.74,1.02,189.61,1.02,0.34,-0.68,6.0,8.0,0.0,0.0,40,SKIP,Expected 5d return (+0.34%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
+NLG,Non Life Insurance,462.8,4560,-1.3,-2.67,,1,50.0,29.11,43.36,50.2,467.54,1.02,189.56,1.02,0.34,-0.68,,,0.0,0.0,40,SKIP,Expected 5d return (+0.34%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
 SKHL,Hydro Power,613.9,5034,-0.65,4.23,,1,50.0,29.21,43.4,50.3,620.19,1.02,188.83,1.03,0.34,-0.69,5.0,7.0,0.0,0.0,30,SKIP,Expected 5d return (+0.34%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 VLBS,Microfinance,570.0,898,0.18,-2.23,,1,50.0,29.42,43.47,50.5,575.96,1.05,178.91,1.05,0.35,-0.7,,,0.0,0.0,30,SKIP,Expected 5d return (+0.35%) does not beat 1.05% round-trip NEPSE fees + 0.30% buffer.
 CKHL,Hydro Power,444.1,49233,-3.01,4.74,,1,50.0,29.32,43.44,50.4,448.7,1.04,183.91,1.04,0.34,-0.7,5.0,7.0,0.0,0.0,40,SKIP,Expected 5d return (+0.34%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
@@ -117,8 +117,8 @@ MEHL,Hydro Power,236.2,10208,-1.17,-2.6,,1,50.0,27.86,42.91,50.2,238.61,1.02,192
 NIL,Non Life Insurance,499.0,24378,-2.16,-4.02,,1,50.0,27.24,42.68,50.0,504.01,1.0,200.45,1.0,0.27,-0.73,,,0.0,0.0,40,SKIP,Expected 5d return (+0.27%) does not beat 1.00% round-trip NEPSE fees + 0.30% buffer.
 APHL,Hydro Power,534.9,4956,-2.21,2.47,,1,50.0,29.0,43.33,50.7,540.6,1.07,170.99,1.07,0.33,-0.74,7.0,9.0,0.0,0.0,30,SKIP,Expected 5d return (+0.33%) does not beat 1.07% round-trip NEPSE fees + 0.30% buffer.
 MLBL,Development Banks,343.0,13614,0.56,0.0,,1,50.0,28.48,43.14,50.5,346.59,1.05,179.31,1.05,0.31,-0.74,,,0.0,0.0,50,SKIP,Expected 5d return (+0.31%) does not beat 1.05% round-trip NEPSE fees + 0.30% buffer.
-UMRH,Hydro Power,452.1,1976,-1.07,-0.86,,1,50.0,27.86,42.91,50.3,456.76,1.03,186.32,1.03,0.29,-0.74,,,0.0,0.0,40,SKIP,Expected 5d return (+0.29%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 DHPL,Hydro Power,256.5,850,-0.97,-3.54,,1,50.0,27.86,42.91,50.3,259.15,1.03,185.37,1.03,0.29,-0.74,,,0.0,0.0,70,SKIP,Expected 5d return (+0.29%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
+UMRH,Hydro Power,452.1,1976,-1.07,-0.86,,1,50.0,27.86,42.91,50.3,456.76,1.03,186.32,1.03,0.29,-0.74,,,0.0,0.0,40,SKIP,Expected 5d return (+0.29%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 BPCL,Hydro Power,641.8,42682,-0.88,-3.78,,1,50.0,27.24,42.68,50.1,648.3,1.01,195.14,1.01,0.27,-0.74,,,0.0,0.0,30,SKIP,Expected 5d return (+0.27%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
 SHPC,Hydro Power,507.1,37410,0.04,-1.23,,1,50.0,29.0,43.33,50.8,512.59,1.08,164.72,1.08,0.33,-0.75,,,0.0,0.0,30,SKIP,Expected 5d return (+0.33%) does not beat 1.08% round-trip NEPSE fees + 0.30% buffer.
 SONA,Manufacturing And Processing,411.4,26937,0.34,-1.46,,1,50.0,28.38,43.1,50.6,415.75,1.06,174.07,1.06,0.31,-0.75,,,0.0,0.0,40,SKIP,Expected 5d return (+0.31%) does not beat 1.06% round-trip NEPSE fees + 0.30% buffer.
@@ -181,8 +181,8 @@ DOLTI,Hydro Power,321.9,12003,0.28,-1.26,,1,50.0,22.2,40.7,50.1,325.16,1.01,195.
 MBL,Commercial Banks,284.8,141705,1.79,1.68,,1,50.0,21.89,40.58,50.0,287.66,1.0,200.27,1.0,0.06,-0.94,11.0,13.0,0.0,0.0,70,SKIP,Expected 5d return (+0.06%) does not beat 1.00% round-trip NEPSE fees + 0.30% buffer.
 RFPL,Hydro Power,368.0,43531,-0.27,-2.88,,1,50.0,22.51,40.83,50.3,371.77,1.02,188.71,1.03,0.08,-0.95,,,0.0,0.0,50,SKIP,Expected 5d return (+0.08%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 PHCL,Hydro Power,368.3,107972,0.11,-2.2,,1,50.0,22.4,40.79,50.3,372.08,1.03,188.82,1.03,0.08,-0.95,,,0.0,0.0,50,SKIP,Expected 5d return (+0.08%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
-SCB,Commercial Banks,648.0,13552,1.09,0.31,,1,50.0,21.89,40.58,50.1,654.55,1.01,196.54,1.01,0.06,-0.95,,,0.0,0.0,30,SKIP,Expected 5d return (+0.06%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
 NRM,Others,276.7,5362,-0.07,-0.18,,1,50.0,21.89,40.58,50.1,279.5,1.01,196.0,1.01,0.06,-0.95,,,0.0,0.0,70,SKIP,Expected 5d return (+0.06%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
+SCB,Commercial Banks,648.0,13552,1.09,0.31,,1,50.0,21.89,40.58,50.1,654.55,1.01,196.54,1.01,0.06,-0.95,,,0.0,0.0,30,SKIP,Expected 5d return (+0.06%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
 SMH,Hydro Power,587.0,11144,-0.34,0.69,,1,50.0,22.51,40.83,50.4,593.09,1.04,182.76,1.04,0.08,-0.96,,,0.0,0.0,30,SKIP,Expected 5d return (+0.08%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 LSL,Commercial Banks,291.9,527526,2.78,4.36,,1,50.0,22.4,40.79,50.4,294.93,1.04,182.03,1.04,0.08,-0.96,5.0,7.0,0.0,0.0,60,SKIP,Expected 5d return (+0.08%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
 PCBL,Commercial Banks,279.0,356661,1.45,2.2,,1,50.0,21.69,40.49,50.1,281.82,1.01,197.23,1.01,0.05,-0.96,9.0,11.0,0.0,0.0,70,SKIP,Expected 5d return (+0.05%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
@@ -213,8 +213,8 @@ NMB,Commercial Banks,287.0,151333,1.23,1.41,,1,50.0,20.17,39.82,50.4,290.0,1.05,
 MHNL,Hydro Power,272.0,12444,1.87,-1.02,,1,50.0,19.76,39.64,50.2,274.76,1.01,193.52,1.02,-0.04,-1.06,,,0.0,0.0,70,SKIP,Expected 5d return (-0.04%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
 SNLI,Life Insurance,417.0,18439,0.0,0.97,,1,50.0,20.17,39.82,50.5,421.39,1.05,175.76,1.05,-0.02,-1.07,,,0.0,0.0,40,SKIP,Expected 5d return (-0.02%) does not beat 1.05% round-trip NEPSE fees + 0.30% buffer.
 RNLI,Life Insurance,443.0,64056,2.55,0.0,,1,50.0,19.86,39.69,50.4,447.59,1.04,183.59,1.04,-0.03,-1.07,,,0.0,0.0,40,SKIP,Expected 5d return (-0.03%) does not beat 1.04% round-trip NEPSE fees + 0.30% buffer.
-HDHPC,Hydro Power,203.0,62248,0.64,-0.68,,1,50.0,19.76,39.64,50.3,205.09,1.03,187.75,1.03,-0.04,-1.07,,,0.0,0.0,90,SKIP,Expected 5d return (-0.04%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 MEL,Hydro Power,204.0,9559,-0.2,-2.16,,1,50.0,19.76,39.64,50.3,206.09,1.02,188.4,1.03,-0.04,-1.07,,,0.0,0.0,90,SKIP,Expected 5d return (-0.04%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
+HDHPC,Hydro Power,203.0,62248,0.64,-0.68,,1,50.0,19.76,39.64,50.3,205.09,1.03,187.75,1.03,-0.04,-1.07,,,0.0,0.0,90,SKIP,Expected 5d return (-0.04%) does not beat 1.03% round-trip NEPSE fees + 0.30% buffer.
 CHL,Hydro Power,246.0,13013,0.04,0.04,,1,50.0,19.15,39.36,50.1,248.48,1.01,198.34,1.01,-0.06,-1.07,,,0.0,0.0,80,SKIP,Expected 5d return (-0.06%) does not beat 1.01% round-trip NEPSE fees + 0.30% buffer.
 ALICL,Life Insurance,413.0,62301,-0.48,-0.96,,1,50.0,20.06,39.78,50.6,417.36,1.06,174.55,1.06,-0.02,-1.08,,,0.0,0.0,40,SKIP,Expected 5d return (-0.02%) does not beat 1.06% round-trip NEPSE fees + 0.30% buffer.
 HURJA,Hydro Power,270.5,62501,1.31,-1.28,,1,50.0,19.25,39.41,50.2,273.25,1.02,192.74,1.02,-0.06,-1.08,,,0.0,0.0,70,SKIP,Expected 5d return (-0.06%) does not beat 1.02% round-trip NEPSE fees + 0.30% buffer.
