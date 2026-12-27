@@ -6,21 +6,21 @@ Educational research signals across 358 traded stocks. Not financial advice.
 
 | Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Master Prob | Group |
 |--------|--------|------:|-----:|-----------:|------------:|------------:|-------|
-| KBLPO | Unknown | 100.00 | +1.01% | 44.8% | N/A | N/A | New / Unclustered |
-| CREST | Life Insurance | 768.00 | -3.27% | 43.1% | N/A | N/A | High-Volatility Movers |
-| NICA | Commercial Banks | 250.50 | +1.79% | 41.6% | N/A | N/A | Mid-Cap Balanced #6 |
-| CORBL | Development Banks | 619.90 | -1.76% | 41.4% | N/A | N/A | High-Volatility Movers |
-| USLB | Microfinance | 776.00 | -1.40% | 40.5% | N/A | N/A | Mid-Cap Balanced #6 |
-| PURE | Others | 620.30 | -1.52% | 39.9% | N/A | N/A | High-Volatility Movers |
-| ECL | Manufacturing And Processing | 924.00 | +1.76% | 39.7% | N/A | N/A | High-Volatility Movers |
-| NWCL | Others | 366.00 | -0.54% | 39.2% | N/A | N/A | Mid-Cap Balanced #6 |
-| GLBSL | Microfinance | 1256.00 | -1.10% | 38.8% | N/A | N/A | Low-Liquidity / Thinly Traded |
-| JFL | Finance | 206.50 | -10.99% | 38.8% | N/A | N/A | Mid-Cap Balanced #6 |
-| JBLB | Microfinance | 1065.00 | -3.45% | 38.7% | N/A | N/A | Steady / Defensive |
-| DDBL | Microfinance | 761.00 | -0.03% | 38.6% | N/A | N/A | Steady / Defensive |
-| AVYAN | Microfinance | 879.00 | -0.68% | 38.1% | N/A | N/A | Mid-Cap Balanced #6 |
-| MKCL | Others | 509.90 | -1.18% | 37.7% | N/A | N/A | Mid-Cap Balanced #6 |
-| MSLB | Microfinance | 1033.30 | +0.32% | 37.5% | N/A | N/A | Mid-Cap Balanced #6 |
+| UNLB | Microfinance | 1056.00 | -3.02% | 34.8% | 43.2% | 40.1% | Low-Liquidity / Thinly Traded |
+| MLBS | Microfinance | 847.10 | -2.07% | 35.5% | 42.9% | 38.5% | Low-Liquidity / Thinly Traded |
+| USLB | Microfinance | 776.00 | -1.40% | 40.5% | 40.1% | 42.8% | Mid-Cap Balanced #6 |
+| DLBS | Microfinance | 910.00 | -2.15% | 35.6% | 41.1% | 36.8% | High-Volatility Movers |
+| MKHL | Hydro Power | 468.00 | -2.28% | 35.6% | 40.5% | 36.2% | Mid-Cap Balanced #6 |
+| NHDL | Hydro Power | 580.00 | -0.85% | 33.8% | 38.9% | 37.6% | Steady / Defensive |
+| NUBL | Microfinance | 543.00 | -1.40% | 35.8% | 39.4% | 36.2% | Steady / Defensive |
+| GLBSL | Microfinance | 1256.00 | -1.10% | 38.8% | 37.6% | 38.4% | Low-Liquidity / Thinly Traded |
+| SMB | Microfinance | 1601.00 | -5.73% | 36.3% | 39.6% | 34.4% | Low-Liquidity / Thinly Traded |
+| SMATA | Microfinance | 540.00 | +0.00% | 37.4% | 37.5% | 37.5% | Steady / Defensive |
+| MSLB | Microfinance | 1033.30 | +0.32% | 37.5% | 38.2% | 35.6% | Mid-Cap Balanced #6 |
+| AVYAN | Microfinance | 879.00 | -0.68% | 38.1% | 37.3% | 36.7% | Mid-Cap Balanced #6 |
+| GMLI | Life Insurance | 743.00 | -0.93% | 35.8% | 37.2% | 36.3% | Mid-Cap Balanced #6 |
+| CORBL | Development Banks | 619.90 | -1.76% | 41.4% | 36.6% | 36.4% | High-Volatility Movers |
+| DDBL | Microfinance | 761.00 | -0.03% | 38.6% | 36.3% | 36.5% | Steady / Defensive |
 
 ## Unusual Volume and Activity Alerts (Model 2)
 
@@ -44,7 +44,20 @@ Educational research signals across 358 traded stocks. Not financial advice.
 
 ## Broker Accumulation Signals (Model 3)
 
-No sufficient floor sheet data for broker signals today.
+| Symbol | Sector | Close | Buyer-Seller Imbalance | Broker Up Prob |
+|--------|--------|------:|-----------------------:|---------------:|
+| UNLB | Microfinance | 1056.00 | +0.000 | 43.2% |
+| MLBS | Microfinance | 847.10 | -0.091 | 42.9% |
+| DLBS | Microfinance | 910.00 | +0.000 | 41.1% |
+| MKHL | Hydro Power | 468.00 | -0.326 | 40.5% |
+| USLB | Microfinance | 776.00 | +0.022 | 40.1% |
+| SMB | Microfinance | 1601.00 | -0.453 | 39.6% |
+| NUBL | Microfinance | 543.00 | -0.264 | 39.4% |
+| NHDL | Hydro Power | 580.00 | -0.212 | 38.9% |
+| MSLB | Microfinance | 1033.30 | -0.025 | 38.2% |
+| GLBSL | Microfinance | 1256.00 | -0.417 | 37.6% |
+| SMATA | Microfinance | 540.00 | -0.066 | 37.5% |
+| AVYAN | Microfinance | 879.00 | -0.201 | 37.3% |
 
 ## Behavior Group Breakdown (Model 4)
 
