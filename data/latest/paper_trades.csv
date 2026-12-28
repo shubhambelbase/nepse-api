@@ -1,8 +1,8 @@
 mode,trade_id,action,trade_date,symbol,sector,kitta,price,gross_amount,broker_fee,sebon_fee,dp_fee,cgt_tax,total_charges,net_cash_flow,settlement_date,settlement_days,settlement_status,ai_score,reason,realized_pnl,realized_pnl_pct
-Live,L-006,BUY,2026-12-28,CREST,Life Insurance,30,749.0,22470.0,80.89,3.37,25.0,0.0,109.26,-22579.26,T+2 trading days,2,Demat Lock (0/2d),38.0,AI Score 38.0% · Regular 10-kitta lot,,
-Live,L-005,BUY,2026-12-28,USLB,Microfinance,30,693.1,20793.0,74.85,3.12,25.0,0.0,102.97,-20895.97,T+2 trading days,2,Demat Lock (0/2d),38.9,AI Score 38.9% · Regular 10-kitta lot,,
-Live,L-004,SELL,2026-12-28,MSLB,Microfinance,20,1008.0,20160.0,72.58,3.02,25.0,0.0,100.6,20059.4,T+2 trading days,2,Pending Cash (0/2d),33.9,Stop-loss triggered (-5.9% net after fees),-1261.16,-5.92
-Live,L-003,SELL,2026-12-28,DLBS,Microfinance,20,900.0,18000.0,64.8,2.7,25.0,0.0,92.5,17907.5,T+2 trading days,2,Pending Cash (0/2d),26.5,Stop-loss triggered (-4.2% net after fees),-787.25,-4.21
+Live,L-006,BUY,2026-12-28,MLBS,Microfinance,30,811.0,24330.0,87.59,3.65,25.0,0.0,116.24,-24446.24,T+2 trading days,2,Demat Lock (0/2d),44.5,AI 44.5% (Broker 44.9% / Master 43.8%),,
+Live,L-005,BUY,2026-12-28,CREST,Life Insurance,30,749.0,22470.0,80.89,3.37,25.0,0.0,109.26,-22579.26,T+2 trading days,2,Demat Lock (0/2d),45.2,AI 45.2% (Broker 52.6% / Master 31.5%),,
+Live,L-004,SELL,2026-12-28,MSLB,Microfinance,20,1008.0,20160.0,72.58,3.02,25.0,0.0,100.6,20059.4,T+2 trading days,2,Pending Cash (0/2d),39.6,Stop-loss triggered (-5.9% net after fees),-1261.16,-5.92
+Live,L-003,SELL,2026-12-28,DLBS,Microfinance,20,900.0,18000.0,64.8,2.7,25.0,0.0,92.5,17907.5,T+2 trading days,2,Pending Cash (0/2d),35.0,Stop-loss triggered (-4.2% net after fees),-787.25,-4.21
 Live,L-002,BUY,2026-12-18,MSLB,Microfinance,20,1060.8,21216.0,76.38,3.18,25.0,0.0,104.56,-21320.56,2026-12-22,2,Settled in Demat,44.3,AI 44.3% (Broker 49.1% / Master 35.3%),,
 Live,L-001,BUY,2026-12-18,DLBS,Microfinance,20,930.0,18600.0,66.96,2.79,25.0,0.0,94.75,-18694.75,2026-12-22,2,Settled in Demat,44.5,AI 44.5% (Broker 43.9% / Master 45.7%),,
 2026 Replay,2-016,BUY,2026-12-15,JFL,Finance,100,243.1,24310.0,87.52,3.65,25.0,0.0,116.17,-24426.17,2026-12-17,2,Settled in Demat,44.9,AI 44.9% (Broker 42.3% / Master 49.6%),,

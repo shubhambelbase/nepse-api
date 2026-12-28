@@ -6,21 +6,21 @@ Educational research signals across 350 traded stocks. Not financial advice.
 
 | Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Master Prob | Group |
 |--------|--------|------:|-----:|-----------:|------------:|------------:|-------|
-| USLB | Microfinance | 693.10 | -10.68% | 38.9% | N/A | N/A | Mid-Cap Balanced #6 |
-| CREST | Life Insurance | 749.00 | -2.47% | 38.0% | N/A | N/A | High-Volatility Movers |
-| SMFBS | Microfinance | 1218.00 | -7.02% | 37.9% | N/A | N/A | Mid-Cap Balanced #6 |
-| MLBS | Microfinance | 811.00 | -4.26% | 36.6% | N/A | N/A | Low-Liquidity / Thinly Traded |
-| PRIN | Non Life Insurance | 413.00 | -1.95% | 35.8% | N/A | N/A | Steady / Defensive |
-| SAPIL | Manufacturing And Processing | 814.90 | -2.76% | 34.9% | N/A | N/A | High-Volatility Movers |
-| SINDU | Development Banks | 283.30 | -14.98% | 34.4% | N/A | N/A | High-Volatility Movers |
-| MSLB | Microfinance | 1008.00 | -2.45% | 33.9% | N/A | N/A | Mid-Cap Balanced #6 |
-| NABBC | Development Banks | 500.00 | -6.19% | 33.5% | N/A | N/A | High-Volatility Movers |
-| JFL | Finance | 175.60 | -14.96% | 32.4% | N/A | N/A | Mid-Cap Balanced #6 |
-| SABBL | Development Banks | 688.00 | -2.81% | 32.3% | N/A | N/A | High-Volatility Movers |
-| NICA | Commercial Banks | 256.00 | +2.20% | 32.1% | N/A | N/A | Mid-Cap Balanced #6 |
-| AVYAN | Microfinance | 845.00 | -3.87% | 32.1% | N/A | N/A | Mid-Cap Balanced #6 |
-| MLBBL | Microfinance | 823.00 | -10.24% | 31.8% | N/A | N/A | Mid-Cap Balanced #6 |
-| CORBL | Development Banks | 610.00 | -1.60% | 31.6% | N/A | N/A | High-Volatility Movers |
+| CREST | Life Insurance | 749.00 | -2.47% | 38.0% | 52.6% | 31.5% | High-Volatility Movers |
+| MLBS | Microfinance | 811.00 | -4.26% | 36.6% | 44.9% | 43.8% | Low-Liquidity / Thinly Traded |
+| SMFBS | Microfinance | 1218.00 | -7.02% | 37.9% | 44.5% | 38.7% | Mid-Cap Balanced #6 |
+| SABBL | Development Banks | 688.00 | -2.81% | 32.3% | 43.2% | 40.7% | High-Volatility Movers |
+| GBIMESY2 | Commercial Banks | 8.96 | -2.61% | 19.6% | 49.1% | 27.9% | Low-Liquidity / Thinly Traded |
+| GRDBL | Development Banks | 765.00 | -4.14% | 29.8% | 45.0% | 35.2% | Mid-Cap Balanced #6 |
+| NABBC | Development Banks | 500.00 | -6.19% | 33.5% | 42.6% | 37.5% | High-Volatility Movers |
+| NADEP | Microfinance | 559.00 | -2.95% | 28.2% | 48.2% | 26.6% | Low-Liquidity / Thinly Traded |
+| PRIN | Non Life Insurance | 413.00 | -1.95% | 35.8% | 50.3% | 22.2% | Steady / Defensive |
+| UNLB | Microfinance | 991.00 | -6.16% | 30.6% | 44.5% | 30.8% | Low-Liquidity / Thinly Traded |
+| MSLB | Microfinance | 1008.00 | -2.45% | 33.9% | 46.2% | 27.3% | Mid-Cap Balanced #6 |
+| CORBL | Development Banks | 610.00 | -1.60% | 31.6% | 45.9% | 26.6% | High-Volatility Movers |
+| GMFBS | Microfinance | 829.90 | -6.53% | 29.7% | 44.3% | 29.5% | Mid-Cap Balanced #6 |
+| PURE | Others | 609.00 | -1.82% | 27.2% | 44.9% | 27.3% | High-Volatility Movers |
+| RLFL | Finance | 352.00 | -3.32% | 29.8% | 41.3% | 33.4% | Mid-Cap Balanced #6 |
 
 ## Unusual Volume and Activity Alerts (Model 2)
 
@@ -44,7 +44,20 @@ Educational research signals across 350 traded stocks. Not financial advice.
 
 ## Broker Accumulation Signals (Model 3)
 
-No sufficient floor sheet data for broker signals today.
+| Symbol | Sector | Close | Buyer-Seller Imbalance | Broker Up Prob |
+|--------|--------|------:|-----------------------:|---------------:|
+| CREST | Life Insurance | 749.00 | +0.159 | 52.6% |
+| PRIN | Non Life Insurance | 413.00 | +0.024 | 50.3% |
+| GBIMESY2 | Commercial Banks | 8.96 | +0.000 | 49.1% |
+| NADEP | Microfinance | 559.00 | -0.186 | 48.2% |
+| MSLB | Microfinance | 1008.00 | -0.010 | 46.2% |
+| CORBL | Development Banks | 610.00 | +0.038 | 45.9% |
+| GRDBL | Development Banks | 765.00 | -0.005 | 45.0% |
+| SPC | Hydro Power | 413.00 | +0.171 | 44.9% |
+| PURE | Others | 609.00 | +0.130 | 44.9% |
+| MLBS | Microfinance | 811.00 | -0.280 | 44.9% |
+| SMFBS | Microfinance | 1218.00 | -0.407 | 44.5% |
+| UNLB | Microfinance | 991.00 | -0.415 | 44.5% |
 
 ## Behavior Group Breakdown (Model 4)
 

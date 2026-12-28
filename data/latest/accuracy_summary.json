@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-28T13:45:47.415328Z",
+  "updated_at": "2026-12-28T19:42:03.268016Z",
   "latest_market_date": "2026-12-28",
   "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
   "live": {
-    "total": 110,
+    "total": 121,
     "resolved": 0,
-    "pending": 110,
+    "pending": 121,
     "correct": 0,
     "wrong": 0,
     "win_rate_pct": null,
@@ -23,9 +23,9 @@
         "mistake_breakdown": {}
       },
       "broker_model": {
-        "total": 40,
+        "total": 50,
         "resolved": 0,
-        "pending": 40,
+        "pending": 50,
         "correct": 0,
         "wrong": 0,
         "win_rate_pct": null,
@@ -33,9 +33,9 @@
         "mistake_breakdown": {}
       },
       "master_model": {
-        "total": 40,
+        "total": 50,
         "resolved": 0,
-        "pending": 40,
+        "pending": 50,
         "correct": 0,
         "wrong": 0,
         "win_rate_pct": null,
@@ -65,18 +65,18 @@
     }
   },
   "recent_validation": {
-    "total": 233,
-    "resolved": 224,
+    "total": 232,
+    "resolved": 223,
     "pending": 0,
-    "correct": 35,
+    "correct": 34,
     "wrong": 189,
-    "win_rate_pct": 15.6,
-    "avg_return_pct": -1.29,
+    "win_rate_pct": 15.2,
+    "avg_return_pct": -1.3,
     "mistake_breakdown": {
       "Low AI score (<50%)": 189,
-      "Broker selling pressure": 108,
+      "Broker selling pressure": 107,
       "Volume dried up": 51,
-      "Flat (<+2% target)": 42,
+      "Flat (<+2% target)": 43,
       "Market fell >=1%": 22,
       "Overbought pullback": 6,
       "No broker data": 3
@@ -96,10 +96,10 @@
         "total": 100,
         "resolved": 100,
         "pending": 0,
-        "correct": 9,
-        "wrong": 91,
-        "win_rate_pct": 9.0,
-        "avg_return_pct": -1.87,
+        "correct": 10,
+        "wrong": 90,
+        "win_rate_pct": 10.0,
+        "avg_return_pct": -1.76,
         "mistake_breakdown": {}
       },
       "master_model": {
@@ -116,10 +116,10 @@
         "total": 100,
         "resolved": 92,
         "pending": 0,
-        "correct": 18,
-        "wrong": 74,
-        "win_rate_pct": 19.6,
-        "avg_return_pct": -1.44,
+        "correct": 17,
+        "wrong": 75,
+        "win_rate_pct": 18.5,
+        "avg_return_pct": -1.76,
         "mistake_breakdown": {}
       },
       "high_conf_55": {
