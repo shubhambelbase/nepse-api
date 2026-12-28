@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-27T16:25:18.186154Z",
-  "latest_market_date": "2026-12-23",
+  "updated_at": "2026-12-28T13:45:50.353474Z",
+  "latest_market_date": "2026-12-28",
   "rules": {
     "starting_capital": 100000.0,
     "lot_size": 10,
@@ -13,26 +13,43 @@
   "live": {
     "starting_capital": 100000.0,
     "start_date": "2026-12-18",
-    "latest_date": "2026-12-23",
-    "total_equity": 98850.69,
-    "available_cash": 59984.69,
-    "pending_cash": 0,
-    "holdings_value": 38866.0,
-    "net_pnl": -1149.31,
-    "net_return_pct": -1.15,
-    "total_fees_paid": 199.31,
+    "latest_date": "2026-12-28",
+    "total_equity": 97739.36,
+    "available_cash": 16509.46,
+    "pending_cash": 37966.9,
+    "holdings_value": 43263.0,
+    "net_pnl": -2260.64,
+    "net_return_pct": -2.26,
+    "total_fees_paid": 604.64,
     "total_cgt_paid": 0.0,
-    "total_trades": 2,
-    "buy_trades": 2,
-    "sell_trades": 0,
+    "total_trades": 6,
+    "buy_trades": 4,
+    "sell_trades": 2,
     "winning_sells": 0,
-    "losing_sells": 0,
-    "win_rate_pct": null,
-    "avg_hold_days": null,
-    "avg_cash_settle_days": null,
+    "losing_sells": 2,
+    "win_rate_pct": 0.0,
+    "avg_hold_days": 4.0,
+    "avg_cash_settle_days": 2.0,
     "open_positions_count": 2,
-    "pending_cash_count": 0,
-    "pending_settlements": [],
+    "pending_cash_count": 2,
+    "pending_settlements": [
+      {
+        "symbol": "DLBS",
+        "amount": 17907.5,
+        "sell_date": "2026-12-28",
+        "days_elapsed": 0,
+        "days_required": 2,
+        "expected_release": "T+2 trading days"
+      },
+      {
+        "symbol": "MSLB",
+        "amount": 20059.4,
+        "sell_date": "2026-12-28",
+        "days_elapsed": 0,
+        "days_required": 2,
+        "expected_release": "T+2 trading days"
+      }
+    ],
     "equity_curve": [
       {
         "date": "2026-12-18",
@@ -61,6 +78,13 @@
         "available_cash": 59984.69,
         "pending_cash": 0,
         "holdings_value": 38866.0
+      },
+      {
+        "date": "2026-12-28",
+        "total_equity": 97739.36,
+        "available_cash": 16509.46,
+        "pending_cash": 37966.9,
+        "holdings_value": 43263.0
       }
     ]
   },
