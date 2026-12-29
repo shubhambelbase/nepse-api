@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-12-28T20:13:51.832568Z",
-  "latest_market_date": "2026-12-28",
+  "updated_at": "2026-12-29T13:11:22.902887Z",
+  "latest_market_date": "2026-12-29",
   "rules": {
     "starting_capital": 100000.0,
     "lot_size": 10,
@@ -13,13 +13,13 @@
   "live": {
     "starting_capital": 100000.0,
     "start_date": "2026-12-18",
-    "latest_date": "2026-12-28",
-    "total_equity": 97726.09,
+    "latest_date": "2026-12-29",
+    "total_equity": 95836.09,
     "available_cash": 12959.19,
     "pending_cash": 37966.9,
-    "holdings_value": 46800.0,
-    "net_pnl": -2273.91,
-    "net_return_pct": -2.27,
+    "holdings_value": 44910.0,
+    "net_pnl": -4163.91,
+    "net_return_pct": -4.16,
     "total_fees_paid": 617.91,
     "total_cgt_paid": 0.0,
     "total_trades": 6,
@@ -37,7 +37,7 @@
         "symbol": "DLBS",
         "amount": 17907.5,
         "sell_date": "2026-12-28",
-        "days_elapsed": 0,
+        "days_elapsed": 1,
         "days_required": 2,
         "expected_release": "T+2 trading days"
       },
@@ -45,7 +45,7 @@
         "symbol": "MSLB",
         "amount": 20059.4,
         "sell_date": "2026-12-28",
-        "days_elapsed": 0,
+        "days_elapsed": 1,
         "days_required": 2,
         "expected_release": "T+2 trading days"
       }
@@ -85,6 +85,13 @@
         "available_cash": 12959.19,
         "pending_cash": 37966.9,
         "holdings_value": 46800.0
+      },
+      {
+        "date": "2026-12-29",
+        "total_equity": 95836.09,
+        "available_cash": 12959.19,
+        "pending_cash": 37966.9,
+        "holdings_value": 44910.0
       }
     ]
   },

@@ -1,74 +1,74 @@
-# NEPSE AI Market Signals (2026-12-28)
+# NEPSE AI Market Signals (2026-12-29)
 
-Educational research signals across 350 traded stocks. Not financial advice.
+Educational research signals across 359 traded stocks. Not financial advice.
 
 ## Top Upward Trend Candidates (Master + Model 3)
 
 | Symbol | Sector | Close | 1D % | Trend Prob | Broker Prob | Master Prob | Group |
 |--------|--------|------:|-----:|-----------:|------------:|------------:|-------|
-| CREST | Life Insurance | 749.00 | -2.47% | 38.0% | 52.6% | 31.5% | High-Volatility Movers |
-| MLBS | Microfinance | 811.00 | -4.26% | 36.6% | 44.9% | 43.8% | Low-Liquidity / Thinly Traded |
-| SMFBS | Microfinance | 1218.00 | -7.02% | 37.9% | 44.5% | 38.7% | Mid-Cap Balanced #6 |
-| SABBL | Development Banks | 688.00 | -2.81% | 32.3% | 43.2% | 40.7% | High-Volatility Movers |
-| GBIMESY2 | Commercial Banks | 8.96 | -2.61% | 19.6% | 49.1% | 27.9% | Low-Liquidity / Thinly Traded |
-| GRDBL | Development Banks | 765.00 | -4.14% | 29.8% | 45.0% | 35.2% | Mid-Cap Balanced #6 |
-| NABBC | Development Banks | 500.00 | -6.19% | 33.5% | 42.6% | 37.5% | High-Volatility Movers |
-| NADEP | Microfinance | 559.00 | -2.95% | 28.2% | 48.2% | 26.6% | Low-Liquidity / Thinly Traded |
-| PRIN | Non Life Insurance | 413.00 | -1.95% | 35.8% | 50.3% | 22.2% | Steady / Defensive |
-| UNLB | Microfinance | 991.00 | -6.16% | 30.6% | 44.5% | 30.8% | Low-Liquidity / Thinly Traded |
-| MSLB | Microfinance | 1008.00 | -2.45% | 33.9% | 46.2% | 27.3% | Mid-Cap Balanced #6 |
-| CORBL | Development Banks | 610.00 | -1.60% | 31.6% | 45.9% | 26.6% | High-Volatility Movers |
-| GMFBS | Microfinance | 829.90 | -6.53% | 29.7% | 44.3% | 29.5% | Mid-Cap Balanced #6 |
-| PURE | Others | 609.00 | -1.82% | 27.2% | 44.9% | 27.3% | High-Volatility Movers |
-| RLFL | Finance | 352.00 | -3.32% | 29.8% | 41.3% | 33.4% | Mid-Cap Balanced #6 |
+| NABILD87 | Commercial Banks | 1200.00 | +0.00% | 43.0% | N/A | N/A | New / Unclustered |
+| HIMSTAR | Hydro Power | 530.00 | -3.93% | 41.0% | 44.4% | 38.9% | High-Volatility Movers |
+| GMFIL | Finance | 355.00 | -2.71% | 36.9% | 40.0% | 43.1% | Mid-Cap Balanced #6 |
+| GRDBL | Development Banks | 752.00 | -1.70% | 34.9% | 41.2% | 40.8% | Mid-Cap Balanced #6 |
+| NABBC | Development Banks | 478.80 | -4.24% | 34.5% | 42.1% | 39.1% | High-Volatility Movers |
+| SABBL | Development Banks | 652.00 | -5.23% | 37.3% | 40.1% | 42.1% | High-Volatility Movers |
+| GILB | Microfinance | 930.00 | -4.10% | 40.1% | 39.5% | 40.8% | Low-Liquidity / Thinly Traded |
+| DLBS | Microfinance | 886.00 | -1.56% | 35.7% | 38.4% | 41.7% | High-Volatility Movers |
+| MLBS | Microfinance | 777.00 | -4.19% | 37.7% | 41.5% | 35.1% | Low-Liquidity / Thinly Traded |
+| GMLI | Life Insurance | 704.00 | -3.94% | 36.7% | 43.5% | 30.9% | Mid-Cap Balanced #6 |
+| PURE | Others | 575.00 | -5.58% | 36.9% | 39.5% | 37.1% | High-Volatility Movers |
+| RSY | Life Insurance | 9.38 | -2.19% | 27.2% | 42.6% | 31.2% | Low-Liquidity / Thinly Traded |
+| MSLB | Microfinance | 990.00 | -1.79% | 35.5% | 41.0% | 34.2% | Mid-Cap Balanced #6 |
+| SMPDA | Microfinance | 632.00 | -2.32% | 33.4% | 41.6% | 31.7% | Steady / Defensive |
+| CYCL | Microfinance | 956.50 | -4.06% | 36.1% | 40.8% | 32.5% | Mid-Cap Balanced #6 |
 
 ## Unusual Volume and Activity Alerts (Model 2)
 
 | Symbol | Sector | Close | 1D % | Vol vs 20D Avg | Reason |
 |--------|--------|------:|-----:|---------------:|--------|
-| JFL | Finance | 175.60 | -14.96% | 4.81x | Volume 4.8x avg, Price drop -15.0%, Wide swing 12.4% |
-| USLB | Microfinance | 693.10 | -10.68% | 4.58x | Volume 4.6x avg, Price drop -10.7%, Wide swing 10.5% |
-| GMFBS | Microfinance | 829.90 | -6.53% | 5.86x | Volume 5.9x avg, Price drop -6.5%, Wide swing 9.2% |
-| NIBD84 | Commercial Banks | 1080.00 | +0.00% | 13.60x | Volume 13.6x avg |
-| SINDU | Development Banks | 283.30 | -14.98% | 0.78x | Price drop -15.0%, Wide swing 10.5% |
-| SBLD89 | Commercial Banks | 1310.00 | +0.38% | 11.85x | Volume 11.8x avg |
-| KSY | Commercial Banks | 9.22 | +2.44% | 9.78x | Volume 9.8x avg |
-| ALBSL | Microfinance | 1079.00 | +9.10% | 1.52x | Price surge +9.1%, Wide swing 12.8% |
-| SLCF | Commercial Banks | 9.30 | +0.87% | 7.96x | Volume 8.0x avg |
-| ULHC | Hydro Power | 314.00 | +2.11% | 6.34x | Volume 6.3x avg |
-| NIMBD90 | Commercial Banks | 1302.00 | +0.15% | 8.43x | Volume 8.4x avg |
-| NBLD85 | Commercial Banks | 1095.00 | +0.00% | 8.75x | Volume 8.8x avg |
-| CIZBD90 | Commercial Banks | 1255.70 | -1.90% | 6.25x | Volume 6.2x avg |
-| SMFBS | Microfinance | 1218.00 | -7.02% | 2.18x | Price drop -7.0% |
-| HRL | Others | 436.00 | +8.43% | 1.63x | Price surge +8.4%, Wide swing 11.7% |
+| BFC | Finance | 545.00 | +11.91% | 2.60x | Volume 2.6x avg, Price surge +11.9%, Wide swing 17.3% |
+| ALBSL | Microfinance | 989.00 | -8.34% | 0.31x | Price drop -8.3%, Wide swing 14.2% |
+| LVF2 | Commercial Banks | 9.06 | +0.55% | 13.20x | Volume 13.2x avg |
+| RBBF40 | Mutual Fund | 9.50 | +6.03% | 12.08x | Volume 12.1x avg, Price surge +6.0% |
+| ANLB | Microfinance | 4998.00 | +8.89% | 1.93x | Price surge +8.9%, Wide swing 13.4% |
+| JFL | Finance | 183.80 | +4.67% | 2.93x | Volume 2.9x avg, Price surge +4.7%, Wide swing 22.0% |
+| SINDU | Development Banks | 263.00 | -7.17% | 3.39x | Volume 3.4x avg, Price drop -7.2%, Wide swing 17.9% |
+| RURU | Hydro Power | 529.80 | -10.05% | 0.21x | Price drop -10.1%, Wide swing 6.4% |
+| NSIF2 | Mutual Fund | 10.20 | +0.20% | 7.86x | Volume 7.9x avg |
+| NABILD2089 | Commercial Banks | 1155.00 | +1.67% | 7.74x | Volume 7.7x avg |
+| MSHL | Hydro Power | 448.80 | -15.32% | 0.21x | Price drop -15.3% |
+| UAIL | Non Life Insurance | 349.30 | +1.84% | 5.60x | Volume 5.6x avg |
+| MHL | Hydro Power | 331.00 | -29.42% | 0.53x | Price drop -29.4% |
+| SBIBD86 | Commercial Banks | 1150.00 | -2.21% | 4.47x | Volume 4.5x avg |
+| SBID83 | Commercial Banks | 1080.50 | +2.90% | 6.06x | Volume 6.1x avg |
 
 ## Broker Accumulation Signals (Model 3)
 
 | Symbol | Sector | Close | Buyer-Seller Imbalance | Broker Up Prob |
 |--------|--------|------:|-----------------------:|---------------:|
-| CREST | Life Insurance | 749.00 | +0.159 | 52.6% |
-| PRIN | Non Life Insurance | 413.00 | +0.024 | 50.3% |
-| GBIMESY2 | Commercial Banks | 8.96 | +0.000 | 49.1% |
-| NADEP | Microfinance | 559.00 | -0.186 | 48.2% |
-| MSLB | Microfinance | 1008.00 | -0.010 | 46.2% |
-| CORBL | Development Banks | 610.00 | +0.038 | 45.9% |
-| GRDBL | Development Banks | 765.00 | -0.005 | 45.0% |
-| SPC | Hydro Power | 413.00 | +0.171 | 44.9% |
-| PURE | Others | 609.00 | +0.130 | 44.9% |
-| MLBS | Microfinance | 811.00 | -0.280 | 44.9% |
-| SMFBS | Microfinance | 1218.00 | -0.407 | 44.5% |
-| UNLB | Microfinance | 991.00 | -0.415 | 44.5% |
+| HIMSTAR | Hydro Power | 530.00 | -0.326 | 44.4% |
+| GMLI | Life Insurance | 704.00 | -0.298 | 43.5% |
+| RSY | Life Insurance | 9.38 | +0.036 | 42.6% |
+| NABBC | Development Banks | 478.80 | -0.245 | 42.1% |
+| SMPDA | Microfinance | 632.00 | -0.187 | 41.6% |
+| MLBS | Microfinance | 777.00 | -0.351 | 41.5% |
+| GRDBL | Development Banks | 752.00 | +0.209 | 41.2% |
+| MSLB | Microfinance | 990.00 | +0.003 | 41.0% |
+| CYCL | Microfinance | 956.50 | +0.193 | 40.8% |
+| RURU | Hydro Power | 529.80 | -0.202 | 40.6% |
+| MHL | Hydro Power | 331.00 | -0.023 | 40.1% |
+| SABBL | Development Banks | 652.00 | -0.075 | 40.1% |
 
 ## Behavior Group Breakdown (Model 4)
 
 | Behavior Group | Traded Stocks Today |
 |----------------|--------------------:|
-| Steady / Defensive | 107 |
+| Steady / Defensive | 108 |
 | Mid-Cap Balanced #6 | 106 |
-| Low-Liquidity / Thinly Traded | 57 |
+| Low-Liquidity / Thinly Traded | 59 |
 | High-Volatility Movers | 42 |
-| Mid-Cap Balanced #5 | 19 |
-| New / Unclustered | 16 |
+| Mid-Cap Balanced #5 | 21 |
+| New / Unclustered | 20 |
 | High-Turnover Leaders | 3 |
 
 Models trained: `2026-12-18T13:50:08.130020Z`
