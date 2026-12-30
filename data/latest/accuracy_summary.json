@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T17:27:54.962355Z",
+  "updated_at": "2026-12-30T12:22:20.677708Z",
   "latest_market_date": "2026-12-29",
   "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
   "live": {
@@ -71,18 +71,18 @@
     }
   },
   "recent_validation": {
-    "total": 232,
-    "resolved": 223,
+    "total": 233,
+    "resolved": 224,
     "pending": 0,
-    "correct": 34,
+    "correct": 35,
     "wrong": 189,
-    "win_rate_pct": 15.2,
-    "avg_return_pct": -1.3,
+    "win_rate_pct": 15.6,
+    "avg_return_pct": -1.29,
     "mistake_breakdown": {
       "Low AI score (<50%)": 189,
-      "Broker selling pressure": 107,
+      "Broker selling pressure": 108,
       "Volume dried up": 51,
-      "Flat (<+2% target)": 43,
+      "Flat (<+2% target)": 42,
       "Market fell >=1%": 22,
       "Overbought pullback": 6,
       "No broker data": 3
@@ -102,10 +102,10 @@
         "total": 100,
         "resolved": 100,
         "pending": 0,
-        "correct": 10,
-        "wrong": 90,
-        "win_rate_pct": 10.0,
-        "avg_return_pct": -1.76,
+        "correct": 9,
+        "wrong": 91,
+        "win_rate_pct": 9.0,
+        "avg_return_pct": -1.87,
         "mistake_breakdown": {}
       },
       "master_model": {
@@ -122,10 +122,10 @@
         "total": 100,
         "resolved": 92,
         "pending": 0,
-        "correct": 17,
-        "wrong": 75,
-        "win_rate_pct": 18.5,
-        "avg_return_pct": -1.76,
+        "correct": 18,
+        "wrong": 74,
+        "win_rate_pct": 19.6,
+        "avg_return_pct": -1.44,
         "mistake_breakdown": {}
       },
       "high_conf_55": {
