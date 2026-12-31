@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T16:56:06.133718Z",
+  "updated_at": "2026-12-31T17:24:55.686962Z",
   "latest_market_date": "2026-12-31",
   "target_rule": "Correct if 5 trading days later close > +2.0% vs prediction day close",
   "live": {
